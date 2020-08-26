@@ -39,50 +39,25 @@ Notes: Only for values of 8 bytes or less.
 
 ### Global variables
 
-Initial value
-	
-	2.0.0-1.0	
-	Initial value is 0.
-Allocate space	
-	
-	
-	Global variables are allocated as a sequence of bytes in the gvar BPF map value, aligned at a 64-bit (8 byte) boundary.
-. (1) size <= 8 bytes	
-	2.0.0-1.0	
-	
-. (2) size > 8 bytes	
+* Initial value: DONE in release 2.0.0-1.0	
+<br>Notes: Initial value is 0.
+* Allocate space	
+<br>Notes: Global variables are allocated as a sequence of bytes in the gvar BPF map value, aligned at a 64-bit (8 byte) boundary.
+<br> (1) size <= 8 bytes : DONE in release 2.0.0-1.0
+<br> (2) size > 8 bytes	
 	
 	
 	
-Get value	
-	2.0.0-1.0	
+* Get value: DONE in release 2.0.0-1.0	
+<br> (1) by value: DONE in release 2.0.0-1.0
+<br> (2) by reference	
+<br>     Notes: Reference to the memory block in the gvar BPF map value for the global variable.
+<br>     (a) size <= 8
+<br>     (b) size > 8	
 	
-. (1) by value	
-	2.0.0-1.0	
-	
-. (2) by reference	
-	
-	
-	Reference to the memory block in the gvar BPF map value for the global variable.
-
-. . (a) size <= 8
-	
-	
-	
-	
-. . (b) size > 8	
-	
-	
-	
-Set value	
-	
-	
-	
-. (1) size <= 8	
-	2.0.0-1.0	
-	
-. (2) size > bytes	
-	
+* Set value	
+<br>  (1) size <= 8	: DONE in release 2.0.0-1.0
+<br>  (2) size > bytes	
 	
 	
 ### Thread-local-storage variables
