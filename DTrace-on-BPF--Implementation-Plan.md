@@ -87,22 +87,22 @@ Notes: Only for values of 8 bytes or less.
 ### Aggregations
 ### Speculations
 ### Actions
-* breakpoint()	
-* chill(int)	
-* clear(@)	
-* commit(int)	
-* denormalize(@)	
-* discard(int)	
-* exit(int): DONE in release 2.0.0-1.0	
-* freopen(@, ...): Targeted in release 2.0.0-1.3
+* `breakpoint()`	
+* `chill(int)`	
+* `clear(@)`	
+* `commit(int)`	
+* `denormalize(@)`	
+* `discard(int)`	
+* `exit(int)`: DONE in release 2.0.0-1.0	
+* `freopen(@, ...)`: Targeted in release 2.0.0-1.3
 <br> Notes: Variant of the printf() action.
-* ftruncate()	
-* func(uintptr_t)	
-* jstack([uint32_t], [uint32_t])	
-* mod(uintptr_t)	
-* normalize(@, [uint64])	
-* panic()	
-* pcap(void*, int)	
+* `ftruncate()`	
+* `func(uintptr_t)`	
+* `jstack([uint32_t], [uint32_t])`	
+* `mod(uintptr_t)`	
+* `normalize(@, [uint64])`	
+* `panic()`	
+* `pcap(void*, int)`	
 <br> Notes: It is unclear how we can do this without kernel support, unless BPF already provides access to this data.	
 * `printa(@, ...)`	
 * `printf(string, ...)`	DONE in release 2.0.0-1.2	
@@ -134,299 +134,49 @@ Notes: Only for values of 8 bytes or less.
 	
 ### Subroutines
 
-alloca
-
-	
-	
-	
-	
-
-basename
-
-	
-	
-	
-	
-
-bcopy
-
-	
-	
-	
-	See BPF function memcpy().
-
-cleanpath
-
-	
-	
-	
-	
-
-copyin
-
-	
-	
-	
-	
-
-copyinstr
-
-	
-	
-	
-	
-
-copyinto
-
-	
-	
-	
-	
-
-d_path
-
-	
-	
-	
-	Added for Linux - we need to investigate if it is still needed.
-
-dirname
-
-	
-	
-	
-	
-
-getmajor
-
-	
-	
-	
-	
-
-getminor
-
-	
-	
-	
-	
-
-htonl
-
-	
-	
-	
-	
-
-htonll
-
-	
-	
-	
-	
-
-htons
-
-	
-	
-	
-	
-
-index
-
-	
-	
-	
-	Same as strchr().
-
-inet_ntoa
-
-	
-	
-	
-	
-
-inet_ntoa6
-
-	
-	
-	
-	
-
-inet_ntop
-
-	
-	
-	
-	
-
-lltostr
-
-	
-	
-	
-	
-
-msgdsize
-
-	
-	
-	
-	Specific to Solaris - won't get implemented.
-
-msgsize
-
-	
-	
-	
-	Specific to Solaris - won't get implemented.
-
-mutex_owned
-
-	
-	
-	
-	
-
-mutex_owner
-
-	
-	
-	
-	
-
-mutex_type_adaptive
-
-	
-	
-	
-	
-
-mutex_type_spin
-
-	
-	
-	
-	
-
-ntohl
-
-	
-	
-	
-	
-
-ntohll
-
-	
-	
-	
-	
-
-ntohs
-
-	
-	
-	
-	
-
-progenyof
-
-	
-	
-	
-	
-
-rand
-
-	
-	
-	
-	
-
-rindex
-
-	
-	
-	
-	Same as strrchr().
-
-rw_iswriter
-
-	
-	
-	
-	
-
-rw_read_held
-
-	
-	
-	
-	
-
-rw_write_held
-
-	
-	
-	
-	
-
-speculation
-
-	
-	
-	
-	
-
-strchr
-
-	
-	
-	
-	Optimization: strchr() on constant string and char.
-
-strjoin
-
-	
-	
-	
-	A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
-
-strlen
-
-	
-	
-	
-	See BPF function strnlen(). Optimization; strlen() on constant strings.
-
-strrchr
-
-	
-	
-	
-	Optimization; strrchr() on constant string and char.
-
-strstr
-
-	
-	
-	
-	Optimization: strstr() on constant strings.
-
-strtok
-
-	
-	
-	
-	
-
-substr
-
-	
-	
-	
-	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
+* alloca
+* basename
+* bcopy Notes: See BPF function memcpy().
+* cleanpath
+* copyin
+* copyinstr
+* copyinto
+* d_path Notes: Added for Linux - we need to investigate if it is still needed.
+* dirname
+* getmajor
+* getminor
+* htonl
+* htonll
+* htons
+* index Notes: Same as strchr().
+* inet_ntoa
+* inet_ntoa6
+* inet_ntop
+* lltostr
+* msgdsize: Specific to Solaris - won't get implemented.
+* msgsize: Specific to Solaris - won't get implemented.
+* mutex_owned
+* mutex_owner
+* mutex_type_adaptive
+* mutex_type_spin
+* ntohl
+* ntohll
+* ntohs
+* progenyof
+* rand
+* rindex Notes: Same as strrchr().
+* rw_iswriter
+* rw_read_held
+* rw_write_held
+* speculation
+* strchr Notes: Optimization: strchr() on constant string and char.
+* strjoin Notes: A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
+* strlen Notes: See BPF function strnlen(). Optimization; strlen() on constant strings.
+* strrchr Notes: Optimization; strrchr() on constant string and char.
+
+* strstr Notes:	Optimization: strstr() on constant strings.
+* strtok
+* substr Notes:	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
 
 ## Output formatting
 ### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
