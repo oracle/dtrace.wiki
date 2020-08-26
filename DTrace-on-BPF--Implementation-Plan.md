@@ -14,32 +14,20 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 ### Clause-local variables
 
-Initial value
-	
-	2.0.0-1.0	
-	DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.
-Allocate space	
-	
-	
-	
+* Initial value: DONE in release 2.0.0-1.0	
+Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.
 
-. (1) size <= 8 bytes
-	
-	2.0.0-1.0	
-	Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.
+* Allocate space	
+** (1) size <= 8 bytes : DONE in release 2.0.0-1.0	
+Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.
+** (2) size > 8 bytes
+Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
 
-. (2) size > 8 bytes
+* Get value : DONE in release 2.0.0-1.0	
 	
-	
-	
-	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
-Get value	
-	2.0.0-1.0	
-	
-. (1) by value	
-	2.0.0-1.0	
-	Only for values of 8 bytes or less.
-. (2) by reference	
+* . (1) by value: DONE in release 2.0.0-1.0	
+Notes: Only for values of 8 bytes or less.
+* . (2) by reference	
 	
 	
 	
