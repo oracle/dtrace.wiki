@@ -1,43 +1,6 @@
-    Introduction
-    User Visible Features
-        Built-in variables
-        Clause-local variables
-        Global variables
-        Thread-local-storage variables
-        Strings
-        Associative arrays
-        Aggregations
-        Speculations
-        Actions
-        Subroutines
-        Output formatting
-            Converting dtrace_eprobedesc_t into dtrace_datadesc_t
-            Flow indent
-        Providers
-            dtrace (BEGIN, END, and ERROR)
-                BEGIN and END probes
-                ERROR probe
-            Timer based tracing (profile and tick)
-                profile probes
-                tick probes
-            System call tracing (syscall)
-            Function Boundary Tracing (FBT)
-            Statically Defined Tracing (SDT)
-            Userspace Process Tracing (pid and USDT)
-    Language implementation features
-        Summary
-        Compilation of D clauses into BPF code
-        BPF probe program as trampoline to compiled D clauses
-        Linking generated BPF code with pre-compiled BPF support functions
-        Integration of the clause predicate as conditional into the main clause code
-        Support probe specifications with wildcards
-        Support more than one clause for a given probe
-        Store the DTrace BPF context somewhere other than the BPF stack
-        Provide correct buffer consumption semantics
-        Use default action only for empty clause
-    Kernel changes
+    
 
-Introduction
+## Introduction
 
 This document provides details on the implementation of DTrace on top of existing Linux kernel tracing facilities.  It is meant as a guideline for project planning, and provides (to the extent possible) the order of implementation of various components, features, and capabilities of DTrace v2.
 
@@ -648,7 +611,7 @@ Description needed
 **DONE (2.0.0-1.2)**
 
 ## Providers
-###dtrace (BEGIN, END, and ERROR)
+### dtrace (BEGIN, END, and ERROR)
 **BEGIN and END probes**
 * Create probes: DONE in release 2.0.0-1.0
 * Determine probe info: DONE in release 2.0.0-1.0	
