@@ -15,7 +15,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 ### Clause-local variables
 
 * Initial value: DONE in release 2.0.0-1.0	
-Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.
+<br>Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.
 
 * Allocate space	
  <br> (1) size <= 8 bytes : DONE in release 2.0.0-1.0	<br>
@@ -24,34 +24,18 @@ Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a
 Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
 
 * Get value : DONE in release 2.0.0-1.0	
-	
-* . (1) by value: DONE in release 2.0.0-1.0	
+ <br> (1) by value: DONE in release 2.0.0-1.0	<br>
 Notes: Only for values of 8 bytes or less.
-* . (2) by reference	
-	
-	
-	
-
-. . (a) size <= 8
-	
-	
-	
-	Reference to the stack location of the clause-local variable.
-. . (b) size > 8	
-	
-	
-	Reference to the memory block in the mem BPF map value for the clause-local variable.
-Set value	
-	
-	
-	
-. (1) size <= 8	
-	2.0.0-1.0	
-	Direct store to the stack location.
-. (2) size > bytes	
-	
-	
-	Sequence of stores to the memory block in the mem BPF map value for the clause-local variable.
+ <br> (2) by reference	
+	<br>(a) size <= 8
+        <br>Notes: Reference to the stack location of the clause-local variable.
+        <br> (b) size > 8	
+	<br> Notes: Reference to the memory block in the mem BPF map value for the clause-local variable.
+* Set value	
+	<br>(1) size <= 8 : DONE in release 2.0.0-1.0	
+	<br> Notes: Direct store to the stack location.
+        <br> (2) size > bytes	
+        <br> Notes: Sequence of stores to the memory block in the mem BPF map value for the clause-local variable.
 
 ### Global variables
 
