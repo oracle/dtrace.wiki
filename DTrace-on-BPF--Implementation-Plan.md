@@ -61,194 +61,74 @@ Notes: Only for values of 8 bytes or less.
 	
 	
 ### Thread-local-storage variables
-Key calculation	
-	
-	
-	This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.
+* Key calculation
+<br> Notes: This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.
 
-Initial value
-	
-	
-	
-	Initial value is 0.
-Allocate space	
-	
-	
-	
-. (1) size <= 8 bytes	
-	
-	
-	
-. (2) size > 8 bytes	
-	
-	
-	
-Get value	
-	
-	
-	
-. (1) by value	
-	
-	
-	
-. (2) by reference	
-	
-	
-	
+* Initial value
+<br> Notes: Initial value is 0.
 
-. . (a) size <= 8
+* Allocate space	
+  <br>   (1) size <= 8 bytes	
+  <br>   (2) size > 8 bytes	
 	
+* Get value	
+<br> (1) by value: 
+<br> (2) by reference	
+<br>     (a) size <= 8
+<br>     (b) size > 8	
 	
-	
-	
-. . (b) size > 8	
-	
-	
-	
-Set value	
-	
-	
-	
-. (1) size <= 8	
-	
-	
-	
-. (2) size > bytes	
-	
-	
+* Set value	
+<br>     (a) size <= 8
+<br>     (b) size > 8	
+
 	
 ### Strings
 ### Associative arrays
 ### Aggregations
 ### Speculations
 ### Actions
-breakpoint()	
-	
-	
-	
-chill(int)	
-	
-	
-	
-clear(@)	
-	
-	
-	
-commit(int)	
-	
-	
-	
-denormalize(@)	
-	
-	
-	
-discard(int)	
-	
+* breakpoint()	
+* chill(int)	
+* clear(@)	
+* commit(int)	
+* denormalize(@)	
+* discard(int)	
+* exit(int): DONE in release 2.0.0-1.0	
+* freopen(@, ...): Targeted in release 2.0.0-1.3
+<br> Notes: Variant of the printf() action.
+* ftruncate()	
+* func(uintptr_t)	
+* jstack([uint32_t], [uint32_t])	
+* mod(uintptr_t)	
+* normalize(@, [uint64])	
+* panic()	
+* pcap(void*, int)	
+<br> Notes: It is unclear how we can do this without kernel support, unless BPF already provides access to this data.	
+* `printa(@, ...)`	
+* `printf(string, ...)`	DONE in release 2.0.0-1.2	
+<br> Notes: Numeric values only.
+* `raise(int)` DONE in release 2.0.0-1.2	
+<br> Notes: Send a signal to the running task. Use BPF helper: bpf_send_signal()
+* `setopt(const char *, [const char *])`	
+* `speculate(int)`	
+<br> Notes: The speculative tracing support is still under design.	
+* `stack([uint32_t])`	
+* `stop()`	
+* `sym(uintptr_t)`	
+* `system(@, ...)` : Targeted in release 2.0.0-1.3	
+<br> Notes: Variant of the printf() action.
+* `trace(@)`	DONE in release 2.0.0-1.0 and 2.0.0-1.2
+<br> Notes: 2.0.0-1.0: Raw numeric values as signed 64-bit integers
+<br> Notes: 2.0.0-1.2: Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.
+<br> Notes: Numeric values only.
 
-
-	
-	
-exit(int)	
-	2.0.0-1.0	
-	
-freopen(@, ...)	2.0.0-1.3	
-	
-	Variant of the printf() action.
-ftruncate()	
-	
-	
-	
-func(uintptr_t)	
-	
-	
-	
-jstack([uint32_t], [uint32_t])	
-	
-	
-	
-mod(uintptr_t)	
-	
-	
-	
-normalize(@, [uint64])	
-	
-	
-	
-panic()	
-	
-	
-	
-pcap(void*, int)	
-	
-	It is unclear how we can do this without kernel support, unless BPF already provides access to this data.	
-printa(@, ...)	
-	
-	
-	
-printf(string, ...)	
-	2.0.0-1.2	
-	Numeric values only.
-raise(int)	
-	2.0.0-1.2	Send a signal to the running task. Use BPF helper: bpf_send_signal()	Eugene
-setopt(const char *, [const char *])	
-	
-	
-	
-speculate(int)	
-	
-	The speculative tracing support is still under design.	
-stack([uint32_t])	
-	
-	
-	
-stop()	
-	
-	
-	
-sym(uintptr_t)	
-	
-	
-	
-system(@, ...)	2.0.0-1.3	
-	
-	Variant of the printf() action.
-trace(@)	
-	
-
-2.0.0-1.0
-
-2.0.0-1.2
-	
-
-2.0.0-1.0: Raw numeric values as signed 64-bit integers
-
-2.0.0-1.2: [Orabug: 31407534] Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.
-	Numeric values only.
-tracemem(@, size_t, [size_t])	
-	
-	
-	
-trunc(@, [uint64_t])	
-	
-	
-	
-uaddr(uintptr_t)	
-	
-	
-	
-ufunc(uintptr_t)	
-	
-	
-	
-umod(uintptr_t)	
-	
-	
-	
-ustack([uint32_t]. [uint32_t]))	
-	
-	
-	
-usym(uintptr_t)	
+* `tracemem(@, size_t, [size_t])	`
+* `trunc(@, [uint64_t])`	
+* `uaddr(uintptr_t)`	
+* `ufunc(uintptr_t)`	
+* `umod(uintptr_t)`	
+* `ustack([uint32_t]. [uint32_t]))`	
+* `usym(uintptr_t)`	
 	
 	
 	
