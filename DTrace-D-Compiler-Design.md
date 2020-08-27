@@ -1,8 +1,8 @@
 
 ## Introduction
-The current compiler implementation in DTrace v2 is largely based on the design found in the legacy implementation (DTrace v1) that provided D-to-DIF compilation.
+The current compiler implementation in DTrace  is largely based on the design found in the legacy implementation that provided D-to-DIF compilation.
 
-Let's first look at how DTrace v1 handled compilation. Then we will have a look at the current DTrace v2 compiler processes, and then after introducing some of the functional requirements that form the basis for needing a substantial change, an overview of the new design will be given.
+Let's first look at how the first implementation of DTrace on Linux handled compilation. Then we will have a look at the current DTrace  compiler processes, and then after introducing some of the functional requirements that form the basis for needing a substantial change, an overview of the new design will be given.
 
 ## Programs, Statements, clauses, actions, etc
 
@@ -64,7 +64,7 @@ With the choice to move away from a DTrace-specific kernel component for tracing
 
 Given that the D compiler is designed to generate code in a largely probe independent manner (aside from some type checking, where possible), the way to get around the BPF requirement for program type contexts vs DTrace generic context is the use of a trampoline. The BPF program that will be attached to a probe will be a small trampoline that is probe type (and therefore program type) specific. It's main job is to take the BPF context and construct a DTrace context from it. Once that is done, a call is made to the BPF code that implements the actual clause.
 
-With this basic knowledge about the need for trampoline code in DTrace v2, we can discuss the compilation process. Just as with DTrace v1, a given clause is compiled for each of its associated probe specifications. Again, the list of probe specifications is just that: a comma-separated list of probe specifications. Since each probe specification may contains wildcard elements, each probe specification may resolve into multiple probes that match the specification.
+With this basic knowledge about the need for trampoline code in the current DTrace on Linux, we can discuss the compilation process. Just as with DTrace in its first implementation, a given clause is compiled for each of its associated probe specifications. Again, the list of probe specifications is just that: a comma-separated list of probe specifications. Since each probe specification may contains wildcard elements, each probe specification may resolve into multiple probes that match the specification.
 
 As before, a clause is only compiled once for each set of probes that matches a given specification. Simply put: if there are N probe specifications for a clause, the clause will be compiled N times (regardless of how many probes match the different specifications). It is also important to note that a clause is compiled into a single BPF program (note how this is different from what DTrace v1 does as described above).
 
