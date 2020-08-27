@@ -166,7 +166,7 @@ Notes: Only for values of 8 bytes or less.
 <br> Notes: Variant of the printf() action.
 * `trace(@)`	**DONE** in release 2.0.0-1.0 and 2.0.0-1.2
 <br> Notes: 2.0.0-1.0: Raw numeric values as signed 64-bit integers
-<br> Notes: 2.0.0-1.2: Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.
+<br> Notes: 2.0.0-1.2: Enhancement of DTrace (first implementation) behaviour by providing consistent output based on sign and bit-width of the value.
 <br> Notes: Numeric values only.
 
 * `tracemem(@, size_t, [size_t])	`
