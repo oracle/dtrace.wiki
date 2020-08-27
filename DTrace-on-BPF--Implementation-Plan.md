@@ -4,7 +4,7 @@
 
 This document provides details on the implementation of DTrace on top of existing Linux kernel tracing facilities.  It is meant as a guideline for project planning, and provides (to the extent possible) the order of implementation of various components, features, and capabilities of DTrace on BPF.
 
-The document is organized by high level features, providing more detailed implementation information for each of these features.  Generally, the implementation will follow this break-up of functionality, but it is certainly anticipated that some deviations will occur.  One concrete example would be the string datatype.  While the implementation of values of this datatype can be isolated to specific parts of the DTrace source code, support for this datatype is present in many different areas.  Therefore, the implementation of the string datatype can either be done by providing all functionality as a single deliverable, or it can be done by implementing parts of the string datatype support for features that are planned as a specific deliverable, thereby providing a partial string datatype implementation.  This document will be updated as these practical decisions about deliverables are made.
+The document is organized by high level features, providing more detailed implementation information for each of these features.  Generally, the implementation will follow this break-up of functionality, but it is certainly anticipated that some deviations will occur.  One concrete example would be the string datatype.  While the implementation of values of this datatype can be isolated to specific parts of the DTrace on Linux source code, support for this datatype is present in many different areas.  Therefore, the implementation of the string datatype can either be done by providing all functionality as a single deliverable, or it can be done by implementing parts of the string datatype support for features that are planned as a specific deliverable, thereby providing a partial string datatype implementation.  This document will be updated as these practical decisions about deliverables are made.
 
 ## User Visible Features
 ### Built-in variables
@@ -64,7 +64,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 ### Clause-local variables
 
 * Initial value: **DONE** in release 2.0.0-1.0	
-<br>Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace on BPF clause-local variables are always initialized as 0.
+<br>Notes: DTrace on Linux documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace on BPF clause-local variables are always initialized as 0.
 
 * Allocate space	
  <br> (1) size <= 8 bytes : **DONE** in release 2.0.0-1.0	<br>
@@ -301,7 +301,7 @@ Description needed
 	
 ## Compilation of D clauses into BPF code
 
-DTrace is no longer using the in-kernel support code for DTrace and instead uses existing Linux kernel tracing features such as BPF.  The D compiler (primarily the code generator and the assembler) will now generate BPF code.  Whereas before clauses were divided into actions and each action was compiled into its own D program, the entire clause is now being compiled into BPF code.
+DTrace on Linux is no longer using the in-kernel support code for DTrace and instead uses existing Linux kernel tracing features such as BPF.  The D compiler (primarily the code generator and the assembler) will now generate BPF code.  Whereas before clauses were divided into actions and each action was compiled into its own D program, the entire clause is now being compiled into BPF code.
 
 The assembler requires modifications as well to handle BPF specific relocations and to account for the compilation of complete clauses.  Also, the disassembler needs to be modified to support and output BPF code.
 **DONE (2.0.0-0.1)**
