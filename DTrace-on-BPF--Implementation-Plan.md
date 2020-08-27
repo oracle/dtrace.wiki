@@ -11,28 +11,28 @@ The document is organized by high level features, providing more detailed implem
 
 There are two approaches possible for implementing built-in variables.  We can either generate code directly from the compiler whenever a built-in variable is encountered (which makes it impossible to cache the values unless we make the generated code even more fancy), or we can implement a get_bvar() function to which the compiler will generate calls whenever a built-in variable value is needed.  That function could provide for caching of values.  The latter approach is currently preferred.
 
-* arg0 .. arg9: DONE in release 2.0.0-1.2	
+* arg0 .. arg9: **DONE** in release 2.0.0-1.2	
 <br> Notes: Raw probe argument	dctx.argv[0] .. dctx.argv[9]
 * args	
 <br> Notes: Mapped (possibly translated) arguments	
 * caller	
 <br> Notes: Function that called the one the probe fired in	
-* curcpu: DONE in release 2.0.0-1.2
+* curcpu: **DONE** in release 2.0.0-1.2
 <br> Notes: CPU on which the probe fired. Use BPF helper: bpf_get_smp_processor_id()
-* curthread: DONE in release 2.0.0-1.2
+* curthread: **DONE** in release 2.0.0-1.2
 <br> Notes: Task in which the probe fired. Use BPF helper: bpf_get_current_task()
-* epid	: DONE in release 2.0.0-1.2	
+* epid	: **DONE** in release 2.0.0-1.2	
 <br> Notes: Enabled probe ID. dctx.epid
 * errno	
 * execname	
 <br> Notes: Executable name of the current task. Use BPF helper: bpf_get_current_comm()
-* gid: DONE in release 2.0.0-1.2	
+* gid: **DONE** in release 2.0.0-1.2	
 <br> Notes: Group ID of the current task. Use BPF helper: bpf_get_current_uid_gid()
 * id	
 <br> Notes: Probe ID. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
 * ipl	
 <br> Notes: Interrupt level	
-* pid : DONE in release 2.0.0-1.2	
+* pid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Process ID of current task. Use BPF helper: bpf_get_current_pid_tgid()
 * ppid	
 <br> Notes: Parent process ID of current task	
@@ -45,13 +45,13 @@ There are two approaches possible for implementing built-in variables.  We can e
 * probeprov
 <br> Notes: Probe description: provider name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
 * stackdepth
-* tid : DONE in release 2.0.0-1.2	
+* tid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Use BPF helper: bpf_get_current_pid_tgid()
-* timestamp : DONE in release 2.0.0-1.2	
+* timestamp : **DONE** in release 2.0.0-1.2	
 <br> Notes: Use BPF helper: bpf_ktime_get_ns()
 * ucaller
 <br> Notes: Userspace function calling function where probe fires	
-* uid : DONE in release 2.0.0-1.2	
+* uid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Use BPF helper: bpf_get_current_uid_gid()
 * uregs	
 * ustackdepth	
@@ -63,17 +63,17 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 ### Clause-local variables
 
-* Initial value: DONE in release 2.0.0-1.0	
+* Initial value: **DONE** in release 2.0.0-1.0	
 <br>Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.
 
 * Allocate space	
- <br> (1) size <= 8 bytes : DONE in release 2.0.0-1.0	<br>
+ <br> (1) size <= 8 bytes : **DONE** in release 2.0.0-1.0	<br>
 Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.
  <br> (2) size > 8 bytes <br>
 Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
 
-* Get value : DONE in release 2.0.0-1.0	
- <br> (1) by value: DONE in release 2.0.0-1.0	<br>
+* Get value : **DONE** in release 2.0.0-1.0	
+ <br> (1) by value: **DONE** in release 2.0.0-1.0	<br>
 Notes: Only for values of 8 bytes or less.
  <br> (2) by reference	
 	<br>(a) size <= 8
@@ -81,31 +81,29 @@ Notes: Only for values of 8 bytes or less.
         <br> (b) size > 8	
 	<br> Notes: Reference to the memory block in the mem BPF map value for the clause-local variable.
 * Set value	
-	<br>(1) size <= 8 : DONE in release 2.0.0-1.0	
+	<br>(1) size <= 8 : **DONE** in release 2.0.0-1.0	
 	<br> Notes: Direct store to the stack location.
         <br> (2) size > bytes	
         <br> Notes: Sequence of stores to the memory block in the mem BPF map value for the clause-local variable.
 
 ### Global variables
 
-* Initial value: DONE in release 2.0.0-1.0	
+* Initial value: **DONE** in release 2.0.0-1.0	
 <br>Notes: Initial value is 0.
 * Allocate space	
 <br>Notes: Global variables are allocated as a sequence of bytes in the gvar BPF map value, aligned at a 64-bit (8 byte) boundary.
-<br> (1) size <= 8 bytes : DONE in release 2.0.0-1.0
+<br> (1) size <= 8 bytes : **DONE** in release 2.0.0-1.0
 <br> (2) size > 8 bytes	
 	
-	
-	
-* Get value: DONE in release 2.0.0-1.0	
-<br> (1) by value: DONE in release 2.0.0-1.0
+* Get value: **DONE** in release 2.0.0-1.0	
+<br> (1) by value: **DONE** in release 2.0.0-1.0
 <br> (2) by reference	
 <br>     Notes: Reference to the memory block in the gvar BPF map value for the global variable.
 <br>     (a) size <= 8
 <br>     (b) size > 8	
 	
 * Set value	
-<br>  (1) size <= 8	: DONE in release 2.0.0-1.0
+<br>  (1) size <= 8	: **DONE** in release 2.0.0-1.0
 <br>  (2) size > bytes	
 	
 	
@@ -142,7 +140,7 @@ Notes: Only for values of 8 bytes or less.
 * `commit(int)`	
 * `denormalize(@)`	
 * `discard(int)`	
-* `exit(int)`: DONE in release 2.0.0-1.0	
+* `exit(int)`: **DONE** in release 2.0.0-1.0	
 * `freopen(@, ...)`: Targeted in release 2.0.0-1.3
 <br> Notes: Variant of the printf() action.
 * `ftruncate()`	
@@ -154,9 +152,9 @@ Notes: Only for values of 8 bytes or less.
 * `pcap(void*, int)`	
 <br> Notes: It is unclear how we can do this without kernel support, unless BPF already provides access to this data.	
 * `printa(@, ...)`	
-* `printf(string, ...)`	DONE in release 2.0.0-1.2	
+* `printf(string, ...)`	**DONE** in release 2.0.0-1.2	
 <br> Notes: Numeric values only.
-* `raise(int)` DONE in release 2.0.0-1.2	
+* `raise(int)` **DONE** in release 2.0.0-1.2	
 <br> Notes: Send a signal to the running task. Use BPF helper: bpf_send_signal()
 * `setopt(const char *, [const char *])`	
 * `speculate(int)`	
@@ -166,7 +164,7 @@ Notes: Only for values of 8 bytes or less.
 * `sym(uintptr_t)`	
 * `system(@, ...)` : Targeted in release 2.0.0-1.3	
 <br> Notes: Variant of the printf() action.
-* `trace(@)`	DONE in release 2.0.0-1.0 and 2.0.0-1.2
+* `trace(@)`	**DONE** in release 2.0.0-1.0 and 2.0.0-1.2
 <br> Notes: 2.0.0-1.0: Raw numeric values as signed 64-bit integers
 <br> Notes: 2.0.0-1.2: Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.
 <br> Notes: Numeric values only.
