@@ -237,10 +237,10 @@ Description needed
 ## Providers
 ### dtrace (BEGIN, END, and ERROR)
 **BEGIN and END probes**
-* Create probes: DONE in release 2.0.0-1.0
-* Determine probe info: DONE in release 2.0.0-1.0	
-* Implement trampoline: DONE in release 2.0.0-1.0	
-* Probe cleanup: DONE in release 2.0.0-1.0	
+* Create probes: **DONE** in release 2.0.0-1.0
+* Determine probe info: **DONE** in release 2.0.0-1.0	
+* Implement trampoline: **DONE** in release 2.0.0-1.0	
+* Probe cleanup: **DONE** in release 2.0.0-1.0	
 * BEGIN probe semantics: Targeted in release 2.0.0-1.3 (BEGIN probe must fire before all other probes)
 * END probe semantics: Targeted in release 2.0.0-1.3 (END probe must fire after all other probes)
 
@@ -251,50 +251,50 @@ Description needed
 	
 ### Timer based tracing (profile and tick)
 **profile probes**
-* Create probe: DONE in release	2.0.0-1.2	
-* Determine probe info: DONE in release	2.0.0-1.2	
-* Implement trampoline: DONE in release	2.0.0-1.2	
+* Create probe: **DONE** in release	2.0.0-1.2	
+* Determine probe info: **DONE** in release	2.0.0-1.2	
+* Implement trampoline: **DONE** in release	2.0.0-1.2	
 	
 **tick probes**
-* Create probe: DONE in release	2.0.0-1.2	
-* Determine probe info: DONE in release 2.0.0-1.2	
-* Implement trampoline: DONE in release	2.0.0-1.2	
+* Create probe: **DONE** in release	2.0.0-1.2	
+* Determine probe info: **DONE** in release 2.0.0-1.2	
+* Implement trampoline: **DONE** in release	2.0.0-1.2	
 	
 ### System call tracing (syscall)
-* Discover probe points: DONE in release 2.0.0-0.8	
-* Create probes: DONE in release 2.0.0-0.8	
-* Determine probe info: DONE in release	2.0.0-0.8	
-* Implement trampoline: DONE in release	2.0.0-0.8	
+* Discover probe points: **DONE** in release 2.0.0-0.8	
+* Create probes: **DONE** in release 2.0.0-0.8	
+* Determine probe info: **DONE** in release	2.0.0-0.8	
+* Implement trampoline: **DONE** in release	2.0.0-0.8	
 	
 ### Function Boundary Tracing (FBT)
-* Discover probe points: DONE in release 2.0.0-0.8	
-* Create probes: DONE in release 2.0.0-0.8	
-* Determine probe info: DONE in release	2.0.0-0.8	
-* Implement trampoline: DONE in release	2.0.0-0.8	
-* Probe cleanup: DONE in release 2.0.0-1.0	
+* Discover probe points: **DONE** in release 2.0.0-0.8	
+* Create probes: **DONE** in release 2.0.0-0.8	
+* Determine probe info: **DONE** in release	2.0.0-0.8	
+* Implement trampoline: **DONE** in release	2.0.0-0.8	
+* Probe cleanup: **DONE** in release 2.0.0-1.0	
 	
 ### Statically Defined Tracing (SDT)
-* Discover probe points: DONE in release 2.0.0-0.8	
-* Create probes: DONE in release 2.0.0-0.8	
-* Determine probe info: DONE in release 2.0.0-0.8	
-* Implement trampoline: DONE in release 2.0.0-0.8	
+* Discover probe points: **DONE** in release 2.0.0-0.8	
+* Create probes: **DONE** in release 2.0.0-0.8	
+* Determine probe info: **DONE** in release 2.0.0-0.8	
+* Implement trampoline: **DONE** in release 2.0.0-0.8	
 * Standard DTrace probes: Provide the standard set of DTrace SDT probes. This requires a kernel patch. Where DTrace v1 provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace v2 will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).
 
 ### Userspace Process Tracing (pid and USDT)
 * Discover probe points	
-* Create probes: DONE in release 2.0.0-1.2
+* Create probes: **DONE** in release 2.0.0-1.2
 * Determine probe info	
 * Implement trampoline		
 * Probe cleanup			
 	
 ## Language implementation features
-* Compilation of D clauses into BPF code: DONE in release 2.0.0-0.1	
-* BPF probe program as trampoline to compiled D clauses: DONE  in release 2.0.0-0.1	
-* Linking generated BPF code with pre-compiled BPF support functions: DONE  in release 2.0.0-1.0	
-* Integration of the clause predicate as conditional into the main clause code: DONE  in release 2.0.0-1.2	
-* Support probe specifications with wildcards: DONE  in release	2.0.0-1.2	
-* Support more than one clause for a given probe: DONE  in release 2.0.0-1.2	
-* Store the DTrace BPF context somewhere other than the BPF stack: DONE  in release 2.0.0-1.2	
+* Compilation of D clauses into BPF code: **DONE** in release 2.0.0-0.1	
+* BPF probe program as trampoline to compiled D clauses: **DONE**  in release 2.0.0-0.1	
+* Linking generated BPF code with pre-compiled BPF support functions: **DONE**  in release 2.0.0-1.0	
+* Integration of the clause predicate as conditional into the main clause code: **DONE**  in release 2.0.0-1.2	
+* Support probe specifications with wildcards: **DONE**  in release	2.0.0-1.2	
+* Support more than one clause for a given probe: **DONE**  in release 2.0.0-1.2	
+* Store the DTrace BPF context somewhere other than the BPF stack: **DONE**  in release 2.0.0-1.2	
 * Provide correct buffer consumption semantics: Targetted in release 2.0.0-1.3	
 * Use default action only for empty clause: Targeted in release 2.0.0-1.3	
 	
