@@ -164,7 +164,7 @@ And there is more to come as we work through this incremental process of reworki
 
 ## Implementation
 
-This section provides a high level view of the implementation plan for DTrace on Linux using BPF and other kernel tracing features.  For more details, refer to the [DTrace on Linux Implementation Plam](https://github.com/oracle/dtrace-utils/wiki/DTrace-based-on-BPF--Implementation-Plan).
+This section provides a high level view of the implementation plan for DTrace on Linux using BPF and other kernel tracing features.  For more details, refer to the [DTrace based on BPF Implementation Plam](https://github.com/oracle/dtrace-utils/wiki/DTrace-based-on-BPF--Implementation-Plan).
 
 ### Implementation plan
 The implementation of BPF-based DTrace is not entirely cast in stone as some aspects of the design mature and change to accommodate the ever-changing BPF implementation.  We also continue to refine our own knowledge of the capabilities of BPF and how to interact with various Linux kernel subsystems that were not quite designed to work in a manner that DTrace expects.
