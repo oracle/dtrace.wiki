@@ -1,6 +1,6 @@
 
 ## Introduction
-The current compiler implementation in DTrace  is largely based on the design found in the legacy implementation that provided D-to-DIF compilation.
+The current compiler implementation in DTrace on Linux is largely based on the design found in the legacy implementation that provided D-to-DIF compilation.
 
 Let's first look at how the first implementation of DTrace on Linux handled compilation. Then we will have a look at the current DTrace  compiler processes, and then after introducing some of the functional requirements that form the basis for needing a substantial change, an overview of the new design will be given.
 
