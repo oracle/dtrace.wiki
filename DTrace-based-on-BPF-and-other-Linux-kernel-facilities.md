@@ -205,3 +205,12 @@ This is an extension to the kallsyms interface to associate symbols with module 
 DTrace uses this to provide a consistent probe naming scheme (provider:module:function:name) regardless of whether a kernel subsystem is compiled in or built as loadable module(s).
 
 CUrrently, DTrace is the primary user of this feature, but it is anticipated that other projects (especially tracers) may find it useful as well as a way to have a way to organize kernel symbols independent from kernel configuration settings concerning what is compiled in vs built as loadable modules.
+
+#### waitfd() system call (or equivalent functionality) (pending...)
+This is a new syscall implementing waitpid() over fds
+    
+This syscall, originally due to Casey Dahlin but significantly modified since, is called quite like waitid():
+    
+    fd = waitfd(P_PID, some_pid, WEXITED | WSTOPPED, 0);
+    
+This returns a file descriptor which becomes ready whenever waitpid() would return, and when read() returns the return value waitpid() would have returned.  (Alternatively, you can use it as a pure indication that waitpid() is callable without hanging, and then call waitpid()).
