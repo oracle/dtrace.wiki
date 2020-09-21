@@ -132,6 +132,25 @@ Notes: Only for values of 8 bytes or less.
 ### Strings
 ### Associative arrays
 ### Aggregations
+* Implement aggregations as variables : **TARGET** release 2.0.0-1.4	
+<br> Notes: Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.	
+* Allocate space	: **TARGET** release 2.0.0-1.4	
+<br> Notes: Aggregations are allocated as one or more 8-byte chunks (each storing a uint64_t) in the agg BPF per-cpu map value.
+* Consumer processing	: **TARGET** release 2.0.0-1.4	
+<br> Notes: Processing aggregation data requires retrieving the agg BPF map and aggregating the data across the active CPUs.	
+* Functions	
+** avg()	: **TARGET** release 2.0.0-1.4	
+** count()	: **TARGET** release 2.0.0-1.4	
+** llquantize()	: **TARGET** release 2.0.0-1.4	
+** lquantize()  : **TARGET** release 	2.0.0-1.4	
+** max()	: **TARGET** release 2.0.0-1.4	
+** min()	: **TARGET** release 2.0.0-1.4	
+** quantize()	: **TARGET** release 2.0.0-1.4	
+** stddev()	: **TARGET** release 2.0.0-1.4	
+** sum()	: **TARGET** release 2.0.0-1.4	
+* Implement tuple indexed aggregations	
+	
+
 ### Speculations
 ### Actions
 * `breakpoint()`	
