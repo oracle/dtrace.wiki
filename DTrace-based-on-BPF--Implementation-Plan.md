@@ -28,13 +28,13 @@ There are two approaches possible for implementing built-in variables.  We can e
 <br> Notes: Executable name of the current task. Use BPF helper: bpf_get_current_comm()
 * gid: **DONE** in release 2.0.0-1.2	
 <br> Notes: Group ID of the current task. Use BPF helper: bpf_get_current_uid_gid()
-* id	
+* id	: **TARGET** in release 2.0.0-1.3
 <br> Notes: Probe ID. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
 * ipl	
 <br> Notes: Interrupt level	
 * pid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Process ID of current task. Use BPF helper: bpf_get_current_pid_tgid()
-* ppid	
+* ppid	: **TARGET** in release 2.0.0-1.3
 <br> Notes: Parent process ID of current task	
 * probefunc	
 <br> Notes: Probe description: function name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
@@ -160,7 +160,7 @@ Notes: Only for values of 8 bytes or less.
 * `denormalize(@)`	
 * `discard(int)`	
 * `exit(int)`: **DONE** in release 2.0.0-1.0	
-* `freopen(@, ...)`: Targeted in release 2.0.0-1.3
+* `freopen(@, ...)`: **TARGET** in release 2.0.0-1.3
 <br> Notes: Variant of the printf() action.
 * `ftruncate()`	
 * `func(uintptr_t)`	
@@ -181,7 +181,7 @@ Notes: Only for values of 8 bytes or less.
 * `stack([uint32_t])`	
 * `stop()`	
 * `sym(uintptr_t)`	
-* `system(@, ...)` : Targeted in release 2.0.0-1.3	
+* `system(@, ...)` : **Target** in release 2.0.0-1.3	
 <br> Notes: Variant of the printf() action.
 * `trace(@)`	**DONE** in release 2.0.0-1.0 and 2.0.0-1.2
 <br> Notes: 2.0.0-1.0: Raw numeric values as signed 64-bit integers
@@ -260,13 +260,13 @@ Description needed
 * Determine probe info: **DONE** in release 2.0.0-1.0	
 * Implement trampoline: **DONE** in release 2.0.0-1.0	
 * Probe cleanup: **DONE** in release 2.0.0-1.0	
-* BEGIN probe semantics: Targeted in release 2.0.0-1.3 (BEGIN probe must fire before all other probes)
-* END probe semantics: Targeted in release 2.0.0-1.3 (END probe must fire after all other probes)
+* BEGIN probe semantics: **TARGET** in release 2.0.0-1.3 (BEGIN probe must fire before all other probes)
+* END probe semantics: **TARGET** in release 2.0.0-1.3 (END probe must fire after all other probes)
 
 **ERROR probe**
-* Create probe: Target release 2.0.0-1.3	
-* Determine probe info: Target Release 2.0.0-1.3		
-* Implement trampoline: Target release 2.0.0-1.3	
+* Create probe: **TARGET** release 2.0.0-1.4	
+* Determine probe info: **TARGET** Release 2.0.0-1.4		
+* Implement trampoline: **TARGET** release 2.0.0-1.4	
 	
 ### Timer based tracing (profile and tick)
 **profile probes**
@@ -314,8 +314,8 @@ Description needed
 * Support probe specifications with wildcards: **DONE**  in release	2.0.0-1.2	
 * Support more than one clause for a given probe: **DONE**  in release 2.0.0-1.2	
 * Store the DTrace BPF context somewhere other than the BPF stack: **DONE**  in release 2.0.0-1.2	
-* Provide correct buffer consumption semantics: Targetted in release 2.0.0-1.3	
-* Use default action only for empty clause: Targeted in release 2.0.0-1.3	
+* Provide correct buffer consumption semantics: **TARGET** release 2.0.0-1.3	
+* Use default action only for empty clause: **TARGET** release 2.0.0-1.3	
 	
 	
 ## Compilation of D clauses into BPF code
