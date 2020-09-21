@@ -22,20 +22,20 @@ There are two approaches possible for implementing built-in variables.  We can e
 * curthread: **DONE** in release 2.0.0-1.2
 <br> Notes: Task in which the probe fired. Use BPF helper: bpf_get_current_task()
 * epid	: **DONE** in release 2.0.0-1.2	
-<br> Notes: Enabled probe ID. dctx.epid
+<br> Notes: Enabled probe ID. dctx->mst→epid (resolved at program load time)
 * errno	
 * execname	
 <br> Notes: Executable name of the current task. Use BPF helper: bpf_get_current_comm()
 * gid: **DONE** in release 2.0.0-1.2	
 <br> Notes: Group ID of the current task. Use BPF helper: bpf_get_current_uid_gid()
 * id	: **TARGET** in release 2.0.0-1.3
-<br> Notes: Probe ID. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
+<br> Notes: Probe ID. dctx->mst→prid (resolved at program load time) 
 * ipl	
 <br> Notes: Interrupt level	
 * pid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Process ID of current task. Use BPF helper: bpf_get_current_pid_tgid()
 * ppid	: **TARGET** in release 2.0.0-1.3
-<br> Notes: Parent process ID of current task	
+<br> Notes: Parent process ID of current task	BPF code to read task->real_parent→pid
 * probefunc	
 <br> Notes: Probe description: function name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
 * probemod
@@ -149,7 +149,13 @@ Notes: Only for values of 8 bytes or less.
 * `stddev()`	: **TARGET** release 2.0.0-1.4	
 * `sum()`	: **TARGET** release 2.0.0-1.4	
 * Implement tuple indexed aggregations	
-	
+
+<br>Aggregations used to be implemented with their own specific per-cpu output buffer (alongside the regular per-cpu trace data output buffer).  Space was allocated in the per-cpu buffer for the different aggregation data items (one or more uint64_t values), and the execution of aggregation actions caused these values to be updated.  When the consumer retrieved the aggregation buffer for a specific cpu, a buffer swap would take place to ensure that further probe firing would record aggregation data in a cleared buffer while the consumer processed the data in the now inactive buffer.
+
+<br>In the BPF-based design, aggregations are stored in the singleton map value of a per-CPU BPF map (index 0).  The map value will be allocated with enough space to hold all aggregations that are in use.  Aggregation actions will update the values allocated to the aggregation they operate on.  When the consumer is ready to process aggregation data, it will perform a bpf_map_lookup_elem() to retrieve the data for all CPUs at once.
+
+<br>There is a potential complexity: the legacy implementation for DTrace could ensure that the buffer swap did not happen in the midst of probe processing on that specific CPU.  The new design needs to guard against processing incomplete data (e.g. for aggregation functions that use 2 data items, one has been updated while the other has not).
+
 
 ### Speculations
 ### Actions
