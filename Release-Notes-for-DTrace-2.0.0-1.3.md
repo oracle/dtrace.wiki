@@ -1,5 +1,4 @@
-### 2.0.0-1.3 (Oct  2nd, 2020)
---------------------------
+# 2.0.0-1.3 (Oct  2nd, 2020)
 
 ** This is a pre-release with limited functionality. **
 
