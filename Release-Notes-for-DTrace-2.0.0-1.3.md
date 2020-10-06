@@ -1,11 +1,9 @@
-2.0.0-1.3 (Oct  2nd, 2020)
+### 2.0.0-1.3 (Oct  2nd, 2020)
 --------------------------
-
-Third errata of the standalone userspace implementation.
 
 ** This is a pre-release with limited functionality. **
 
-New features:
+## New features:
 
  - The freopen() action has been implemented for numeric values.
 
@@ -15,7 +13,7 @@ New features:
 
  - Annotations in the DTrace disassembler have been improved for readability.
 
-Bugfixes:
+## Bugfixes:
 
  - The BEGIN and END probe semantics have been corrected to match the
    documented behaviour.  BEGIN will always be the first probe executed, and
@@ -34,13 +32,13 @@ Bugfixes:
  - A bug fix for a theoretical buffer overflow issue was merged from the 1.2
    version of DTrace because the same code exists in this version.
 
-Internal changes:
+## Internal changes:
 
  - Type casting has been optimized to only perform shift operations when
    needed.  The implementation has also been improved to not require an extra
    register.
 
-Compilation fixes:
+## Compilation fixes:
 
  - The procfs.d D library makes use of datatypes that are defined in the
    sched.d D library, but it was mossing an explicit dependency on sched.d.
@@ -59,7 +57,7 @@ Compilation fixes:
  - Various changes were applied to the source code to resolve compiler warnings
    that were triggered during compilation.
 
-Testsuite changes:
+## Testsuite changes:
 
  - A bug fix for the bogus-ioctl testsuite trigger executable was merged from
    the 1.2 version of DTrace because the same improper use of the open()
