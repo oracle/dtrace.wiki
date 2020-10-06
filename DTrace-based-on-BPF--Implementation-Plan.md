@@ -28,13 +28,13 @@ There are two approaches possible for implementing built-in variables.  We can e
 <br> Notes: Executable name of the current task. Use BPF helper: bpf_get_current_comm()
 * gid: **DONE** in release 2.0.0-1.2	
 <br> Notes: Group ID of the current task. Use BPF helper: bpf_get_current_uid_gid()
-* id	: **TARGET** in release 2.0.0-1.3
+* id	: **DONE** in release 2.0.0-1.3
 <br> Notes: Probe ID. dctx->mst→prid (resolved at program load time) 
 * ipl	
 <br> Notes: Interrupt level	
 * pid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Process ID of current task. Use BPF helper: bpf_get_current_pid_tgid()
-* ppid	: **TARGET** in release 2.0.0-1.3
+* ppid	: **DONE** in release 2.0.0-1.3
 <br> Notes: Parent process ID of current task	BPF code to read task->real_parent→pid
 * probefunc	
 <br> Notes: Probe description: function name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
@@ -166,7 +166,7 @@ Notes: Only for values of 8 bytes or less.
 * `denormalize(@)`	
 * `discard(int)`	
 * `exit(int)`: **DONE** in release 2.0.0-1.0	
-* `freopen(@, ...)`: **TARGET** in release 2.0.0-1.3
+* `freopen(@, ...)`: **DONE** in release 2.0.0-1.3
 <br> Notes: Variant of the printf() action.
 * `ftruncate()`	
 * `func(uintptr_t)`	
@@ -187,7 +187,7 @@ Notes: Only for values of 8 bytes or less.
 * `stack([uint32_t])`	
 * `stop()`	
 * `sym(uintptr_t)`	
-* `system(@, ...)` : **Target** in release 2.0.0-1.3	
+* `system(@, ...)` : **DONE** in release 2.0.0-1.3	
 <br> Notes: Variant of the printf() action.
 * `trace(@)`	**DONE** in release 2.0.0-1.0 and 2.0.0-1.2
 <br> Notes: 2.0.0-1.0: Raw numeric values as signed 64-bit integers
@@ -266,8 +266,8 @@ Description needed
 * Determine probe info: **DONE** in release 2.0.0-1.0	
 * Implement trampoline: **DONE** in release 2.0.0-1.0	
 * Probe cleanup: **DONE** in release 2.0.0-1.0	
-* BEGIN probe semantics: **TARGET** in release 2.0.0-1.3 (BEGIN probe must fire before all other probes)
-* END probe semantics: **TARGET** in release 2.0.0-1.3 (END probe must fire after all other probes)
+* BEGIN probe semantics: **DONE** in release 2.0.0-1.3 (BEGIN probe must fire before all other probes)
+* END probe semantics: **DONE** in release 2.0.0-1.3 (END probe must fire after all other probes)
 
 **ERROR probe**
 * Create probe: **TARGET** release 2.0.0-1.4	
@@ -320,8 +320,8 @@ Description needed
 * Support probe specifications with wildcards: **DONE**  in release	2.0.0-1.2	
 * Support more than one clause for a given probe: **DONE**  in release 2.0.0-1.2	
 * Store the DTrace BPF context somewhere other than the BPF stack: **DONE**  in release 2.0.0-1.2	
-* Provide correct buffer consumption semantics: **TARGET** release 2.0.0-1.3	
-* Use default action only for empty clause: **TARGET** release 2.0.0-1.3	
+* Provide correct buffer consumption semantics: **DONE** release 2.0.0-1.3	
+* Use default action only for empty clause: **DONE** release 2.0.0-1.3	
 	
 	
 ## Compilation of D clauses into BPF code
@@ -394,12 +394,12 @@ The processing of the trace buffers must adhere to specific DTrace buffer consum
 
 When processing the buffer for the BEGIN probe trace data it is important to also process any ERROR probe firings that relate to the BEGIN probe.  On the other hand, ERROR probe trace data that is found in that same buffer but that does not correspond to the BEGIN probe firing must be processed after the BEGIN probe processing completes.
 
-**ONGOING (Target: 2.0.0-1.3)**
+**DONE (2.0.0-1.3)**
 
 ## Use default action only for empty clause
 
 The "default action" is used for empty clauses.  After the BPF port, it was also used for clauses that were not empty but simply had no data-recording actions.  One can argue whether or not that is reasonable, but it is a significant departure from established precedent.  Rather reasonable scripts would perform very differently with the new behavior.  So, revert to the legacy behavior.  
 
-**ONGOING (Target: 2.0.0-1.3)**
+**DONE (2.0.0-1.3)**
 
 
