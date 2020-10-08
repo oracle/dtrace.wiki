@@ -62,7 +62,7 @@
    the 1.2 version of DTrace because the same improper use of the open()
    library function occurs in this version.
 
- - Some testsuite scripts were using local variables (this->n) in places where
+ - Some testsuite scripts were using local variables (this-\>n) in places where
    thread-local variables (self->n) were needed.
 
  - Various testsuite cases have been updated to be more robust.
