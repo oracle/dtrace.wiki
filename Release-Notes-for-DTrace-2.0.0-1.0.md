@@ -12,7 +12,7 @@
 
 ## New options:
 
-- -xdisasm=n: Specify which disassembler listings to generate when the -S option is supplied. The value for <n> is the sum of any of the following:
+- -xdisasm=n: Specify which disassembler listings to generate when the -S option is supplied. The value for \<n\> is the sum of any of the following:
 
  `1 = After compilation and assembly of a program.`
 
