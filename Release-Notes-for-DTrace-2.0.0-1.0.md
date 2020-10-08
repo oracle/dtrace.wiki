@@ -6,7 +6,7 @@
 
 - BEGIN and END probes are functional. They are implemented using uprobes on trigger functions in libdtrace. The current implementation does not yet satisfy all documented semantics for these special probes. E.g. It is possible for a probe to be reported prior to the BEGIN probe.
 
-- The exit(n) action has been implemented. It terminates probing and will result in dtrace reporting the given return value <n> as its return code.
+- The exit(n) action has been implemented. It terminates probing and will result in dtrace reporting the given return value \<n\> as its return code.
 
 - The flow-indent option -F has been implemented. Some of the heuristics present in DTrace 1.x are not available in this version - further code analysis is ongoing to determine whether they are necessary.
 
