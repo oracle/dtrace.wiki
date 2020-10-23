@@ -25,7 +25,7 @@ These additional support features for tracing are available at:
 	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.8.1 (as new kernels are released we'll forward port the code). 
 
 # Project History
-DTrace for Linux started in 2011. Since then and until 2020, DTrace for Linux required a special kernel module to provide tracing functionality. This was until DTrace version 1.2.1. 
+DTrace for Linux started in 2011. Since then and until 2019, DTrace for Linux required a special kernel module to provide tracing functionality. This was until DTrace version 1.2.1. 
 
 This version is still maintained and it supports nearly all language features available in Solaris DTrace, and a great many of the providers, including `fbt`, `usdt` and `pid`. Perf events are available as the `perf` provider. 
 
