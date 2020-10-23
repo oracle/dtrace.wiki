@@ -7,6 +7,7 @@ It supports nearly all language features available in Solaris DTrace, and a
 great many of the providers, including `fbt`, `usdt` and `pid`: perf events are
 available as the `perf` provider.
 
+
 # Source code
 
 DTrace is composed of three portions, an in-kernel core built into the
@@ -22,10 +23,13 @@ RPMs for Oracle Linux are available from here:
 
 Kernel/OL release          | Repository
 ---------------------------|------------
+5.4  (UEKR6), OL8, X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR6/x86_64/index.html
+5.4  (UEKR6), OL8, AArch64 | http://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
+5.4  (UEKR6), OL7, X86     | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/x86_64/index.html
+5.4  (UEKR6), OL7, AArch64 | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/aarch64/index.html
 4.14 (UEKR5), OL7, x86     | https://yum.oracle.com/repo/OracleLinux/OL7/UEKR5/x86_64/index.html
 4.14 (UEKR5), OL7, AArch64 | https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/index.html
-4.1 (UEKR4), OL7, x86      | https://yum.oracle.com/repo/OracleLinux/OL7/UEKR4/x86_64/index.html
-4.1 (UEKR4), OL6, x86      | https://yum.oracle.com/repo/OracleLinux/OL6/UEKR4/x86_64/index.html
+
 
 # Licensing
 
