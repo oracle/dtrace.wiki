@@ -33,7 +33,7 @@ The source code for the kernel changes for these DTrace versions is available in
 
 These versions of DTrace require a type storage library, [libdtrace-ctf](https://github.com/oracle/libdtrace-ctf).
 
-Starting from 2020, with release 2.0.0, we have reimplemented DTrace for Linux utilizing the BPF functionality. These more recent versions of DTrace the ones described [above](https://github.com/oracle/dtrace-utils/wiki/DTrace-on-Linux#source-code-and-dependencies).
+Starting from 2020, with release 2.0.0, we have reimplemented DTrace for Linux utilizing the BPF functionality. These more recent versions of DTrace the ones described [above](https://github.com/oracle/dtrace-utils/wiki/DTrace-on-Linux#source-code-and-dependencies). A lot of the DTrace functionality has been moved from kernel space to userspace, and it is being reimplemented. 
 Please refer to the Release Notes in this wiki, to see what functionality is incrementally being added. 
 
 # RPMs
