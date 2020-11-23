@@ -136,6 +136,8 @@ Notes: Only for values of 8 bytes or less.
 <br> Notes: Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.	
 * Allocate space	: **TARGET** release 2.0.0-1.4	
 <br> Notes: Aggregations are allocated as one or more 8-byte chunks (each storing a uint64_t) in the agg BPF per-cpu map value.
+* Data update mechanism	: **TARGET** release 2.0.0-1.4	
+<br> Notes: Aggregation data is to be updated on a per-CPU basis (i.e. the CPU a probe executes on) in a lock-free, wait-free manner.  We use a latch sequence protected data-pair approach.
 * Consumer processing	: **TARGET** release 2.0.0-1.4	
 <br> Notes: Processing aggregation data requires retrieving the agg BPF map and aggregating the data across the active CPUs.	
 * Functions	
