@@ -132,24 +132,24 @@ Notes: Only for values of 8 bytes or less.
 ### Strings
 ### Associative arrays
 ### Aggregations
-* Implement aggregations as variables : **TARGET** release 2.0.0-1.4	
+* Implement aggregations as variables : **DONE** release 2.0.0-1.4	
 <br> Notes: Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.	
-* Allocate space	: **TARGET** release 2.0.0-1.4	
+* Allocate space	: **DONE** release 2.0.0-1.4	
 <br> Notes: Aggregations are allocated as one or more 8-byte chunks (each storing a uint64_t) in the agg BPF per-cpu map value.
-* Data update mechanism	: **TARGET** release 2.0.0-1.4	
+* Data update mechanism	: **DONE** release 2.0.0-1.4	
 <br> Notes: Aggregation data is to be updated on a per-CPU basis (i.e. the CPU a probe executes on) in a lock-free, wait-free manner.  We use a latch sequence protected data-pair approach.
-* Consumer processing	: **TARGET** release 2.0.0-1.4	
+* Consumer processing	: **DONE** release 2.0.0-1.4	
 <br> Notes: Processing aggregation data requires retrieving the agg BPF map and aggregating the data across the active CPUs.	
 * Functions	
-* `avg()`	: **TARGET** release 2.0.0-1.4	
-* `count()`	: **TARGET** release 2.0.0-1.4	
-* `llquantize()`	: **TARGET** release 2.0.0-1.4	
-* `lquantize()`  : **TARGET** release 2.0.0-1.4	
-* `max()`	: **TARGET** release 2.0.0-1.4	
-* `min()`	: **TARGET** release 2.0.0-1.4	
-* `quantize()`	: **TARGET** release 2.0.0-1.4	
-* `stddev()`	: **TARGET** release 2.0.0-1.4	
-* `sum()`	: **TARGET** release 2.0.0-1.4	
+* `avg()`	: **DONE** release 2.0.0-1.4	
+* `count()`	: **DONE** release 2.0.0-1.4	
+* `llquantize()`	: **DONE** release 2.0.0-1.4	
+* `lquantize()`  : **DONE** release 2.0.0-1.4	
+* `max()`	: **DONE** release 2.0.0-1.4	
+* `min()`	: **DONE** release 2.0.0-1.4	
+* `quantize()`	: **DONE** release 2.0.0-1.4	
+* `stddev()`	: **DONE** release 2.0.0-1.4	
+* `sum()`	: **DONE** release 2.0.0-1.4	
 * Implement tuple indexed aggregations	
 
 <br>Aggregations used to be implemented with their own specific per-cpu output buffer (alongside the regular per-cpu trace data output buffer).  Space was allocated in the per-cpu buffer for the different aggregation data items (one or more uint64_t values), and the execution of aggregation actions caused these values to be updated.  When the consumer retrieved the aggregation buffer for a specific cpu, a buffer swap would take place to ensure that further probe firing would record aggregation data in a cleared buffer while the consumer processed the data in the now inactive buffer.
