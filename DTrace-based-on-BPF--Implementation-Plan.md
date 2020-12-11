@@ -272,9 +272,9 @@ Description needed
 * END probe semantics: **DONE** in release 2.0.0-1.3 (END probe must fire after all other probes)
 
 **ERROR probe**
-* Create probe: **TARGET** release 2.0.0-1.4	
-* Determine probe info: **TARGET** Release 2.0.0-1.4		
-* Implement trampoline: **TARGET** release 2.0.0-1.4	
+* Create probe: **TARGET** release 2.0.0-1.5
+* Determine probe info: **TARGET** Release 2.0.0-1.5	
+* Implement trampoline: **TARGET** release 2.0.0-1.5
 	
 ### Timer based tracing (profile and tick)
 **profile probes**
