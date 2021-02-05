@@ -11,7 +11,7 @@ Please consider joining our development list: **dtrace-devel at oss.oracle.com**
 DTrace is a userspace utility.  The latest development code can be found in the 2.0-branch-dev branch of this dtrace-utils repository.
 The various releases can also be found here.
 
-DTrace for Linux depends on `libctf` (part of newer binutils, with full functionality in the upcoming version 2.36) **or** libdtrace-ctf. 
+DTrace for Linux depends on `libctf` (part of newer binutils, with full functionality in version 2.36.1 or later) **or** libdtrace-ctf. 
 While libctf is preferred, building against libdtrace-ctf is fully supported. Libdtrace-ctf can be found at:
 	https://github.com/oracle/libdtrace-ctf
 
