@@ -53,8 +53,9 @@ Kernel/OL release          | Repository
 
 ## Licensing
 
-The license for DTrace, post-0.6.1, is GPLv2 for the kernel component,
-(GPL-compatible) UPL for dtrace-utils, and both the GPLv2 and UPL (at your
-option) for libdtrace-ctf. (libdtrace-ctf master is no longer maintained, and a
-component in upstream binutils trunk has taken its place: that component is
-GPLv3+.)
+The license for the various components of DTrace, post-0.6.1, is:
+* dtrace-linux-kernel (https://github.com/oracle/dtrace-linux-kernel): GPLv2
+* dtrace-utils (https://github.com/oracle/dtrace-utils#1-license): UPL
+* libdrace-ctf (https://github.com/oracle/libdtrace-ctf#license): either UPL or GPLv2+
+
+
