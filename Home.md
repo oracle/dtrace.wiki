@@ -54,7 +54,7 @@ Kernel/OL release          | Repository
 ## Licensing
 
 The license for DTrace, post-0.6.1, is GPLv2 for the kernel component,
-(GPL-compatible) UPL for dtrace-utils, and dual-licensed GPLv2/UPL for
-libdtrace-ctf. (libdtrace-ctf master is now synched with a component in upstream
-binutils trunk: that component is GPLv3+.)
-
+(GPL-compatible) UPL for dtrace-utils, and both the GPLv2 and UPL (at your
+option) for libdtrace-ctf. (libdtrace-ctf master is no longer maintained, and a
+component in upstream binutils trunk has taken its place: that component is
+GPLv3+.)
