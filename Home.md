@@ -37,6 +37,12 @@ These versions of DTrace require the [libdtrace-ctf](https://github.com/oracle/l
 Starting from 2020, with release 2.0.0, we have re-implemented DTrace for Linux utilizing BPF and other core kernel tracing functionality. These more recent versions of DTrace are mentioned at the beginning of this page (https://github.com/oracle/dtrace-utils/wiki/DTrace-on-Linux#source-code-and-dependencies). All DTrace functionality is being moved from kernel space to userspace, and it is being re-implemented. 
 Please refer to the Release Notes in this wiki, to see what functionality is incrementally being added. 
 
+## Presentation Materials
+* Linux Plumbers Conference 2020: https://linuxplumbersconf.org/event/7/contributions/850/
+* Tracing Summit San Diego 2019: https://tracingsummit.org/ts/2019/dtrace/ 
+  * Slides:https://tracingsummit.org/ts/2019/files/Tracingsummit2019-dtrace-hees.pdf  
+  * Video: http://youtube.com/watch?v=e5vioyQT7Yk
+
 ## RPMs
 
 RPMs for Oracle Linux are available from here:
