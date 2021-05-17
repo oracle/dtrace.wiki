@@ -85,30 +85,36 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 * Set value	
 	<br>(1) size <= 8 : **DONE** in release 2.0.0-1.0	
 	<br> Notes: Direct store to the stack location.
-        <br> **DESIGN CHANGE**: 2.0.0-1.5	
-	 Direct store to the storage location of the clause-local -variable in the 'lvars' BPF map valu
+        <br> **DESIGN CHANGE**: 2.0.0-1.5 Direct store to the storage location of the clause-local -variable in the 'lvars' BPF map value
         <br> (2) size > 8 bytes	**DONE** in release 2.0.0-1.5	
         <br> Notes: memcpy() to the storage location of the clause-local -variable in the 'lvars' BPF map value.
 
 ### Global variables
 
 * Initial value: **DONE** in release 2.0.0-1.0	
-<br>Notes: Initial value is 0.
+<br>Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.
+<br> **DESIGN CHANGE:: 2.0.0-1.5: no longer applicable
 * Allocate space	
 <br>Notes: Global variables are allocated as a sequence of bytes in the gvar BPF map value, aligned at a 64-bit (8 byte) boundary.
 <br> (1) size <= 8 bytes : **DONE** in release 2.0.0-1.0
-<br> (2) size > 8 bytes	
+<br> **DESIGN CHANGE**: 2.0.0-1.5: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
+<br> (2) size > 8 bytes : **DONE** in release 2.0.0-1.5
+<br> NOTES: Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'gvars' BPF map value, each aligned at a 64-bit (8 byte) boundary.
 	
 * Get value: **DONE** in release 2.0.0-1.0	
-<br> (1) by value: **DONE** in release 2.0.0-1.0
+<br> (1) by value: For values of less than 8 bytes **DONE** in release 2.0.0-1.0
+<br>     by value: For values of any size. **DONE** in release 2.0.0-1.5	
+	
 <br> (2) by reference	
 <br>     Notes: Reference to the memory block in the gvar BPF map value for the global variable.
-<br>     (a) size <= 8
-<br>     (b) size > 8	
+<br>     (a) size <= 8: **DESIGN CHANGE**: Reference to the storage location of the clause-local variable in the 'gvars' BPF map value. **DONE** in release 2.0.0-1.5	
+<br>     (b) size > 8: **DESIGN CHANGE**: Reference to the storage location of the clause-local variable in the' gvars' BPF map value. **DONE** in release 2.0.0-1.5	
 	
 * Set value	
 <br>  (1) size <= 8	: **DONE** in release 2.0.0-1.0
-<br>  (2) size > bytes	
+<br> **DESIGN CHANGE** 2.0.0-1.5: Direct store to the storage location of the clause-local -variable in the 'gvars' BPF map value.
+<br>  (2) size > bytes	**DONE** in release 2.0.0-1.5	
+<br>Notes: memcpy() to the storage location of the clause-local -variable in the 'gvars' BPF map value.
 	
 	
 ### Thread-local-storage variables
@@ -116,24 +122,24 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 <br> Notes: This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.
 
 * Initial value
-<br> Notes: Initial value is 0.
+<br> Notes: Per DTrace documentation, the initial value is undefined.
 
-* Allocate space	
+* Allocate space. **DESIGN CHANGE**: All sizes will be handled the same (see below).
   <br>   (1) size <= 8 bytes	
   <br>   (2) size > 8 bytes	
 	
 * Get value	
 <br> (1) by value: 
-<br> (2) by reference	
+<br> (2) by reference **DESIGN CHANGE**: All sizes will be handled the same (see below).
 <br>     (a) size <= 8
 <br>     (b) size > 8	
 	
 * Set value	
-<br>     (a) size <= 8
+<br>     (a) size <= 8 DESIGN CHANGE: All sizes will be handled the same (see below).
 <br>     (b) size > 8	
 
 	
-### Strings
+### Strings: **IN PROGRESS** targeted 2.0.0-1.6
 ### Associative arrays
 ### Aggregations
 * Implement aggregations as variables : **DONE** release 2.0.0-1.4	
@@ -164,12 +170,24 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 
 
 ### Speculations
+* Speculation buffer management: New functionality for userspace.
+* Speculation ID implementation
+* Speculation actions
+* commit(): Action
+* discard(): Action
+* speculate(): Action
+* speculation() : Subroutine
+
+<br>Speculative tracing in the legacy implementation used kernel-side buffers tracing data, and it would copy the tracing data to the main output buffer upon commit (or discard the buffer).  This model is difficult to implement without kernel modifications because of how much work is require at the kernel level.
+
+<br>A new implementation will be used for speculative tracing where the handling of speculations is managed at the userspace level instead.  When a speculation is started, a unique tag ID will be generated and all tracing data that is generated from that point forward will be tagged with this ID.  As userspace processes the output buffer, it will append any tagged data to its respective speculation buffer.  When a commit() is encountered, the stored data will be processed as part of the main tracing data stream.  If a discard() is encountered, the stored data is dropped.
+
 ### Actions
 * `breakpoint()`	
 * `chill(int)`	
 * `clear(@)`	
 * `commit(int)`	
-* `denormalize(@)`	
+* `denormalize(@)` : **DONE** in release 2.0.0-1.5
 * `discard(int)`	
 * `exit(int)`: **DONE** in release 2.0.0-1.0	
 * `freopen(@, ...)`: **DONE** in release 2.0.0-1.3
@@ -178,11 +196,11 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 * `func(uintptr_t)`	
 * `jstack([uint32_t], [uint32_t])`	
 * `mod(uintptr_t)`	
-* `normalize(@, [uint64])`	
+* `normalize(@, [uint64])`: **DONE** in release 2.0.0-1.5
 * `panic()`	
 * `pcap(void*, int)`	
 <br> Notes: It is unclear how we can do this without kernel support, unless BPF already provides access to this data.	
-* `printa(@, ...)`	
+* `printa(@, ...)`	: **DONE** in release 2.0.0-1.4
 * `printf(string, ...)`	**DONE** in release 2.0.0-1.2	
 <br> Notes: Numeric values only.
 * `raise(int)` **DONE** in release 2.0.0-1.2	
@@ -190,7 +208,7 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 * `setopt(const char *, [const char *])`	
 * `speculate(int)`	
 <br> Notes: The speculative tracing support is still under design.	
-* `stack([uint32_t])`	
+* `stack([uint32_t])`	: **Targeted** 2.0.0-1.6
 * `stop()`	
 * `sym(uintptr_t)`	
 * `system(@, ...)` : **DONE** in release 2.0.0-1.3	
@@ -205,7 +223,7 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 * `uaddr(uintptr_t)`	
 * `ufunc(uintptr_t)`	
 * `umod(uintptr_t)`	
-* `ustack([uint32_t]. [uint32_t]))`	
+* `ustack([uint32_t]. [uint32_t]))`: **Targeted** 2.0.0-1.6
 * `usym(uintptr_t)`	
 	
 	
@@ -214,7 +232,7 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 
 * alloca
 * basename
-* bcopy Notes: See BPF function memcpy().
+* bcopy Notes: **Targeted** 2.0.0-1.6 See BPF function memcpy().
 * cleanpath
 * copyin
 * copyinstr
@@ -226,7 +244,7 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 * htonl
 * htonll
 * htons
-* index Notes: Same as strchr().
+* index Notes: **Targeted** 2.0.0-1.6 Same as strchr().
 * inet_ntoa
 * inet_ntoa6
 * inet_ntop
@@ -242,20 +260,21 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 * ntohs
 * progenyof
 * rand
-* rindex Notes: Same as strrchr().
+* rindex **Targeted** 2.0.0-1.6 Notes: Same as strrchr().
 * rw_iswriter
 * rw_read_held
 * rw_write_held
 * speculation
-* strchr Notes: Optimization: strchr() on constant string and char.
-* strjoin Notes: A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
-* strlen Notes: See BPF function strnlen(). Optimization; strlen() on constant strings.
-* strrchr Notes: Optimization; strrchr() on constant string and char.
+* strchr **Targeted** 2.0.0-1.6 Notes: Optimization: strchr() on constant string and char.
+* strjoin **Targeted** 2.0.0-1.6 Notes: A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
+* strlen **Targeted** 2.0.0-1.6 Notes: See BPF function strnlen(). Optimization; strlen() on constant strings.
+* strrchr **Targeted** 2.0.0-1.6 Notes: Optimization; strrchr() on constant string and char.
 
 * strstr Notes:	Optimization: strstr() on constant strings.
 * strtok
-* substr Notes:	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
+* substr **Targeted** 2.0.0-1.6 Notes:	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
 
+## Stack Traces: **Targeted** 2.0.0-1.6
 ## Output formatting
 ### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
 Description needed
@@ -276,9 +295,9 @@ Description needed
 * END probe semantics: **DONE** in release 2.0.0-1.3 (END probe must fire after all other probes)
 
 **ERROR probe**
-* Create probe: **TARGET** release 2.0.0-1.5
-* Determine probe info: **TARGET** Release 2.0.0-1.5	
-* Implement trampoline: **TARGET** release 2.0.0-1.5
+* Create probe: **DONE** release 2.0.0-1.5
+* Determine probe info: **DONE** Release 2.0.0-1.5	
+* Implement trampoline: **DONE** release 2.0.0-1.5
 	
 ### Timer based tracing (profile and tick)
 **profile probes**
@@ -312,12 +331,31 @@ Description needed
 * Standard DTrace probes: Provide the standard set of DTrace SDT probes. This requires a kernel patch. Where the first implementation of DTrace on Linux provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace in the current form will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).
 
 ### Userspace Process Tracing (pid and USDT)
-* Discover probe points	
-* Create probes: **DONE** in release 2.0.0-1.2
-* Determine probe info	
-* Implement trampoline		
-* Probe cleanup			
+####pid probes
+
+The implementation of the PID provider (function boundary tracing for userspace and arbitrary instruction tracing for userspace) is build upon the uprobes support provided by the Linux kernel through the perf event sub-system.  Because PID probes are grouped in process-specific providers whereas the underlying uprobes are inode based, a level of indirection is needed to implement PID probes in DTrace.  This is done by associating the process-specific probes with their corresponding uprobes based "real" probe (belonging to a generic, system-wide "pid" provider).  In other words, when a pid probe is requested for pid1234:a.out:func:entry, we first create a pid-provider probe pid:0x12ab:func:entry (representing the underlying uprobe) if it does not exist yet.  We then associate the pid1234:a.out:func:entry probe with that pid:0x12ab:func:entry probe.
+
+<br>When the final probe program for that pid:0x12ab:func:entry probe is being constructed, clauses for all associated probes are included in the program, with a conditional preceding each to ensure the correct clauses are executed based on the PID of the process that triggered the probe.
+
+<br>Additional changes that are needed for the pid provider include changing the notification mechanism for process death to use an eventfd so that the epoll_wait() that waits for trace buffer data will also be triggered for process death notifications.
+* Discover probe points	**DONE** in release 2.0.0-1.5
+* Create probes: **DONE** in release 2.0.0-1.5
+* Implement dynamic provider creating: **DONE** in release 2.0.0-1.5
+* Implement dynamic probe creation: **DONE** in release 2.0.0-1.5
+* Implement probe and provider cleanup upon error during compilation: **DONE** in release 2.0.0-1.5
+* Implement meta-probe support : **DONE** in release 2.0.0-1.5
+* Determine probe info	: **DONE** in release 2.0.0-1.5
+* Implement trampoline	: **DONE** in release 2.0.0-1.5
+* Implement provider-controlled clause call code generation: **DONE** in release 2.0.0-1.5
+* Probe cleanup	: **DONE** in release 2.0.0-1.5	
 	
+####USDT Probes
+* Discover probe points
+* Create probes	
+* Determine probe info	
+* Implement trampoline	
+* Probe cleanup
+
 ## Language implementation features
 * Compilation of D clauses into BPF code: **DONE** in release 2.0.0-0.1	
 * BPF probe program as trampoline to compiled D clauses: **DONE**  in release 2.0.0-0.1	
