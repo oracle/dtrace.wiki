@@ -332,12 +332,10 @@ Description needed
 * Standard DTrace probes: Provide the standard set of DTrace SDT probes. This requires a kernel patch. Where the first implementation of DTrace on Linux provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace in the current form will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).
 
 ### Userspace Process Tracing (pid and USDT)
-####pid probes
+#### pid probes
 
 The implementation of the PID provider (function boundary tracing for userspace and arbitrary instruction tracing for userspace) is build upon the uprobes support provided by the Linux kernel through the perf event sub-system.  Because PID probes are grouped in process-specific providers whereas the underlying uprobes are inode based, a level of indirection is needed to implement PID probes in DTrace.  This is done by associating the process-specific probes with their corresponding uprobes based "real" probe (belonging to a generic, system-wide "pid" provider).  In other words, when a pid probe is requested for pid1234:a.out:func:entry, we first create a pid-provider probe pid:0x12ab:func:entry (representing the underlying uprobe) if it does not exist yet.  We then associate the pid1234:a.out:func:entry probe with that pid:0x12ab:func:entry probe.
-
 <br>When the final probe program for that pid:0x12ab:func:entry probe is being constructed, clauses for all associated probes are included in the program, with a conditional preceding each to ensure the correct clauses are executed based on the PID of the process that triggered the probe.
-
 <br>Additional changes that are needed for the pid provider include changing the notification mechanism for process death to use an eventfd so that the epoll_wait() that waits for trace buffer data will also be triggered for process death notifications.
 * Discover probe points	**DONE** in release 2.0.0-1.5
 * Create probes: **DONE** in release 2.0.0-1.5
@@ -350,7 +348,7 @@ The implementation of the PID provider (function boundary tracing for userspace 
 * Implement provider-controlled clause call code generation: **DONE** in release 2.0.0-1.5
 * Probe cleanup	: **DONE** in release 2.0.0-1.5	
 	
-####USDT Probes
+#### USDT Probes
 * Discover probe points
 * Create probes	
 * Determine probe info	
