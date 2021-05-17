@@ -2,7 +2,7 @@
 
 Fifth errata of the standalone userspace implementation.
 
-** This is a pre-release with limited functionality. **
+_This is a pre-release with limited functionality._
 
 ### New features:
 
@@ -33,10 +33,10 @@ pragma.
 available disassembly listings has been updated. The value of <N> is the
 sum of any number of the following available listings:
 
- * 1 = After compilation and assembly of a clause function.
- * 2 = After constructing a probe program.
- * 4 = After linking dependencies into a probe program.
- * 8 = After all processing, prior to loading a probe program.
+  `1 = After compilation and assembly of a clause function.`<br>
+  `2 = After constructing a probe program.`<br>
+  `4 = After linking dependencies into a probe program.`<br>
+  `8 = After all processing, prior to loading a probe program.`
 
 ### Packaging changes:
 
