@@ -1,11 +1,10 @@
-2.0.0-1.5.1 (Apr 12th, 2021)
-----------------------------
+## 2.0.0-1.5.1 (Apr 12th, 2021)
 
 Fifth errata of the standalone userspace implementation.
 
 ** This is a pre-release with limited functionality. **
 
-New features:
+### New features:
 
 - The pid provider has been implemented, enabling function boundary tracing
 at the userspace level (in shared libraries and executables). Future
@@ -34,16 +33,16 @@ pragma.
 available disassembly listings has been updated. The value of <N> is the
 sum of any number of the following available listings:
 
-- 1 = After compilation and assembly of a clause function.
-- 2 = After constructing a probe program.
-- 4 = After linking dependencies into a probe program.
-- 8 = After all processing, prior to loading a probe program.
+ * 1 = After compilation and assembly of a clause function.
+ * 2 = After constructing a probe program.
+ * 4 = After linking dependencies into a probe program.
+ * 8 = After all processing, prior to loading a probe program.
 
-Packaging changes:
+### Packaging changes:
 
 - Sample scripts have been added for building DTrace on Ubuntu.
 
-Bugfixes:
+### Bugfixes:
 
 - Various aggregations bug fixes: resetting aggregations, formatted printa(),
 not printing aggregations with no data (using per-aggregation latches), etc.
@@ -52,7 +51,7 @@ not printing aggregations with no data (using per-aggregation latches), etc.
 behavior (aligning each bit field to the size of the next largest integer
 type).
 
-Internal changes:
+### Internal changes:
 
 - The implementation of kernel tracepoint based providers has been reworked
 for greater consistency and to accommodate the needs of the new pid provider
@@ -82,7 +81,7 @@ releases.
 - The get_gvar() and set_gvar() pre-compiled BPF functions have been
 removed.
 
-Testsuite changes:
+### Testsuite changes:
 
 - New tests have been added or XFAIL annotations revised for new features.
 
@@ -94,7 +93,7 @@ library dependencies mean in the absence of any probes.
 
 - Some disassembly tests have been added.
 
-Known problems:
+### Known problems:
 
 - Some architecture (like aarch64) set aside a hardcoded amount of memory for
 JIT compiled BPF programs. Each program or sub-program takes up a whole
