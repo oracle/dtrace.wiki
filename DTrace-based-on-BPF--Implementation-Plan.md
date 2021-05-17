@@ -74,8 +74,9 @@ Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a
 Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
 **DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.<br>
 * Get value : 
- <br> (1) by value: for values of 8 bytes or less. **DONE** in release 2.0.0-1.0<br>
-          by value: for any size: **DONE** in release 2.0.0-1.5
+ <br> (1) by value: 
+         <br>(a) for values of 8 bytes or less. **DONE** in release 2.0.0-1.0
+         <br>(b) for any size: **DONE** in release 2.0.0-1.5
  <br> (2) by reference	
 	<br>(a) size <= 8: **DONE** in release 2.0.0-1.5
         <br>Notes: Reference to the stack location of the clause-local variable.
@@ -102,8 +103,9 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
      <br> NOTES: Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'gvars' BPF map value, each aligned at a 64-bit (8 byte) boundary.
 	
 * Get value: **DONE** in release 2.0.0-1.0	
-<br> (1) by value: For values of less than 8 bytes **DONE** in release 2.0.0-1.0
-<br>     by value: For values of any size. **DONE** in release 2.0.0-1.5	
+<br> (1) by value: 
+<br>     (a) For values of less than 8 bytes **DONE** in release 2.0.0-1.0
+<br>     (b) For values of any size. **DONE** in release 2.0.0-1.5	
 	
 <br> (2) by reference	
 <br>     Notes: Reference to the memory block in the gvar BPF map value for the global variable.
