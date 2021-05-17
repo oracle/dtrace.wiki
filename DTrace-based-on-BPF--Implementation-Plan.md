@@ -73,20 +73,22 @@ Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a
  <br> (2) size > 8 bytes: **DONE** in release 2.0.0-1.5 <br>
 Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
 **DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.<br>
-* Get value : **DONE** in release 2.0.0-1.0	
- <br> (1) by value: for values of 8 bytes or less. **DONE** in release 2.0.0-1.0	<br>
+* Get value : 
+ <br> (1) by value: for values of 8 bytes or less. **DONE** in release 2.0.0-1.0<br>
           by value: for any size: **DONE** in release 2.0.0-1.5	<br>
  <br> (2) by reference	
-	<br>(a) size <= 8
+	<br>(a) size <= 8: **DONE** in release 2.0.0-1.5<br>
         <br>Notes: Reference to the stack location of the clause-local variable.
-        <br>DESIGN CHANGE: Reference to the storage location of the clause-local variable in the 'lvars' BPF map value.
-        <br> (b) size > 8	
+        <br>**DESIGN CHANGE**: 2.0.0-1.5 Reference to the storage location of the clause-local variable in the 'lvars' BPF map value.
+        <br> (b) size > 8 : **DONE** in release 2.0.0-1.5<br>
 	<br> Notes: Reference to the memory block in the mem BPF map value for the clause-local variable.
 * Set value	
 	<br>(1) size <= 8 : **DONE** in release 2.0.0-1.0	
 	<br> Notes: Direct store to the stack location.
-        <br> (2) size > bytes	
-        <br> Notes: Sequence of stores to the memory block in the mem BPF map value for the clause-local variable.
+        <br> **DESIGN CHANGE**: 2.0.0-1.5	
+	 Direct store to the storage location of the clause-local -variable in the 'lvars' BPF map valu
+        <br> (2) size > 8 bytes	**DONE** in release 2.0.0-1.5	
+        <br> Notes: memcpy() to the storage location of the clause-local -variable in the 'lvars' BPF map value.
 
 ### Global variables
 
