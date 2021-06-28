@@ -15,7 +15,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <br> Notes: Raw probe argument	dctx.argv[0] .. dctx.argv[9]
 * args	
 <br> Notes: Mapped (possibly translated) arguments	
-* caller	
+* caller: **DONE** in release 2.0.0-1.6
 <br> Notes: Function that called the one the probe fired in	
 * curcpu: **DONE** in release 2.0.0-1.2
 <br> Notes: CPU on which the probe fired. Use BPF helper: bpf_get_smp_processor_id()
@@ -23,8 +23,9 @@ There are two approaches possible for implementing built-in variables.  We can e
 <br> Notes: Task in which the probe fired. Use BPF helper: bpf_get_current_task()
 * epid	: **DONE** in release 2.0.0-1.2	
 <br> Notes: Enabled probe ID. dctx->mst→epid (resolved at program load time)
-* errno	
-* execname	
+* errno: **DONE** in release 2.0.0-1.6
+<br> Notes: Return code of the current system call. It will only have a non-zero value during the processing of the syscall return probe. In all other cases it is 0.
+* execname: **PLANNED**: 2.0.0-1.7
 <br> Notes: Executable name of the current task. Use BPF helper: bpf_get_current_comm()
 * gid: **DONE** in release 2.0.0-1.2	
 <br> Notes: Group ID of the current task. Use BPF helper: bpf_get_current_uid_gid()
@@ -36,27 +37,27 @@ There are two approaches possible for implementing built-in variables.  We can e
 <br> Notes: Process ID of current task. Use BPF helper: bpf_get_current_pid_tgid()
 * ppid	: **DONE** in release 2.0.0-1.3
 <br> Notes: Parent process ID of current task	BPF code to read task->real_parent→pid
-* probefunc	
+* probefunc:  **DONE** in release 2.0.0-1.6
 <br> Notes: Probe description: function name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* probemod
+* probemod:  **DONE** in release 2.0.0-1.6
 <br> Notes: Probe description: module name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* probename	
+* probename:  **DONE** in release 2.0.0-1.6
 <br> Notes: Probe description: probe name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* probeprov
+* probeprov:  **DONE** in release 2.0.0-1.6
 <br> Notes: Probe description: provider name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* stackdepth
+* stackdepth:  **DONE** in release 2.0.0-1.6
 * tid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Use BPF helper: bpf_get_current_pid_tgid()
 * timestamp : **DONE** in release 2.0.0-1.2	
 <br> Notes: Use BPF helper: bpf_ktime_get_ns()
-* ucaller
+* ucaller:  **DONE** in release 2.0.0-1.6
 <br> Notes: Userspace function calling function where probe fires	
 * uid : **DONE** in release 2.0.0-1.2	
 <br> Notes: Use BPF helper: bpf_get_current_uid_gid()
 * uregs	
-* ustackdepth	
+* ustackdepth:  **DONE** in release 2.0.0-1.6
 * vtimestamp	
-* walltimestamp	
+* walltimestamp:  **DONE** in release 2.0.0-1.6
 	
 	
 
