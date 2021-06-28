@@ -161,7 +161,7 @@ Strings are stored as a variable-length integer encoding its length, followed by
 <br> Notes: String length are stored as variable-length integers ahead of the actual string data bytes.
 
 <br> **String constants**
-*> Inline constants:  **DONE** in release 2.0.0-1.6
+* Inline constants:  **DONE** in release 2.0.0-1.6
 <br> Notes: Support for string constant explicitly included in source code (i.e. "...")
 * Dynamic ref'd:  **DONE** in release 2.0.0-1.6
 <br> Notes: Support for dynamically referenced string constants (e.g. probename)
@@ -256,7 +256,7 @@ Strings are stored as a variable-length integer encoding its length, followed by
 * `setopt(const char *, [const char *])`	
 * `speculate(int)`	
 <br> Notes: The speculative tracing support is still under design.	
-* `stack([uint32_t])`	: **Targeted** 2.0.0-1.6
+* `stack([uint32_t])`	: **DONE** in release 2.0.0-1.6
 * `stop()`	
 * `sym(uintptr_t)`	
 * `system(@, ...)` : **DONE** in release 2.0.0-1.3	
@@ -271,7 +271,7 @@ Strings are stored as a variable-length integer encoding its length, followed by
 * `uaddr(uintptr_t)`	
 * `ufunc(uintptr_t)`	
 * `umod(uintptr_t)`	
-* `ustack([uint32_t]. [uint32_t]))`: **Targeted** 2.0.0-1.6
+* `ustack([uint32_t]. [uint32_t]))`: **DONE** in release 2.0.0-1.6
 * `usym(uintptr_t)`	
 	
 	
@@ -280,7 +280,7 @@ Strings are stored as a variable-length integer encoding its length, followed by
 
 * alloca
 * basename
-* bcopy Notes: **Targeted** 2.0.0-1.6 See BPF function memcpy().
+* bcopy Notes: **Targeted** 2.0.0-1.7 See BPF function memcpy().
 * cleanpath
 * copyin
 * copyinstr
@@ -292,7 +292,7 @@ Strings are stored as a variable-length integer encoding its length, followed by
 * htonl
 * htonll
 * htons
-* index Notes: **Targeted** 2.0.0-1.6 Same as strchr().
+* index Notes: **Targeted** 2.0.0-1.7 Same as strchr().
 * inet_ntoa
 * inet_ntoa6
 * inet_ntop
@@ -308,21 +308,27 @@ Strings are stored as a variable-length integer encoding its length, followed by
 * ntohs
 * progenyof
 * rand
-* rindex **Targeted** 2.0.0-1.6 Notes: Same as strrchr().
+* rindex **Targeted** 2.0.0-1.7 Notes: Same as strrchr().
 * rw_iswriter
 * rw_read_held
 * rw_write_held
 * speculation
-* strchr **Targeted** 2.0.0-1.6 Notes: Optimization: strchr() on constant string and char.
-* strjoin **Targeted** 2.0.0-1.6 Notes: A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
-* strlen **Targeted** 2.0.0-1.6 Notes: See BPF function strnlen(). Optimization; strlen() on constant strings.
-* strrchr **Targeted** 2.0.0-1.6 Notes: Optimization; strrchr() on constant string and char.
+* strchr **Targeted** 2.0.0-1.7 Notes: Optimization: strchr() on constant string and char.
+* strjoin **Targeted** 2.0.0-1.7 Notes: A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
+* strlen **DONE**in release 2.0.0-1.6 Notes: See BPF function strnlen(). Optimization; strlen() on constant strings.
+* strrchr **Targeted** 2.0.0-1.7 Notes: Optimization; strrchr() on constant string and char.
 
-* strstr Notes:	Optimization: strstr() on constant strings.
-* strtok
-* substr **Targeted** 2.0.0-1.6 Notes:	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
+* strstr **Targeted** 2.0.0-1.7 Notes:	Optimization: strstr() on constant strings.
+* strtok **Targeted** 2.0.0-1.7
+* substr **Targeted** 2.0.0-1.7 Notes:	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
 
-## Stack Traces: **Targeted** 2.0.0-1.6
+## Stack Traces: **DONE** 2.0.0-1.6
+They are working as well as in V1. We use the kernel backtrace capability (BPF helper function).
+
+## Management of Scratch Space
+Strings need this, etc etc
+**Tergeted** 2.0.0-1.7
+
 ## Output formatting
 ### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
 Description needed
