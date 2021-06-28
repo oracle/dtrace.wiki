@@ -74,7 +74,7 @@ Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a
  <br> (2) size > 8 bytes: **DONE** in release 2.0.0-1.5 <br>
 Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
 **DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
-<br>Size-align data: **DONE** in release 2.0.0-1.6 <br>
+<br> (3) Size-align data: **DONE** in release 2.0.0-1.6 <br>
 Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries<br>
 
 * Get value : 
@@ -105,7 +105,7 @@ Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper
 <br> **DESIGN CHANGE**: 2.0.0-1.5: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
 <br> (2) size > 8 bytes : **DONE** in release 2.0.0-1.5
 <br> NOTES: Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'gvars' BPF map value, each aligned at a 64-bit (8 byte) boundary.
-<br>Size-align data: **DONE** in release 2.0.0-1.6 <br>
+<br> (3) Size-align data: **DONE** in release 2.0.0-1.6 <br>
 Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries<br>
 
 * Get value: **DONE** in release 2.0.0-1.0	
@@ -189,6 +189,8 @@ Strings are stored as a variable-length integer encoding its length, followed by
 
 
 ### Associative arrays
+TBD
+
 ### Aggregations
 * Implement aggregations as variables : **DONE** release 2.0.0-1.4	
 <br> Notes: Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.	
