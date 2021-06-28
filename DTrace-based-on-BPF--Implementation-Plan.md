@@ -73,7 +73,10 @@ Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a
 <br>**DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
  <br> (2) size > 8 bytes: **DONE** in release 2.0.0-1.5 <br>
 Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
-**DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.<br>
+**DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
+<br>Size-align data: **DONE** in release 2.0.0-1.6 <br>
+Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries<br>
+
 * Get value : 
  <br> (1) by value: 
          <br>   (a) for values of 8 bytes or less. **DONE** in release 2.0.0-1.0
@@ -102,7 +105,9 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 <br> **DESIGN CHANGE**: 2.0.0-1.5: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
 <br> (2) size > 8 bytes : **DONE** in release 2.0.0-1.5
 <br> NOTES: Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'gvars' BPF map value, each aligned at a 64-bit (8 byte) boundary.
-	
+<br>Size-align data: **DONE** in release 2.0.0-1.6 <br>
+Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries<br>
+
 * Get value: **DONE** in release 2.0.0-1.0	
 <br> (1) by value: 
 <br>     (a) For values of less than 8 bytes **DONE** in release 2.0.0-1.0
@@ -141,7 +146,45 @@ Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence o
 <br>     (b) size > 8	
 
 	
-### Strings: **IN PROGRESS** targeted 2.0.0-1.6
+### Strings:
+
+<br> Consolidated string table:  **DONE** in release 2.0.0-1.6
+<br> Notes: While every DIFO (compiled clause) has its own string table, a global one is necessary to avoid duplicating string constants between BPF programs.
+<br> Add probe description components to string table:  **DONE** in release 2.0.0-1.6
+<br> Notes: Support for probeprov, probemod, probefun, and probename requires those strings (for all enabled probes) to be added to the string table.
+<br> Create 'probes' BPF map:  **DONE** in release 2.0.0-1.6
+<br> Notes: The mapping from probe ID to probeprov, probemod, probefun, and probename is to be stored in a BPF map so clauses can retrieve the correct values.
+<br> Variable-length integers:  **DONE** in release 2.0.0-1.6
+<br> Notes: String length are stored as variable-length integers ahead of the actual string data bytes.
+
+<br> **String constants**
+<br> Inline constants:  **DONE** in release 2.0.0-1.6
+<br> Notes: Support for string constant explicitly included in source code (i.e. "...")
+<br> Dynamic ref'd:  **DONE** in release 2.0.0-1.6
+<br> Notes: Support for dynamically referenced string constants (e.g. probename)
+
+<br> **Dynamic strings**
+<br> Kernel strings
+<br> Notes: Support to retrieve (load) strings from kernel addresses
+<br> Userspace strings
+<br> Notes: Support to retrieve (load) strings from userspace adresses
+
+<br> **Functions**
+<br> index()
+<br> Notes: Same as strstr()
+<br> rindex()
+<br> strchr()
+<br> strjoin()
+<br> Notes: Store sum of lengths, memcpy() 1st string (omit NUL), and memcpy() 2nd string (incl. NUL)
+<br> strlen():  **DONE** in release 2.0.0-1.6
+<br> Notes: Use dt_vint2int()
+<br> strrchr()
+<br> strstr()
+<br> strtok()
+<br> substr()
+<br> Notes: Store length of slice, memcpy() slice, and append NUL
+
+
 ### Associative arrays
 ### Aggregations
 * Implement aggregations as variables : **DONE** release 2.0.0-1.4	
