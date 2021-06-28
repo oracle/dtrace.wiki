@@ -147,41 +147,44 @@ Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper
 
 	
 ### Strings:
-
-<br> Consolidated string table:  **DONE** in release 2.0.0-1.6
+Due to limitations in the BPF implementation and the strict validation rules of the BPF verifier, string handling requires custom BPF functions.  DTrace is designed around a concept of fixed length string space which makes the implementation easier but it also wastes a lot of space.  In addition, it would be very expensive to have to perform a strlen() operation as part of string manipulation operations.
+<br>
+Strings are stored as a variable-length integer encoding its length, followed by a 0-terminated sequence of data bytes.  This provides a compact format that eliminates the need to recalculate the length of the string.
+<br>
+* Consolidated string table:  **DONE** in release 2.0.0-1.6
 <br> Notes: While every DIFO (compiled clause) has its own string table, a global one is necessary to avoid duplicating string constants between BPF programs.
-<br> Add probe description components to string table:  **DONE** in release 2.0.0-1.6
+* Add probe description components to string table:  **DONE** in release 2.0.0-1.6
 <br> Notes: Support for probeprov, probemod, probefun, and probename requires those strings (for all enabled probes) to be added to the string table.
-<br> Create 'probes' BPF map:  **DONE** in release 2.0.0-1.6
+* Create 'probes' BPF map:  **DONE** in release 2.0.0-1.6
 <br> Notes: The mapping from probe ID to probeprov, probemod, probefun, and probename is to be stored in a BPF map so clauses can retrieve the correct values.
-<br> Variable-length integers:  **DONE** in release 2.0.0-1.6
+* Variable-length integers:  **DONE** in release 2.0.0-1.6
 <br> Notes: String length are stored as variable-length integers ahead of the actual string data bytes.
 
 <br> **String constants**
-<br> Inline constants:  **DONE** in release 2.0.0-1.6
+*> Inline constants:  **DONE** in release 2.0.0-1.6
 <br> Notes: Support for string constant explicitly included in source code (i.e. "...")
-<br> Dynamic ref'd:  **DONE** in release 2.0.0-1.6
+* Dynamic ref'd:  **DONE** in release 2.0.0-1.6
 <br> Notes: Support for dynamically referenced string constants (e.g. probename)
 
 <br> **Dynamic strings**
-<br> Kernel strings
+* Kernel strings
 <br> Notes: Support to retrieve (load) strings from kernel addresses
-<br> Userspace strings
+* Userspace strings
 <br> Notes: Support to retrieve (load) strings from userspace adresses
 
 <br> **Functions**
-<br> index()
+* index()
 <br> Notes: Same as strstr()
-<br> rindex()
-<br> strchr()
-<br> strjoin()
+* rindex()
+* strchr()
+* strjoin()
 <br> Notes: Store sum of lengths, memcpy() 1st string (omit NUL), and memcpy() 2nd string (incl. NUL)
-<br> strlen():  **DONE** in release 2.0.0-1.6
+* strlen():  **DONE** in release 2.0.0-1.6
 <br> Notes: Use dt_vint2int()
-<br> strrchr()
-<br> strstr()
-<br> strtok()
-<br> substr()
+* strrchr()
+* strstr()
+* strtok()
+* substr()
 <br> Notes: Store length of slice, memcpy() slice, and append NUL
 
 
