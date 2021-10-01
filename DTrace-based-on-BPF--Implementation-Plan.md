@@ -1385,11 +1385,17 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 ## Output formatting
 ### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
 Description needed
-**DONE (2.0.0-1.2)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 ### Flow indent
 Description needed
-**DONE (2.0.0-1.2)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 ## Providers
 ### dtrace (BEGIN, END, and ERROR)
