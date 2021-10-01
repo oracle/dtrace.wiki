@@ -1041,295 +1041,276 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <th colspan="1">Description</th>
 <th>Comments</th></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">alloca</pre></td>
+<td>alloca</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">basename</pre></td>
+<td>basename</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">bcopy</pre></td>
+<td>bcopy</td>
 <td>2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See BPF function memcpy(). Depends on alloca(), which depends on dynamic memory management</td>
 <td><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">cleanpath</pre></td>
+<td>cleanpath</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">copyin</pre></td>
+<td>copyin</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">copyinstr</pre></td>
+<td>copyinstr</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">copyinto</pre></td>
+<td>copyinto</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">d_path</pre></td>
+<td>d_path</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Added for Linux - we need to investigate if it is still needed.</td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">dirname</pre></td>
+<td>dirname</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">getmajor</pre></td>
+<td>getmajor</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">getminor</pre></td>
+<td>getminor</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">htonl</pre></td>
+<td>htonl</td>
 <td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">htonll</pre></td>
+<td>htonll</td>
 <td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">htons</pre></td>
+<td>htons</td>
 <td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">index</pre></td>
+<td>index</td>
 <td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See #Strings</td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">inet_ntoa</pre></td>
+<td>inet_ntoa</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">inet_ntoa6</pre></td>
+<td>inet_ntoa6</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">inet_ntop</pre></td>
+<td>inet_ntop</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
-<td>
-<pre class="moz-quote-pre">lltostr</pre></td>
+<td>lltostr</td>
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">msgdsize</pre></td>
+msgdsize</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Specific to Solaris - won't get implemented.</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">msgsize</pre></td>
+msgsize</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Specific to Solaris - won't get implemented.</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">mutex_owned</pre></td>
+mutex_owned</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">mutex_owner</pre></td>
+mutex_owner</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">mutex_type_adaptive</pre></td>
+mutex_type_adaptive</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">mutex_type_spin</pre></td>
+mutex_type_spin</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">ntohl</pre></td>
+ntohl</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">ntohll</pre></td>
+ntohll</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">ntohs</pre></td>
+ntohs</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">progenyof</pre></td>
+progenyof</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">rand</pre></td>
+rand</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">rindex</pre></td>
+rindex</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">rw_iswriter</pre></td>
+rw_iswriter</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">rw_read_held</pre></td>
+rw_read_held</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">rw_write_held</pre></td>
+rw_write_held</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">speculation</pre></td>
+speculation</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
-<td colspan="1"><span>See </span> <ac:link ac:anchor="Speculations" /> <span>.</span></td>
+<td colspan="1"><span>See Speculations<span>.</span></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">strchr</pre></td>
+strchr</td>
 <td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
-<td colspan="1">
-<pre class="moz-quote-pre">strjoin</pre></td>
-<td colspan="1"><br /></td>
+<td colspan="1">strjoin
+</td>
+<td colspan="1"></td>
 <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">strlen</pre></td>
+strlen</td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">strrchr</pre></td>
+strrchr</td>
 <td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">strstr</pre></td>
+strstr</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">strtok</pre></td>
+strtok</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
-<pre class="moz-quote-pre">substr</pre></td>
+substr</td>
 <td colspan="1"><br /></td>
 <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
 <td colspan="1">See #Strings</td>
