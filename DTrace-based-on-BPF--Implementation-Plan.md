@@ -651,28 +651,110 @@ Strings are stored as a variable-length integer encoding its length, followed by
 
 
 ### Associative arrays
-TBD
+The implementation of associative arrays in DTrace based on BPF can learn a lot from the legacy implementation.  The limiting conditions are near identical.  We must work with a limited storage pool that is set side ahead of time, and we need to be able to support dynamic allocation and deallocation without sleeping.  Static analysis of the D code being compiled allows us to determine the maximum element size.  The legacy implementation limits allocations for associative array elements to the calculated maximum element size so that all allocations are of the same size.
 
 ### Aggregations
-* Implement aggregations as variables : **DONE** release 2.0.0-1.4	
-<br> Notes: Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.	
-* Allocate space	: **DONE** release 2.0.0-1.4	
-<br> Notes: Aggregations are allocated as one or more 8-byte chunks (each storing a uint64_t) in the agg BPF per-cpu map value.
-* Data update mechanism	: **DONE** release 2.0.0-1.4	
-<br> Notes: Aggregation data is to be updated on a per-CPU basis (i.e. the CPU a probe executes on) in a lock-free, wait-free manner.  We use a latch sequence protected data-pair approach.
-* Consumer processing	: **DONE** release 2.0.0-1.4	
-<br> Notes: Processing aggregation data requires retrieving the agg BPF map and aggregating the data across the active CPUs.	
-* Functions	
-* `avg()`	: **DONE** release 2.0.0-1.4	
-* `count()`	: **DONE** release 2.0.0-1.4	
-* `llquantize()`	: **DONE** release 2.0.0-1.4	
-* `lquantize()`  : **DONE** release 2.0.0-1.4	
-* `max()`	: **DONE** release 2.0.0-1.4	
-* `min()`	: **DONE** release 2.0.0-1.4	
-* `quantize()`	: **DONE** release 2.0.0-1.4	
-* `stddev()`	: **DONE** release 2.0.0-1.4	
-* `sum()`	: **DONE** release 2.0.0-1.4	
-* Implement tuple indexed aggregations	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 11.8296%;" /> <col style="width: 8.30652%;" /> <col style="width: 7.85626%;" /> <col style="width: 58.1019%;" /> <col style="width: 13.9058%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>
+<p>Implement aggregations as variabes</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td>Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.</td>
+<td><br /></td></tr>
+<tr>
+<td>Allocate space</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td><span>Aggregations are allocated as one or more 8-byte chunks (each storing a uint64_t) in the </span> <em>aggs</em> <span> BPF per-CPU map value.</span></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">Data update mechanism</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td colspan="1">Aggregation data is to be updated on a per-CPU basis (i.e. the CPU a probe executes on) in a lock-free, wait-free manner.&nbsp; We use a latch sequence protected data-pair approach.</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Consumer processing</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td colspan="1">Processing aggregation data requires retrieving the agg BPF map and aggregating the data across the active CPUs.</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1"><strong>Functions</strong></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. avg()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. count()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. llquantize()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. lquantize()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. max()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. min()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. quantize()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. stddev()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. sum()</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>Implement tuple indexed aggregations</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td><br /></td></tr></tbody></table>
+
 
 <br>Aggregations used to be implemented with their own specific per-cpu output buffer (alongside the regular per-cpu trace data output buffer).  Space was allocated in the per-cpu buffer for the different aggregation data items (one or more uint64_t values), and the execution of aggregation actions caused these values to be updated.  When the consumer retrieved the aggregation buffer for a specific cpu, a buffer swap would take place to ensure that further probe firing would record aggregation data in a cleared buffer while the consumer processed the data in the now inactive buffer.
 
@@ -682,116 +764,623 @@ TBD
 
 
 ### Speculations
-* Speculation buffer management: New functionality for userspace.
-* Speculation ID implementation
-* Speculation actions
-* commit(): Action
-* discard(): Action
-* speculate(): Action
-* speculation() : Subroutine
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 13.7209%;" /> <col style="width: 7.67418%;" /> <col style="width: 7.31425%;" /> <col style="width: 48.1185%;" /> <col style="width: 23.1721%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th colspan="1">Comments</th></tr>
+<tr>
+<td>Speculation buffer management</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td><br /></td>
+<td>New functionality for userspace.</td>
+<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td>Speculation ID implementation</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td><strong>Speculation actions</strong></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. commit()</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td colspan="1">. discard()</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td colspan="1">. speculate()</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td colspan="1">. speculation()</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Subroutine <span style="color: rgb(255,0,0);"></span></td></tr></tbody></table>
 
 <br>Speculative tracing in the legacy implementation used kernel-side buffers tracing data, and it would copy the tracing data to the main output buffer upon commit (or discard the buffer).  This model is difficult to implement without kernel modifications because of how much work is require at the kernel level.
 
 <br>A new implementation will be used for speculative tracing where the handling of speculations is managed at the userspace level instead.  When a speculation is started, a unique tag ID will be generated and all tracing data that is generated from that point forward will be tagged with this ID.  As userspace processes the output buffer, it will append any tagged data to its respective speculation buffer.  When a commit() is encountered, the stored data will be processed as part of the main tracing data stream.  If a discard() is encountered, the stored data is dropped.
 
 ### Actions
-* `breakpoint()`	
-* `chill(int)`	
-* `clear(@)`	
-* `commit(int)`	
-* `denormalize(@)` : **DONE** in release 2.0.0-1.5
-* `discard(int)`	
-* `exit(int)`: **DONE** in release 2.0.0-1.0	
-* `freopen(@, ...)`: **DONE** in release 2.0.0-1.3
-<br> Notes: Variant of the printf() action.
-* `ftruncate()`	
-* `func(uintptr_t)`	
-* `jstack([uint32_t], [uint32_t])`	
-* `mod(uintptr_t)`	
-* `normalize(@, [uint64])`: **DONE** in release 2.0.0-1.5
-* `panic()`	
-* `pcap(void*, int)`	
-<br> Notes: It is unclear how we can do this without kernel support, unless BPF already provides access to this data.	
-* `printa(@, ...)`	: **DONE** in release 2.0.0-1.4
-* `printf(string, ...)`	**DONE** in release 2.0.0-1.2	
-<br> Notes: Numeric values only.
-* `raise(int)` **DONE** in release 2.0.0-1.2	
-<br> Notes: Send a signal to the running task. Use BPF helper: bpf_send_signal()
-* `setopt(const char *, [const char *])`	
-* `speculate(int)`	
-<br> Notes: The speculative tracing support is still under design.	
-* `stack([uint32_t])`	: **DONE** in release 2.0.0-1.6
-* `stop()`	
-* `sym(uintptr_t)`	
-* `system(@, ...)` : **DONE** in release 2.0.0-1.3	
-<br> Notes: Variant of the printf() action.
-* `trace(@)`	**DONE** in release 2.0.0-1.0 and 2.0.0-1.2
-<br> Notes: 2.0.0-1.0: Raw numeric values as signed 64-bit integers
-<br> Notes: 2.0.0-1.2: Enhancement of DTrace (first implementation) behaviour by providing consistent output based on sign and bit-width of the value.
-<br> Notes: Numeric values only.
 
-* `tracemem(@, size_t, [size_t])	`
-* `trunc(@, [uint64_t])`	
-* `uaddr(uintptr_t)`	
-* `ufunc(uintptr_t)`	
-* `umod(uintptr_t)`	
-* `ustack([uint32_t]. [uint32_t]))`: **DONE** in release 2.0.0-1.6
-* `usym(uintptr_t)`	
-	
+<table class="wrapped relative-table" style="width: 100.0%;"><colgroup> <col style="width: 13.7112%;" /> <col style="width: 7.58684%;" /> <col style="width: 7.40402%;" /> <col style="width: 48.1718%;" /> <col style="width: 23.1261%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th colspan="1">Comments</th></tr>
+<tr>
+<td>breakpoint()</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>chill(int)</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>clear(@)</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>commit(int)</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1">See <ac:link ac:anchor="Speculations" />.</td></tr>
+<tr>
+<td>denormalize(@)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>discard(int)</td>
+<td colspan="1"><br /></td>
+<td>
+<p><br /></p></td>
+<td><br /></td>
+<td colspan="1">See <ac:link ac:anchor="Speculations" />.</td></tr>
+<tr>
+<td>exit(int)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>freopen(@, ...)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td><span>Variant of the printf() action.</span></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>ftruncate()</td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">func(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>jstack([uint32_t], [<ac:link><ri:page ri:content-title="uint32_t" /><ac:plain-text-link-body><![CDATA[uint32_t]]></ac:plain-text-link-body></ac:link>])</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">mod(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>normalize(@, [uint64])</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td>panic()</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>pcap(void*, int)</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td>It is unclear how we can do this without kernel support, unless BPF already provides access to this data.</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>printa(@, ...)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>printf(string, ...)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td><br /></td>
+<td colspan="1">Numeric values only.</td></tr>
+<tr>
+<td>raise(int)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>Send a signal to the running task. Use BPF helper: bpf_send_signal()</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>setopt(const char *, [<ac:link><ri:page ri:content-title="const char *" /><ac:plain-text-link-body><![CDATA[const char *]]></ac:plain-text-link-body></ac:link>])</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td>speculate(int)</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td colspan="1">See <ac:link ac:anchor="Speculations" />.</td></tr>
+<tr>
+<td>stack([uint32_t])</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">stop()</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">sym(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">system(@, ...)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td colspan="1"><span>Variant of the printf() action.</span></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">trace(@)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">
+<p>2.0.0-1.0</p>
+<p>2.0.0-1.2</p></td>
+<td colspan="1">
+<p>2.0.0-1.0: Raw numeric values as signed 64-bit integers</p>
+<p>2.0.0-1.2: <a href="https://bug.oraclecorp.com/pls/bug/webbug_print.showbug?c_rptno=31407534">[Orabug: 31407534]</a> Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.</p></td>
+<td colspan="1">Numeric values only.</td></tr>
+<tr>
+<td colspan="1">tracemem(@, size_t, [<ac:link><ri:page ri:content-title="size_t" /><ac:plain-text-link-body><![CDATA[size_t]]></ac:plain-text-link-body></ac:link>])</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">trunc(@, [uint64_t])</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">uaddr(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">ufunc(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">umod(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">ustack([uint32_t]. [uint32_t]))</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">usym(uintptr_t)</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 	
 	
 ### Subroutines
 
-* alloca
-* basename
-* bcopy Notes: **Targeted** 2.0.0-1.7 See BPF function memcpy().
-* cleanpath
-* copyin
-* copyinstr
-* copyinto
-* d_path Notes: Added for Linux - we need to investigate if it is still needed.
-* dirname
-* getmajor
-* getminor
-* htonl
-* htonll
-* htons
-* index Notes: **Targeted** 2.0.0-1.7 Same as strchr().
-* inet_ntoa
-* inet_ntoa6
-* inet_ntop
-* lltostr
-* msgdsize: Specific to Solaris - won't get implemented.
-* msgsize: Specific to Solaris - won't get implemented.
-* mutex_owned
-* mutex_owner
-* mutex_type_adaptive
-* mutex_type_spin
-* ntohl
-* ntohll
-* ntohs
-* progenyof
-* rand
-* rindex **Targeted** 2.0.0-1.7 Notes: Same as strrchr().
-* rw_iswriter
-* rw_read_held
-* rw_write_held
-* speculation
-* strchr **Targeted** 2.0.0-1.7 Notes: Optimization: strchr() on constant string and char.
-* strjoin **Targeted** 2.0.0-1.7 Notes: A sequence of 2 memcpy()s ought to be able to do this. Optimization: strjoin() on constant strings.
-* strlen **DONE**in release 2.0.0-1.6 Notes: See BPF function strnlen(). Optimization; strlen() on constant strings.
-* strrchr **Targeted** 2.0.0-1.7 Notes: Optimization; strrchr() on constant string and char.
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.3646%;" /> <col style="width: 8.30934%;" /> <col style="width: 6.77366%;" /> <col style="width: 47.0528%;" /> <col style="width: 21.4995%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th>Target Release</th>
+<th colspan="1">In Release</th>
+<th colspan="1">Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">alloca</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">basename</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">bcopy</pre></td>
+<td>2.0.0-1.9</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See BPF function memcpy(). Depends on alloca(), which depends on dynamic memory management</td>
+<td><span style="color: rgb(255,0,0);"></span></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">cleanpath</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">copyin</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">copyinstr</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">copyinto</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">d_path</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Added for Linux - we need to investigate if it is still needed.</td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">dirname</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">getmajor</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">getminor</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">htonl</pre></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">htonll</pre></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">htons</pre></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">index</pre></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See #Strings</td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">inet_ntoa</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">inet_ntoa6</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">inet_ntop</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">lltostr</pre></td>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">msgdsize</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Specific to Solaris - won't get implemented.</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">msgsize</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Specific to Solaris - won't get implemented.</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">mutex_owned</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">mutex_owner</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">mutex_type_adaptive</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">mutex_type_spin</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">ntohl</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">ntohll</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">ntohs</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">progenyof</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">rand</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">rindex</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">rw_iswriter</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">rw_read_held</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">rw_write_held</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">speculation</pre></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><span>See </span> <ac:link ac:anchor="Speculations" /> <span>.</span></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">strchr</pre></td>
+<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">strjoin</pre></td>
+<td colspan="1"><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">strlen</pre></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">strrchr</pre></td>
+<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">strstr</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">strtok</pre></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<pre class="moz-quote-pre">substr</pre></td>
+<td colspan="1"><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+<td colspan="1">See #Strings</td>
+<td colspan="1"><br /></td></tr></tbody></table>
 
-* strstr **Targeted** 2.0.0-1.7 Notes:	Optimization: strstr() on constant strings.
-* strtok **Targeted** 2.0.0-1.7
-* substr **Targeted** 2.0.0-1.7 Notes:	A memcpy() ought to be able to do this. Optimization: substr() on a constant string.
 
-## Stack Traces: **DONE** 2.0.0-1.6
+
+## Stack Traces
+
 They are working as well as in V1. We use the kernel backtrace capability (BPF helper function).
 
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.6)</strong></th></tr></tbody></table>
+
 ## Management of Scratch Space
-Strings need this, etc etc
-**Tergeted** 2.0.0-1.7
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.3406%;" /> <col style="width: 8.30652%;" /> <col style="width: 7.31566%;" /> <col style="width: 46.4643%;" /> <col style="width: 21.5729%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th>Target Release</th>
+<th colspan="1">In Release</th>
+<th colspan="1">Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>
+<pre class="moz-quote-pre">stack space</pre></td>
+<td><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">string space</td>
+<td colspan="1"><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">alloca space</td>
+<td colspan="1">2.0.0-1.9</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+<p>Various internal functions such as string manipulation functions and stack trace retrieval need temporary storage.&nbsp; The D language supports explicit allocation of some temporary storage (for the duration of a clause) using the alloca() function.&nbsp; This represents two distinct cases of scratch space needs.&nbsp; The legacy implementation used a rather simplistic but guaranteed approach: all storage requests were cumulative.&nbsp; This means that there was no reuse of any scratch space within the execution of an action.&nbsp; This made space management very easy but it also wasted space.</p>
+<p>Since DTrace based on BPF uses entire clauses rather than actions as compilation units the waste of scratch space is more significant.&nbsp; On the other hand, the fact that strings have a known maximum size and given an upper limit for stack trace depth, we can determine a fixed storage size that is sufficient to satisfy the needs of string functions (even in the common case of nested function calls) and of stack trace retrieval functions.&nbsp; We also know that an expression cannot combine string functions and stack trace functions, so the same scratch space can be used to support both needs.</p>
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th><strong title="">IN PROGRESS<br /></strong></th></tr></tbody></table>
 
 ## Output formatting
 ### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
