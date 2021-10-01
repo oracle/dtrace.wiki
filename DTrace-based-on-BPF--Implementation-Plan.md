@@ -853,7 +853,7 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <td colspan="1"><br /></td>
 <td><br /></td>
 <td><br /></td>
-<td colspan="1">See <ac:link ac:anchor="Speculations" />.</td></tr>
+<td colspan="1">See Speculations.</td></tr>
 <tr>
 <td>denormalize(@)</td>
 <td colspan="1"><br /></td>
@@ -892,7 +892,7 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
-<td>jstack([uint32_t], [<ac:link><ri:page ri:content-title="uint32_t" /><ac:plain-text-link-body><![CDATA[uint32_t]]></ac:plain-text-link-body></ac:link>])</td>
+<td>jstack([uint32_t], [uint32_t])</td>
 <td colspan="1"><br /></td>
 <td><br /></td>
 <td><br /></td>
@@ -940,7 +940,7 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <td>Send a signal to the running task. Use BPF helper: bpf_send_signal()</td>
 <td colspan="1"><br /></td></tr>
 <tr>
-<td>setopt(const char *, [<ac:link><ri:page ri:content-title="const char *" /><ac:plain-text-link-body><![CDATA[const char *]]></ac:plain-text-link-body></ac:link>])</td>
+<td>setopt(const char *, [const char *])</td>
 <td colspan="1"><br /></td>
 <td><br /></td>
 <td><br /></td>
@@ -986,7 +986,7 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <p>2.0.0-1.2: <a href="https://bug.oraclecorp.com/pls/bug/webbug_print.showbug?c_rptno=31407534">[Orabug: 31407534]</a> Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.</p></td>
 <td colspan="1">Numeric values only.</td></tr>
 <tr>
-<td colspan="1">tracemem(@, size_t, [<ac:link><ri:page ri:content-title="size_t" /><ac:plain-text-link-body><![CDATA[size_t]]></ac:plain-text-link-body></ac:link>])</td>
+<td colspan="1">tracemem(@, size_t, [size_t])</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
