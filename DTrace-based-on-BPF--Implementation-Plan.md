@@ -1394,6 +1394,7 @@ Description needed
 ## Providers
 ### dtrace (BEGIN, END, and ERROR)
 **BEGIN and END probes**
+
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.078%;" /> <col style="width: 6.93241%;" /> <col style="width: 6.93241%;" /> <col style="width: 43.6742%;" /> <col style="width: 27.383%;" /> </colgroup>
 <tbody>
 <tr>
@@ -1441,34 +1442,169 @@ Description needed
 
 
 **ERROR probe**
-* Create probe: **DONE** release 2.0.0-1.5
-* Determine probe info: **DONE** Release 2.0.0-1.5	
-* Implement trampoline: **DONE** release 2.0.0-1.5
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.3565%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.49543%;" /> <col style="width: 16.7276%;" /> <col style="width: 53.5649%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Create probe</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Kris</td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Kris</td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Kris</td></tr></tbody></table>
 	
 ### Timer based tracing (profile and tick)
 **profile probes**
-* Create probe: **DONE** in release	2.0.0-1.2	
-* Determine probe info: **DONE** in release	2.0.0-1.2	
-* Implement trampoline: **DONE** in release	2.0.0-1.2	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.4479%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.40402%;" /> <col style="width: 16.5448%;" /> <col style="width: 53.7477%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Create probe</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
 	
 **tick probes**
-* Create probe: **DONE** in release	2.0.0-1.2	
-* Determine probe info: **DONE** in release 2.0.0-1.2	
-* Implement trampoline: **DONE** in release	2.0.0-1.2	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.4479%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.1298%;" /> <col style="width: 17.0018%;" /> <col style="width: 53.5649%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Create probe</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
 	
 ### System call tracing (syscall)
-* Discover probe points: **DONE** in release 2.0.0-0.8	
-* Create probes: **DONE** in release 2.0.0-0.8	
-* Determine probe info: **DONE** in release	2.0.0-0.8	
-* Implement trampoline: **DONE** in release	2.0.0-0.8	
-	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.5323%;" /> <col style="width: 6.80628%;" /> <col style="width: 6.9808%;" /> <col style="width: 17.103%;" /> <col style="width: 53.5777%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 ### Function Boundary Tracing (FBT)
-* Discover probe points: **DONE** in release 2.0.0-0.8	
-* Create probes: **DONE** in release 2.0.0-0.8	
-* Determine probe info: **DONE** in release	2.0.0-0.8	
-* Implement trampoline: **DONE** in release	2.0.0-0.8	
-* Probe cleanup: **DONE** in release 2.0.0-1.0	
-	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.5393%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.22121%;" /> <col style="width: 17.0018%;" /> <col style="width: 53.2907%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Probe cleanup</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 ### Statically Defined Tracing (SDT)
 * Discover probe points: **DONE** in release 2.0.0-0.8	
 * Create probes: **DONE** in release 2.0.0-0.8	
