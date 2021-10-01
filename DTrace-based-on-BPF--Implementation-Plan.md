@@ -10,55 +10,6 @@ The document is organized by high level features, providing more detailed implem
 ### Built-in variables
 
 There are two approaches possible for implementing built-in variables.  We can either generate code directly from the compiler whenever a built-in variable is encountered (which makes it impossible to cache the values unless we make the generated code even more fancy), or we can implement a get_bvar() function to which the compiler will generate calls whenever a built-in variable value is needed.  That function could provide for caching of values.  The latter approach is currently preferred.
-
-* arg0 .. arg9: **DONE** in release 2.0.0-1.2	
-<br> Notes: Raw probe argument	dctx.argv[0] .. dctx.argv[9]
-* args	
-<br> Notes: Mapped (possibly translated) arguments	
-* caller: **DONE** in release 2.0.0-1.6
-<br> Notes: Function that called the one the probe fired in	
-* curcpu: **DONE** in release 2.0.0-1.2
-<br> Notes: CPU on which the probe fired. Use BPF helper: bpf_get_smp_processor_id()
-* curthread: **DONE** in release 2.0.0-1.2
-<br> Notes: Task in which the probe fired. Use BPF helper: bpf_get_current_task()
-* epid	: **DONE** in release 2.0.0-1.2	
-<br> Notes: Enabled probe ID. dctx->mst→epid (resolved at program load time)
-* errno: **DONE** in release 2.0.0-1.6
-<br> Notes: Return code of the current system call. It will only have a non-zero value during the processing of the syscall return probe. In all other cases it is 0.
-* execname: **PLANNED**: 2.0.0-1.7
-<br> Notes: Executable name of the current task. Use BPF helper: bpf_get_current_comm()
-* gid: **DONE** in release 2.0.0-1.2	
-<br> Notes: Group ID of the current task. Use BPF helper: bpf_get_current_uid_gid()
-* id	: **DONE** in release 2.0.0-1.3
-<br> Notes: Probe ID. dctx->mst→prid (resolved at program load time) 
-* ipl	
-<br> Notes: Interrupt level	
-* pid : **DONE** in release 2.0.0-1.2	
-<br> Notes: Process ID of current task. Use BPF helper: bpf_get_current_pid_tgid()
-* ppid	: **DONE** in release 2.0.0-1.3
-<br> Notes: Parent process ID of current task	BPF code to read task->real_parent→pid
-* probefunc:  **DONE** in release 2.0.0-1.6
-<br> Notes: Probe description: function name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* probemod:  **DONE** in release 2.0.0-1.6
-<br> Notes: Probe description: module name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* probename:  **DONE** in release 2.0.0-1.6
-<br> Notes: Probe description: probe name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* probeprov:  **DONE** in release 2.0.0-1.6
-<br> Notes: Probe description: provider name. The plan is to provide a BPF map that maps EPID to probe ID and probe description names
-* stackdepth:  **DONE** in release 2.0.0-1.6
-* tid : **DONE** in release 2.0.0-1.2	
-<br> Notes: Use BPF helper: bpf_get_current_pid_tgid()
-* timestamp : **DONE** in release 2.0.0-1.2	
-<br> Notes: Use BPF helper: bpf_ktime_get_ns()
-* ucaller:  **DONE** in release 2.0.0-1.6
-<br> Notes: Userspace function calling function where probe fires	
-* uid : **DONE** in release 2.0.0-1.2	
-<br> Notes: Use BPF helper: bpf_get_current_uid_gid()
-* uregs	
-* ustackdepth:  **DONE** in release 2.0.0-1.6
-* vtimestamp	
-* walltimestamp:  **DONE** in release 2.0.0-1.6
-	
 	
 <table class="wrapped relative-table"><colgroup> <col style="width: 160.0px;" /> <col style="width: 117.0px;" /> <col style="width: 118.0px;" /> <col style="width: 449.0px;" /> <col style="width: 752.0px;" /> </colgroup>
 <tbody>
@@ -230,64 +181,239 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 ### Clause-local variables
 
-* Initial value: **DONE** in release 2.0.0-1.0	**DESIGN CHANGE**: 2.0.0-1.5 No longer applicable
-<br>Notes: DTrace on Linux documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace on BPF clause-local variables are always initialized as 0.
-
-* Allocate space	
- <br> (1) size <= 8 bytes : **DONE** in release 2.0.0-1.0<br>
-Notes: Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.
-<br>**DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
- <br> (2) size > 8 bytes: **DONE** in release 2.0.0-1.5 <br>
-Notes:	Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the mem BPF map value, aligned at a 64-bit (8 byte) boundary.
-**DESIGN CHANGE**: 2.0.0-1.5 Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
-<br> (3) Size-align data: **DONE** in release 2.0.0-1.6 <br>
-Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries<br>
-
-* Get value : 
- <br> (1) by value: 
-         <br>   (a) for values of 8 bytes or less. **DONE** in release 2.0.0-1.0
-         <br>   (b) for any size: **DONE** in release 2.0.0-1.5
- <br> (2) by reference	
-	<br>    (a) size <= 8: **DONE** in release 2.0.0-1.5
-        <br>    Notes: Reference to the stack location of the clause-local variable.
-        <br>    **DESIGN CHANGE**: 2.0.0-1.5 Reference to the storage location of the clause-local variable in the 'lvars' BPF map value.
-        <br>    (b) size > 8 : **DONE** in release 2.0.0-1.5
-	<br>    Notes: Reference to the memory block in the mem BPF map value for the clause-local variable.
-* Set value	
-	<br>(1) size <= 8 : **DONE** in release 2.0.0-1.0	
-	<br> Notes: Direct store to the stack location.
-        <br> **DESIGN CHANGE**: 2.0.0-1.5 Direct store to the storage location of the clause-local -variable in the 'lvars' BPF map value
-        <br> (2) size > 8 bytes	**DONE** in release 2.0.0-1.5	
-        <br> Notes: memcpy() to the storage location of the clause-local -variable in the 'lvars' BPF map value.
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 13.0017%;" /> <col style="width: 7.15532%;" /> <col style="width: 7.32984%;" /> <col style="width: 8.63874%;" /> <col style="width: 63.8743%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>
+<p>Initial value</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td><br /></td>
+<td>DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.</td></tr>
+<tr>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: No longer applicable.</td></tr>
+<tr>
+<td><strong>Allocate space</strong></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>. (1) size &lt;= 8 bytes</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.</td></tr>
+<tr>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.</td></tr>
+<tr>
+<td colspan="1">
+<p>. (2) size &gt; 8 bytes</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the '<em>lvars'</em>&nbsp;BPF map value, each aligned at a 64-bit (8 byte) boundary.</td></tr>
+<tr>
+<td colspan="1">. Size-align data</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><span> <span style="color: rgb(255,0,0);"> <span style="color: rgb(0,0,0);">DESIGN CHANGE: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries.</span> </span> </span></td></tr>
+<tr>
+<td><strong>Get value</strong></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">. (1) by value</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Only for values of 8 bytes or less.</td></tr>
+<tr>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">For values of any size.</td></tr>
+<tr>
+<td colspan="1">. (2) by reference</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>. . (a) size &lt;= 8</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: Reference to the storage location of the clause-local variable in the 'lvars' BPF map value.</td></tr>
+<tr>
+<td colspan="1">. . (b) size &gt; 8</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Reference to the storage location of&nbsp;the clause-local variable in the' lvars' BPF map value.</td></tr>
+<tr>
+<td colspan="1"><strong>Set value</strong></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. (1) size &lt;= 8</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Direct store to the stack location.</td></tr>
+<tr>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: Direct store to the storage location of the clause-local -variable in the 'lvars' BPF<span>&nbsp;map value.</span></td></tr>
+<tr>
+<td colspan="1">. (2) size &gt; bytes</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">memcpy() to the storage location of the clause-local -variable in the 'lvars' BPF<span>&nbsp;map value.</span></td></tr></tbody></table>
 
 ### Global variables
 
-* Initial value: **DONE** in release 2.0.0-1.0	
-<br>Notes: DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 global variables are always initialized as 0.
-<br> **DESIGN CHANGE:: 2.0.0-1.5: no longer applicable
-* Allocate space	
-<br>Notes: Global variables are allocated as a sequence of bytes in the gvar BPF map value, aligned at a 64-bit (8 byte) boundary.
-<br> (1) size <= 8 bytes : **DONE** in release 2.0.0-1.0
-<br> **DESIGN CHANGE**: 2.0.0-1.5: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.
-<br> (2) size > 8 bytes : **DONE** in release 2.0.0-1.5
-<br> NOTES: Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'gvars' BPF map value, each aligned at a 64-bit (8 byte) boundary.
-<br> (3) Size-align data: **DONE** in release 2.0.0-1.6 <br>
-Notes: **DESIGN CHANGE**: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries<br>
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 12.8885%;" /> <col style="width: 7.31261%;" /> <col style="width: 7.76965%;" /> <col style="width: 16.0878%;" /> <col style="width: 55.9415%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>
+<p>Initial value</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td><br /></td>
+<td>DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.</td></tr>
+<tr>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td>DESIGN CHANGE: No longer applicable.</td></tr>
+<tr>
+<td colspan="1"><strong>Allocate space</strong></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>. (1) size &lt;= 8 bytes</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.</td></tr>
+<tr>
+<td><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td>DESIGN CHANGE: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.</td></tr>
+<tr>
+<td colspan="1">
+<p>. (2) size &gt; 8 bytes</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'g<em>vars'</em>&nbsp;BPF map value, each aligned at a 64-bit (8 byte) boundary.</td></tr>
+<tr>
+<td colspan="1">. Size-align data</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><span> <span style="color: rgb(255,0,0);"> <span style="color: rgb(0,0,0);">DESIGN CHANGE: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries.</span> </span> </span></td></tr>
+<tr>
+<td colspan="1"><strong>Get value</strong></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. (1) by value</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Only for values of 8 bytes or less.</td></tr>
+<tr>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">For values of any size.</td></tr>
+<tr>
+<td colspan="1">. (2) by reference</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>. . (a) size &lt;= 8</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: Reference to the storage location of the clause-local variable in the 'gvars' BPF map value.</td></tr>
+<tr>
+<td colspan="1">. . (b) size &gt; 8</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Reference to the storage location of&nbsp;the clause-local variable in the' gvars' BPF map value.</td></tr>
+<tr>
+<td><strong>Set value</strong></td>
+<td><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>. (1) size &lt;= 8</td>
+<td><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td><br /></td>
+<td>Direct store to the stack location.</td></tr>
+<tr>
+<td><br /></td>
+<td><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td>DESIGN CHANGE: Direct store to the storage location of the clause-local -variable in the 'gvars' BPF<span>&nbsp;map value.</span></td></tr>
+<tr>
+<td>. (2) size &gt; bytes</td>
+<td><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td><br /></td>
+<td>memcpy() to the storage location of the clause-local -variable in the 'gvars' BPF<span>&nbsp;map value.</span></td></tr></tbody></table>
 
-* Get value: **DONE** in release 2.0.0-1.0	
-<br> (1) by value: 
-<br>     (a) For values of less than 8 bytes **DONE** in release 2.0.0-1.0
-<br>     (b) For values of any size. **DONE** in release 2.0.0-1.5	
-<br> (2) by reference	
-<br>     Notes: Reference to the memory block in the gvar BPF map value for the global variable.
-<br>     (a) size <= 8: **DESIGN CHANGE**: Reference to the storage location of the clause-local variable in the 'gvars' BPF map value. **DONE** in release 2.0.0-1.5	
-<br>     (b) size > 8: **DESIGN CHANGE**: Reference to the storage location of the clause-local variable in the' gvars' BPF map value. **DONE** in release 2.0.0-1.5	
-	
-* Set value	
-<br>  (1) size <= 8	: **DONE** in release 2.0.0-1.0
-<br> **DESIGN CHANGE** 2.0.0-1.5: Direct store to the storage location of the clause-local -variable in the 'gvars' BPF map value.
-<br>  (2) size > bytes	**DONE** in release 2.0.0-1.5	
-<br>Notes: memcpy() to the storage location of the clause-local -variable in the 'gvars' BPF map value.
+
 	
 	
 ### Thread-local-storage variables
