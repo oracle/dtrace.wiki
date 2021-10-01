@@ -60,6 +60,172 @@ There are two approaches possible for implementing built-in variables.  We can e
 * walltimestamp:  **DONE** in release 2.0.0-1.6
 	
 	
+<table class="wrapped relative-table"><colgroup> <col style="width: 160.0px;" /> <col style="width: 117.0px;" /> <col style="width: 118.0px;" /> <col style="width: 449.0px;" /> <col style="width: 752.0px;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>arg0 .. arg9</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>Raw probe argument</td>
+<td>dctx.argv[0] .. dctx.argv[9]</td></tr>
+<tr>
+<td>args</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td>Mapped (possibly translated) arguments</td>
+<td><br /></td></tr>
+<tr>
+<td>caller</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td>Function in which the probe fired</td>
+<td><br /></td></tr>
+<tr>
+<td>curcpu</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>CPU on which the probe fired</td>
+<td>Use BPF helper: bpf_get_smp_processor_id()</td></tr>
+<tr>
+<td>curthread</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>Task in which the probe fired</td>
+<td>Use BPF helper: bpf_get_current_task()</td></tr>
+<tr>
+<td>epid</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>Enabled probe ID</td>
+<td>dctx-&gt;mst&rarr;epid (resolved at program load time)</td></tr>
+<tr>
+<td>errno</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td>Return code of the current system call. It will only have a non-zero value during the processing of the syscall return probe. In all other cases it is 0.</td>
+<td>Ensure that the current probe is a syscall return probe, and retrieve the value as dctx-&gt;mst&rarr;argv[0]. Since it is (currently) difficult to determine which probe we're executing for, it might be easier to populate an errno field in dctx&rarr;mst from the prologue of a syscall return probe (in all other cases it needs to be 0), and just return that.<span style="color: rgb(255,0,0);"> <br /></span></td></tr>
+<tr>
+<td>execname</td>
+<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
+<td><br /></td>
+<td>Executable name of the current task</td>
+<td>Use BPF helper: bpf_get_current_comm() <span> <span style="color: rgb(255,0,0);"><span style="color: rgb(0,0,0);">Depends on reading kernel structures (not implemented yet)</span> <br /></span> </span></td></tr>
+<tr>
+<td>gid</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>Group ID of the current task</td>
+<td>Use BPF helper: bpf_get_current_uid_gid()</td></tr>
+<tr>
+<td>id</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td>Probe ID</td>
+<td>dctx-&gt;mst&rarr;prid (resolved at program load time)</td></tr>
+<tr>
+<td>ipl</td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td>Interrupt level</td>
+<td><br /></td></tr>
+<tr>
+<td>pid</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td>Process ID of current task</td>
+<td>Use BPF helper: bpf_get_current_pid_tgid()</td></tr>
+<tr>
+<td>ppid</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td>Parent process ID of current task</td>
+<td>BPF code to read task-&gt;real_parent&rarr;pid</td></tr>
+<tr>
+<td>probefunc</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td>Probe description: function name</td>
+<td><span>The plan is to provide a BPF map that maps EPID to probe ID and probe description names<br /></span></td></tr>
+<tr>
+<td>probemod</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td><span>Probe description: module name</span></td>
+<td><span>The plan is to provide a BPF map that maps EPID to probe ID and probe description names<br /></span></td></tr>
+<tr>
+<td>probename</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td><span>Probe description: probe name</span></td>
+<td><span>The plan is to provide a BPF map that maps EPID to probe ID and probe description names<br /></span></td></tr>
+<tr>
+<td>
+<p>probeprov</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td><span>Probe description: provider name</span></td>
+<td><span>The plan is to provide a BPF map that maps EPID to probe ID and probe description names<br /></span></td></tr>
+<tr>
+<td>stackdepth</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td><br /></td>
+<td><br /></td></tr>
+<tr>
+<td>tid</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td><br /></td>
+<td><span>Use BPF helper: bpf_get_current_pid_tgid()</span></td></tr>
+<tr>
+<td colspan="1">timestamp</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1">Use BPF helper: bpf_ktime_get_ns()</td></tr>
+<tr>
+<td colspan="1">ucaller</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1">Userspace function calling function where probe fires</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">uid</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><span>Use BPF helper: bpf_get_current_uid_gid()</span></td></tr>
+<tr>
+<td colspan="1">uregs</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">ustackdepth</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">vtimestamp</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">walltimestamp</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1,6</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 
 
 ### Clause-local variables
