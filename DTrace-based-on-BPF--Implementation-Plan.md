@@ -1394,12 +1394,51 @@ Description needed
 ## Providers
 ### dtrace (BEGIN, END, and ERROR)
 **BEGIN and END probes**
-* Create probes: **DONE** in release 2.0.0-1.0
-* Determine probe info: **DONE** in release 2.0.0-1.0	
-* Implement trampoline: **DONE** in release 2.0.0-1.0	
-* Probe cleanup: **DONE** in release 2.0.0-1.0	
-* BEGIN probe semantics: **DONE** in release 2.0.0-1.3 (BEGIN probe must fire before all other probes)
-* END probe semantics: **DONE** in release 2.0.0-1.3 (END probe must fire after all other probes)
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.078%;" /> <col style="width: 6.93241%;" /> <col style="width: 6.93241%;" /> <col style="width: 43.6742%;" /> <col style="width: 27.383%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Probe cleanup</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">BEGIN probe semantics</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td colspan="1">BEGIN probe must fire before all other probes</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">END probe semantics</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td colspan="1">END probe must fire after all other probes</td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 
 **ERROR probe**
 * Create probe: **DONE** release 2.0.0-1.5
