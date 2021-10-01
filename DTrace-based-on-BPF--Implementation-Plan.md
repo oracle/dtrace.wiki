@@ -417,25 +417,97 @@ There are two approaches possible for implementing built-in variables.  We can e
 	
 	
 ### Thread-local-storage variables
-* Key calculation
-<br> Notes: This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.
 
-* Initial value
-<br> Notes: Per DTrace documentation, the initial value is undefined.
 
-* Allocate space. **DESIGN CHANGE**: All sizes will be handled the same (see below).
-  <br>   (1) size <= 8 bytes	
-  <br>   (2) size > 8 bytes	
-	
-* Get value	
-<br> (1) by value: 
-<br> (2) by reference **DESIGN CHANGE**: All sizes will be handled the same (see below).
-<br>     (a) size <= 8
-<br>     (b) size > 8	
-	
-* Set value	
-<br>     (a) size <= 8 DESIGN CHANGE: All sizes will be handled the same (see below).
-<br>     (b) size > 8	
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 12.6527%;" /> <col style="width: 7.4171%;" /> <col style="width: 7.24258%;" /> <col style="width: 17.0157%;" /> <col style="width: 55.6719%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Key calculation</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.</td></tr>
+<tr>
+<td>
+<p>Initial value</p></td>
+<td colspan="1">2.0.0-1.x</td>
+<td><br /></td>
+<td><br /></td>
+<td>Per DTrace documentation, the initial value is undefined.</td></tr>
+<tr>
+<td><strong>Allocate space</strong></td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">. (1) size &lt;= 8 bytes</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
+<tr>
+<td colspan="1">. (2) size &gt; 8 bytes</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td><strong>Get value</strong></td>
+<td colspan="1"><br /></td>
+<td><br /></td>
+<td><br /></td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">. (1) by value</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. (2) by reference</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>. . (a) size &lt;= 8</p></td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
+<tr>
+<td colspan="1">. . (b) size &gt; 8</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1"><strong>Set value</strong></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">. (1) size &lt;= 8</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
+<tr>
+<td colspan="1">. (2) size &gt; bytes</td>
+<td colspan="1">2.0.0-1.x</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 
 	
 ### Strings:
