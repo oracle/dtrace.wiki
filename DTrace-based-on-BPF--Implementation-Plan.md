@@ -1456,19 +1456,19 @@ Description needed
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
-<td colspan="1">Kris</td></tr>
+<td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
-<td colspan="1">Kris</td></tr>
+<td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
-<td colspan="1">Kris</td></tr></tbody></table>
+<td colspan="1"></td></tr></tbody></table>
 	
 ### Timer based tracing (profile and tick)
 **profile probes**
@@ -1606,11 +1606,45 @@ Description needed
 <td colspan="1"><br /></td></tr></tbody></table>
 
 ### Statically Defined Tracing (SDT)
-* Discover probe points: **DONE** in release 2.0.0-0.8	
-* Create probes: **DONE** in release 2.0.0-0.8	
-* Determine probe info: **DONE** in release 2.0.0-0.8	
-* Implement trampoline: **DONE** in release 2.0.0-0.8	
-* Standard DTrace probes: Provide the standard set of DTrace SDT probes. This requires a kernel patch. Where the first implementation of DTrace on Linux provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace in the current form will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.2706%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.67824%;" /> <col style="width: 16.1792%;" /> <col style="width: 52.925%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Standard DTrace probes</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Provide the standard set of DTrace SDT probes.</td>
+<td colspan="1">This requires a kernel patch. Where DTrace v1 provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace v2 will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).</td></tr></tbody></table>
 
 ### Userspace Process Tracing (pid and USDT)
 #### pid probes
@@ -1618,48 +1652,731 @@ Description needed
 The implementation of the PID provider (function boundary tracing for userspace and arbitrary instruction tracing for userspace) is build upon the uprobes support provided by the Linux kernel through the perf event sub-system.  Because PID probes are grouped in process-specific providers whereas the underlying uprobes are inode based, a level of indirection is needed to implement PID probes in DTrace.  This is done by associating the process-specific probes with their corresponding uprobes based "real" probe (belonging to a generic, system-wide "pid" provider).  In other words, when a pid probe is requested for pid1234:a.out:func:entry, we first create a pid-provider probe pid:0x12ab:func:entry (representing the underlying uprobe) if it does not exist yet.  We then associate the pid1234:a.out:func:entry probe with that pid:0x12ab:func:entry probe.
 <br>When the final probe program for that pid:0x12ab:func:entry probe is being constructed, clauses for all associated probes are included in the program, with a conditional preceding each to ensure the correct clauses are executed based on the PID of the process that triggered the probe.
 <br>Additional changes that are needed for the pid provider include changing the notification mechanism for process death to use an eventfd so that the epoll_wait() that waits for trace buffer data will also be triggered for process death notifications.
-* Discover probe points	**DONE** in release 2.0.0-1.5
-* Create probes: **DONE** in release 2.0.0-1.5
-* Implement dynamic provider creating: **DONE** in release 2.0.0-1.5
-* Implement dynamic probe creation: **DONE** in release 2.0.0-1.5
-* Implement probe and provider cleanup upon error during compilation: **DONE** in release 2.0.0-1.5
-* Implement meta-probe support : **DONE** in release 2.0.0-1.5
-* Determine probe info	: **DONE** in release 2.0.0-1.5
-* Implement trampoline	: **DONE** in release 2.0.0-1.5
-* Implement provider-controlled clause call code generation: **DONE** in release 2.0.0-1.5
-* Probe cleanup	: **DONE** in release 2.0.0-1.5	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.0878%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.22121%;" /> <col style="width: 17.0018%;" /> <col style="width: 52.7422%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Implement dynamic provider creating</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement dynamic probe creation</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Implement probe and proovider cleanup upon error during compilation</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement meta-probe support</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Implement trampoline</p>
+<p>Implement provider-controlled clause call code generation</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Probe cleanup</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 	
 #### USDT Probes
-* Discover probe points
-* Create probes	
-* Determine probe info	
-* Implement trampoline	
-* Probe cleanup
+<table class="relative-table wrapped"><colgroup> <col style="width: 178.0px;" /> <col style="width: 76.0px;" /> <col style="width: 74.0px;" /> <col style="width: 186.0px;" /> <col style="width: 580.0px;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Probe cleanup</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
+## Options and Tunables
+
+<table class="wrapped relative-table" style="width: 100.0%;"><colgroup> <col style="width: 11.6531%;" /> <col /> <col style="width: 8.85276%;" /> <col style="width: 8.94309%;" /> <col style="width: 27.2809%;" /> <col style="width: 43.2701%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Type</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>aggpercpu</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Aggregate per CPU.</td>
+<td><br /></td></tr>
+<tr>
+<td>aggrate</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Rate of aggregation reading.</td>
+<td>Value type: time</td></tr>
+<tr>
+<td>aggsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Aggregation buffer size/</td>
+<td>Value type: size</td></tr>
+<tr>
+<td>aggsortkey</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Sort aggregations by key.</td>
+<td>false or true</td></tr>
+<tr>
+<td>aggsortkeypos</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Number of the aggregation key on which to sort.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>aggsortpos</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Number of the aggregation variable on which to sort</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>aggsortrev</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Sort aggregations in reverse order.</td>
+<td>false or true</td></tr>
+<tr>
+<td>amin</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Stability attribute minimum.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>argref</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Do not require all macro arguments to be used.</td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">bpflog</td>
+<td colspan="1">Runtime</td>
+<td colspan="1"><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+<td colspan="1">Enable printing of the BPF verifier log even when loading programs was successful.</td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">bpflogsize</td>
+<td colspan="1">Runtime</td>
+<td colspan="1"><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.5</td>
+<td colspan="1">BPF verifier log size.</td>
+<td colspan="1">Value type: size</td></tr>
+<tr>
+<td>bufpolicy</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Buffer policy.</td>
+<td>fill, ring, or switch</td></tr>
+<tr>
+<td>bufresize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Buffer resizing policy.</td>
+<td>auto or manual</td></tr>
+<tr>
+<td>bufsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Principal buffer size (equivalent to the dtrace -b).</td>
+<td>Value type: size</td></tr>
+<tr>
+<td>cleanrate</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Cleaning rate.</td>
+<td>Value type: time</td></tr>
+<tr>
+<td>core</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Enable core dumping by dtrace.</td>
+<td><br /></td></tr>
+<tr>
+<td>cpp</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Use cpp to pre-process the input file.</td>
+<td><br /></td></tr>
+<tr>
+<td>cpphdrs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Specify the -H option to cpp to print the name of each header file that is used.</td>
+<td><br /></td></tr>
+<tr>
+<td>cpppath</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Specify the path name of cpp.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>cpu</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>CPU on which to enable tracing.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>ctypes</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Write out Compact Type Format (CTF) definitions of all C types used in a program at the end of a D compilation run.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>debug</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Enable DTrace debugging mode (equivalent to setting the environment variable DTRACE_DEBUG).</td>
+<td><br /></td></tr>
+<tr>
+<td>defaultargs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Allow references to unspecified macro arguments. Use 0 as the value for an unspecified argument.</td>
+<td><br /></td></tr>
+<tr>
+<td>define</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Define a macro name and optional value in the form name[=value]. (equivalent to dtrace -D).</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>destructive</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Allow destructive actions (equivalent to dtrace -w).</td>
+<td><br /></td></tr>
+<tr>
+<td colspan="1">disasm</td>
+<td colspan="1">Compile-time</td>
+<td colspan="1"><br /></td>
+<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.0</td>
+<td colspan="1">Specify the disassembler listings to print for dtrace-S.</td>
+<td colspan="1">Value type: scalar</td></tr>
+<tr>
+<td>droptags</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Specifies that drop tags are used.</td>
+<td><br /></td></tr>
+<tr>
+<td>dtypes</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Write out CTF definitions of all D types that are used in a program at the end of a D compilation run.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>dynvarsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Dynamic variable space size.</td>
+<td>Value type: size</td></tr>
+<tr>
+<td>empty</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Permit compilation of empty D source files.</td>
+<td><br /></td></tr>
+<tr>
+<td>errtags</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Prefix default error message with error tags.</td>
+<td><br /></td></tr>
+<tr>
+<td>evaltime</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>
+<p>Control when DTrace halts a new process after grabbing it.</p>
+<p>exec: Halt the process immediately after exec().</p>
+<p>main: Halt after constructor execution, immediately before main(). For stripped binaries, main and postinit are silently converted to preinit because a symbol table is required to locate main().</p>
+<p>postinit: Equivalent to main.</p>
+<p>preinit: Halt after initialization of the dynamic linker loader (ld.so) and before constructor invocation (default behavior).</p>
+<p>For statically linked binaries, preinit is equivalent to exec, and it might not skip ld.so initialization, which can happen after main().</p>
+<p>For stripped, statically linked binaries, both postinit and main are equivalent to preinit, because the main symbol cannot be looked up if there is no symbol table.</p></td>
+<td>exec, main, postinit, or preinit</td></tr>
+<tr>
+<td>flowindent</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Indent function entry and prefix with -&gt;. Unindent function return and prefix with &lt;-. Indent system call entry and prefix with =&gt;. Unindent system call return and prefix with &lt;=. Equivalent to dtrace -F.</td>
+<td><br /></td></tr>
+<tr>
+<td>incdir</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Add a #include directory to the preprocessor search path (equivalent to dtrace -I).</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>iregs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Size of the DTrace Intermediate Format (DIF) integer register set. The default value is 8.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>kdefs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Do not permit unresolved kernel symbols.</td>
+<td><br /></td></tr>
+<tr>
+<td>knodefs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Permit unresolved kernel symbols.</td>
+<td><br /></td></tr>
+<tr>
+<td>late</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>
+<p>Specify whether references to dynamic translators are permitted:</p>
+<p>dynamic: Allow references to dynamic translators.</p>
+<p>static: Require translators to be statically defined.</p></td>
+<td>dynamic or static</td></tr>
+<tr>
+<td>lazyload</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Specify that the DTrace Object Format (DOF) should be lazily loaded rather than actively loaded.</td>
+<td>false or true</td></tr>
+<tr>
+<td>ldpath</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Specify the path of the dynamic linker loader (ld).</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>libdir</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Add a library directory to the library search path.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>linkmode</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>
+<p>Specify the symbol linking mode that is used by the assembler when processing external symbol references:</p>
+<p>dynamic: All symbols are treated as dynamic.</p>
+<p>kernel: Kernel symbols are treated as static and user symbols are treated as dynamic.</p>
+<p>static: All symbols are treated as static.</p></td>
+<td>dynamic, kernel, or static</td></tr>
+<tr>
+<td>linktype</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>
+<p>Specify the output file type:</p>
+<p>dof: Produce a standalone DOF file.</p>
+<p>elf: Produce an ELF file that contains DOF.</p></td>
+<td>dof or elf</td></tr>
+<tr>
+<td>modpath</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Module path. The default path is /lib/modules/version.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>nolibs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Do not process D system libraries.</td>
+<td><br /></td></tr>
+<tr>
+<td>nspec</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Number of speculations.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>pgmax</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Limit on the number of threads that DTrace can grab for tracing. The default value is 8.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>preallocate</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Amount of memory to preallocate.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>procfspath</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Path to the procfs file system. The default path is /proc.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>pspec</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Interpret ambiguous specifiers as probe names.</td>
+<td><br /></td></tr>
+<tr>
+<td>quiet</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Output only explicitly traced data (equivalent to dtrace -q).</td>
+<td><br /></td></tr>
+<tr>
+<td>quietresize</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Suppress buffer-resize messages.</td>
+<td><br /></td></tr>
+<tr>
+<td>rawbytes</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Always print trace output in hexadecimal.</td>
+<td><br /></td></tr>
+<tr>
+<td>specsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Speculation buffer size.</td>
+<td>Value type: size</td></tr>
+<tr>
+<td>stackframes</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Number of stack frames.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>stackindent</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Number of white space characters to use when indenting stack and ustack output.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>statusrate</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Rate of status checking.</td>
+<td>Value type: time</td></tr>
+<tr>
+<td>stdc</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Specify ISO C conformance settings for the preprocessor when invoking cpp with the -C option. The a, c, and t settings include the-std=gnu99 option (conformance with 1999 C standard including GNU extensions). The s setting includes the -traditional-cpp option (conformance with K&amp;R C).</td>
+<td>a, c, s, or t</td></tr>
+<tr>
+<td>strip</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Strip non-loadable sections from the program.</td>
+<td><br /></td></tr>
+<tr>
+<td>strsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>String size.</td>
+<td>Value type: size</td></tr>
+<tr>
+<td>switchrate</td>
+<td>Dynamic runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Rate of buffer switching.</td>
+<td>Value type: time</td></tr>
+<tr>
+<td>syslibdir</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Path name of system libraries.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>tree</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Value of the DTrace tree dump bitmap.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>tregs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Size of the DIF tuple register set. The default value is 8.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>udefs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Do not permit unresolved user symbols.</td>
+<td><br /></td></tr>
+<tr>
+<td>undef</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Undefine a symbol when invoking the preprocessor. Equivalent to dtrace -U.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>unodefs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Permit unresolved user symbols.</td>
+<td><br /></td></tr>
+<tr>
+<td>ustackframes</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td>Number of user-land stack frames.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>verbose</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>DIF verbose mode, which shows each compiled DIF object (DIFO).</td>
+<td><br /></td></tr>
+<tr>
+<td>version</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Request a specific version of the native DTrace library.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>zdefs</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td><br /></td>
+<td>Permit probe definitions that match zero probes.</td>
+<td><br /></td></tr></tbody></table>
+
 
 ## Language implementation features
-* Compilation of D clauses into BPF code: **DONE** in release 2.0.0-0.1	
-* BPF probe program as trampoline to compiled D clauses: **DONE**  in release 2.0.0-0.1	
-* Linking generated BPF code with pre-compiled BPF support functions: **DONE**  in release 2.0.0-1.0	
-* Integration of the clause predicate as conditional into the main clause code: **DONE**  in release 2.0.0-1.2	
-* Support probe specifications with wildcards: **DONE**  in release	2.0.0-1.2	
-* Support more than one clause for a given probe: **DONE**  in release 2.0.0-1.2	
-* Store the DTrace BPF context somewhere other than the BPF stack: **DONE**  in release 2.0.0-1.2	
-* Provide correct buffer consumption semantics: **DONE** release 2.0.0-1.3	
-* Use default action only for empty clause: **DONE** release 2.0.0-1.3	
-	
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.5393%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.40402%;" /> <col style="width: 16.9104%;" /> <col style="width: 53.2907%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Compilation of D clauses into BPF code</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.1</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">BPF probe program as trampoline to compiled D clauses</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.1</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Linking generated BPF code with pre-compiled BPF support functions</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Integration of the clause predicate as conditional into the main clause code</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Support probe specifications with wildcards</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Support more than one clause for a given probe</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">
+<p>Store the DTrace BPF context somewhere other than the BPF stack</p></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1"><span>Provide correct buffer consumption semantics</span></td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Use default action only for empty clause</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr></tbody></table>
+
 	
 ## Compilation of D clauses into BPF code
 
 DTrace on Linux is no longer using the in-kernel support code for DTrace and instead uses existing Linux kernel tracing features such as BPF.  The D compiler (primarily the code generator and the assembler) will now generate BPF code.  Whereas before clauses were divided into actions and each action was compiled into its own D program, the entire clause is now being compiled into BPF code.
 
 The assembler requires modifications as well to handle BPF specific relocations and to account for the compilation of complete clauses.  Also, the disassembler needs to be modified to support and output BPF code.
-**DONE (2.0.0-0.1)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-0.1)</strong></th></tr></tbody></table>
 
 ## BPF probe program as trampoline to compiled D clauses
 
 BPF programs are invoked from trace event triggers with a probe type specific BPF context.  DTrace D clauses are expected to execute in a consistent context, especially because a single clause can be associated with probes of different types.  In order to support this configuration, a probe-specific trampoline is generated by the provider code, using the BPF context to populate a generic DTrace context.  Then it calls a predicate function (if the clause has a predicate), and if the predicate function returns true, the generated clause function is called.
 
-**DONE (2.0.0-0.1)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-0.1)</strong></th></tr></tbody></table>
 
 ## Linking generated BPF code with pre-compiled BPF support functions
 
@@ -1676,7 +2393,10 @@ During this linking stage the relocation records that reference external symbols
 
 At the conclusion of this recursive process, there should not be any unresolved symbols left.  The BPF program will contain all executable code necessary for executing the entire program.
 
-**DONE (2.0.0-1.0)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.0)</strong></th></tr></tbody></table>
 
 
 ## Integration of the clause predicate as conditional into the main clause code
@@ -1689,19 +2409,28 @@ The predicate can perform most operations that the main clause code can do, incl
 `EPILOGUE`
 `exit: return 0`
 
-**DONE (2.0.0-1.2)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 
 ## Support probe specifications with wildcards
 
 (See: DTrace D Compiler redesign)
-**DONE (2.0.0-1.2)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 
 ## Support more than one clause for a given probe
 
 (See: DTrace D Compiler redesign)
-**DONE (2.0.0-1.2)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 
 ## Store the DTrace BPF context somewhere other than the BPF stack
@@ -1710,7 +2439,10 @@ The BPF JIT compiler generates code that depends on a single BPF stack (maximum 
 
 The solution is to decouple the DTrace BPF context from the DTrace machine state.  While the DTrace BPF context must still reside on the stack, the DTrace machine state can be stored elsewhere.  The choice has been made to use the 'mem' BPF map that is used to provide memory for the output buffer.  The first portion of the memory used for the map value is set aside to hole the DTrace machine state, and the remainder is for the output buffer.
 
-**DONE (2.0.0-1.2)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 ## Provide correct buffer consumption semantics
 
@@ -1718,12 +2450,17 @@ The processing of the trace buffers must adhere to specific DTrace buffer consum
 
 When processing the buffer for the BEGIN probe trace data it is important to also process any ERROR probe firings that relate to the BEGIN probe.  On the other hand, ERROR probe trace data that is found in that same buffer but that does not correspond to the BEGIN probe firing must be processed after the BEGIN probe processing completes.
 
-**DONE (2.0.0-1.3)**
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.3)</strong></th></tr></tbody></table>
 
 ## Use default action only for empty clause
 
 The "default action" is used for empty clauses.  After the BPF port, it was also used for clauses that were not empty but simply had no data-recording actions.  One can argue whether or not that is reasonable, but it is a significant departure from established precedent.  Rather reasonable scripts would perform very differently with the new behavior.  So, revert to the legacy behavior.  
 
-**DONE (2.0.0-1.3)**
-
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.3)</strong></th></tr></tbody></table>
 
