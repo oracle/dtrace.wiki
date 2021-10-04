@@ -866,7 +866,7 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <td>
 <p><br /></p></td>
 <td><br /></td>
-<td colspan="1">See <ac:link ac:anchor="Speculations" />.</td></tr>
+<td colspan="1">See Speculations.</td></tr>
 <tr>
 <td>exit(int)</td>
 <td colspan="1"><br /></td>
@@ -950,7 +950,7 @@ The implementation of associative arrays in DTrace based on BPF can learn a lot 
 <td colspan="1"><br /></td>
 <td><br /></td>
 <td><br /></td>
-<td colspan="1">See <ac:link ac:anchor="Speculations" />.</td></tr>
+<td colspan="1">See Speculations.</td></tr>
 <tr>
 <td>stack([uint32_t])</td>
 <td colspan="1"><br /></td>
