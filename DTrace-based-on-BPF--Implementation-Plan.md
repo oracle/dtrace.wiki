@@ -2390,11 +2390,11 @@ At the conclusion of this recursive process, there should not be any unresolved 
 
 The predicate can perform most operations that the main clause code can do, including accessing variables of all three kinds and calling subroutines.  Many of these operations require access to the DTrace BPF context.  However, only the main program (dt_program) was being generated with the appropriate prologue code to ensure that BPF support functions would be able to operate in a consistent execution context.  While it would be possible to resolve this issue by generating the predicate as a function with prologue and epilogue as well, the more logical solution is to simply include the predicate in the main clause code as a conditional.  The main program becomes:
 
-`PROLOGUE`
-`if (!predicate), goto exit`
-`MAIN PROGRAM CODE`
-`EPILOGUE`
-`exit: return 0`
+     PROLOGUE
+     if (!predicate), goto exit
+     MAIN PROGRAM CODE
+     EPILOGUE
+     exit: return 0
 
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
