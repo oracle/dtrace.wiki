@@ -23,7 +23,7 @@ In addition, DTrace for Linux makes use of 3 tracing support features that are n
   - /proc/kallsyms module grouping support: this adds annotation with module names to all symbols that are part of a kernel module even if the module is configured to be compiled into the kernel proper.  This allows for consistent ways to refer to probes by module and function (or probe) name.
 
 These additional support features for tracing are available at:
-	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.8.1 (as new kernels are released we'll forward port the code). 
+	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.14.9 (as new kernels are released we'll forward port the code). 
 
 ## Project History
 DTrace for Linux started in 2011. Since then and until 2019, DTrace for Linux required a set of custom kernel modules and core kernel support functions for its implementation. This design continued through DTrace version 1.2.1. 
