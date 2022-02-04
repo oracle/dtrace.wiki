@@ -25,6 +25,11 @@ In addition, DTrace for Linux makes use of 3 tracing support features that are n
 These additional support features for tracing are available at:
 	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.14.9 (as new kernels are released we'll forward port the code). 
 
+## Use of Branches in this Repository
+- **dev**: Default branch: this is where patches which are reviewed and accepted (on the dtrace-devel.oss.oracle.com mailing list) are added
+- **2.0-branch-dev**: Patches are merged from the dev branch into this branch when they are included into a release of DTrace
+- **2.0-branch**: This has the releases of DTrace for Oracle Linux. This branch includes additional patches specific to the builds for Oracle Linux.
+
 ## Project History
 DTrace for Linux started in 2011. Since then and until 2019, DTrace for Linux required a set of custom kernel modules and core kernel support functions for its implementation. This design continued through DTrace version 1.2.1. 
 
