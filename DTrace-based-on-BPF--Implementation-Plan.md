@@ -429,15 +429,15 @@ There are two approaches possible for implementing built-in variables.  We can e
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Key calculation</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.</td></tr>
 <tr>
 <td>
 <p>Initial value</p></td>
-<td colspan="1">2.0.0-1.9</td>
-<td><br /></td>
+<td colspan="1"></td>
+<td>2.0.0-1.9</td>
 <td><br /></td>
 <td>Per DTrace documentation, the initial value is undefined.</td></tr>
 <tr>
@@ -448,14 +448,14 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td><br /></td></tr>
 <tr>
 <td colspan="1">. (1) size &lt;= 8 bytes</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
 <tr>
 <td colspan="1">. (2) size &gt; 8 bytes</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -466,8 +466,8 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td><br /></td></tr>
 <tr>
 <td colspan="1">. (1) by value</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -479,14 +479,14 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tr>
 <td colspan="1">
 <p>. . (a) size &lt;= 8</p></td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
 <tr>
 <td colspan="1">. . (b) size &gt; 8</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -497,14 +497,14 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. (1) size &lt;= 8</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
 <tr>
 <td colspan="1">. (2) size &gt; bytes</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 
