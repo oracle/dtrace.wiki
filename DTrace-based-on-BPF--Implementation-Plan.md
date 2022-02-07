@@ -651,7 +651,15 @@ Strings are stored as a variable-length integer encoding its length, followed by
 
 
 ### Associative arrays
+
 The implementation of associative arrays in DTrace based on BPF can learn a lot from the legacy implementation.  The limiting conditions are near identical.  We must work with a limited storage pool that is set side ahead of time, and we need to be able to support dynamic allocation and deallocation without sleeping.  Static analysis of the D code being compiled allows us to determine the maximum element size.  The legacy implementation limits allocations for associative array elements to the calculated maximum element size so that all allocations are of the same size.
+
+The main challenge for DTrace based on BPF is the implementation of tuples as index value for associative arrays.  Functionality must be implemented to convert a tuple into a semi-unique numeric value that can be used to index a BPF hashmap.  This means we need to implement a hash function that takes a tuple and calculates a numeric id based on the component values of the tuple.  An associative array can contain elements with index tuples of varying size.
+
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">Planned for 1.11</strong></th></tr></tbody></table>
 
 ### Aggregations
 
