@@ -1806,7 +1806,81 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Provide the standard set of DTrace SDT probes.</td>
-<td colspan="1">This requires a kernel patch. Where DTrace v1 provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace v2 will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).</td></tr></tbody></table>
+<td colspan="1">This requires a kernel patch. Where DTrace v1 provided a DTrace-specific way to define SDT probes and kernel tracepoints were exposed using that same mechanism, DTrace v2 will need to do the opposite: implement the DTrace SDT probes as kernel tracepoints. It may be possible to re-use some of the existing kernel tracepoints (possibly requiring argument mapping and translators).</td></tr>
+<tr>
+<td colspan="1">Standard SDT providers	</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">See detailed list here: </td></tr>
+<tr>
+<td colspan="1">(1)io</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(2)ip</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(3)lockstat</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(4)nfsv3</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(5)nfsv4</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(6)proc</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(7)sched</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(8)sysevent</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(9)tcp</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(10)udp</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">(11)sysevent</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+
+</tbody></table>
 
 ### Userspace Process Tracing (pid and USDT)
 #### pid probes
@@ -2626,3 +2700,11 @@ The "default action" is used for empty clauses.  After the BPF port, it was also
 <tr>
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.3)</strong></th></tr></tbody></table>
 
+## Hashtab rewrite
+
+Replace a number of hand-rolled fixed-size hashtables internal to DTrace with the auto-resizing dt_htab.  The most user-visible effect of this cleanup is that symbol lookup is now many times faster: since DTrace does many symbol lookups at startup, starting DTrace is now several seconds quicker than it was. (Nick)
+
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.9)</strong></th></tr></tbody></table>
