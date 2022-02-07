@@ -859,7 +859,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>commit(int)</td>
 <td colspan="1"><br /></td>
-<td><br /></td>
+<td><br />2.0.0-1.8</td>
 <td><br /></td>
 <td colspan="1">See Speculations.</td></tr>
 <tr>
@@ -872,7 +872,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td>discard(int)</td>
 <td colspan="1"><br /></td>
 <td>
-<p><br /></p></td>
+2.0.0-1.8</td>
 <td><br /></td>
 <td colspan="1">See Speculations.</td></tr>
 <tr>
@@ -891,12 +891,12 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td>ftruncate()</td>
 <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.9</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">func(uintptr_t)</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.6</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -908,7 +908,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td colspan="1">mod(uintptr_t)</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.6</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -956,7 +956,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>speculate(int)</td>
 <td colspan="1"><br /></td>
-<td><br /></td>
+<td><br />2.0.0-1.8</td>
 <td><br /></td>
 <td colspan="1">See Speculations.</td></tr>
 <tr>
@@ -985,13 +985,16 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">trace(@)</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">
 <p>2.0.0-1.0</p>
-<p>2.0.0-1.2</p></td>
+<p>2.0.0-1.2</p>
+<p>2.0.0-1.6</p></td>
 <td colspan="1">
 <p>2.0.0-1.0: Raw numeric values as signed 64-bit integers</p>
 <p>2.0.0-1.2: <a href="https://bug.oraclecorp.com/pls/bug/webbug_print.showbug?c_rptno=31407534">[Orabug: 31407534]</a> Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.</p></td>
+<p>2.0.0-1.6 Adding support for string.</p>
+<p>2.0.0-1.10 Adding support for arrays, struct, union.</p>
 <td colspan="1">Numeric values only.</td></tr>
 <tr>
 <td colspan="1">tracemem(@, size_t, [size_t])</td>
