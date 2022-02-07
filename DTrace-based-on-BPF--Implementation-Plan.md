@@ -63,7 +63,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td>Ensure that the current probe is a syscall return probe, and retrieve the value as dctx-&gt;mst&rarr;argv[0]. Since it is (currently) difficult to determine which probe we're executing for, it might be easier to populate an errno field in dctx&rarr;mst from the prologue of a syscall return probe (in all other cases it needs to be 0), and just return that.<span style="color: rgb(255,0,0);"> <br /></span></td></tr>
 <tr>
 <td>execname</td>
-<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
+<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.10</td>
 <td><br /></td>
 <td>Executable name of the current task</td>
 <td>Use BPF helper: bpf_get_current_comm() <span> <span style="color: rgb(255,0,0);"><span style="color: rgb(0,0,0);">Depends on reading kernel structures (not implemented yet)</span> <br /></span> </span></td></tr>
