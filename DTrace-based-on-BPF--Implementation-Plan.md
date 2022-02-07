@@ -783,14 +783,14 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <th colspan="1">Comments</th></tr>
 <tr>
 <td>Speculation buffer management</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td>2.0.0-1.8</td>
 <td>New functionality for userspace.</td>
 <td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td>Speculation ID implementation</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td>2.0.0-1.8</td>
 <td><br /></td>
 <td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
@@ -801,26 +801,26 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. commit()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td colspan="1">. discard()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td colspan="1">. speculate()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td colspan="1">. speculation()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Subroutine <span style="color: rgb(255,0,0);"></span></td></tr></tbody></table>
 
@@ -889,9 +889,9 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td>ftruncate()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td>2.0.0-1.9</td>
+<td></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">func(uintptr_t)</td>
@@ -992,9 +992,9 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <p>2.0.0-1.6</p></td>
 <td colspan="1">
 <p>2.0.0-1.0: Raw numeric values as signed 64-bit integers</p>
-<p>2.0.0-1.2: <a href="https://bug.oraclecorp.com/pls/bug/webbug_print.showbug?c_rptno=31407534">[Orabug: 31407534]</a> Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.</p></td>
+<p>2.0.0-1.2: <a href="https://bug.oraclecorp.com/pls/bug/webbug_print.showbug?c_rptno=31407534">[Orabug: 31407534]</a> Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.</p>
 <p>2.0.0-1.6 Adding support for string.</p>
-<p>2.0.0-1.10 Adding support for arrays, struct, union.</p>
+<p>2.0.0-1.10 Adding support for arrays, struct, union.</p></td>
 <td colspan="1">Numeric values only.</td></tr>
 <tr>
 <td colspan="1">tracemem(@, size_t, [size_t])</td>
@@ -1053,25 +1053,25 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <th>Comments</th></tr>
 <tr>
 <td>alloca</td>
-<td><br /></td>
+<td>2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>basename</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>bcopy</td>
-<td>2.0.0-1.9</td>
-<td colspan="1"><br /></td>
+<td>2.0.0-1.10</td>
+<td colspan="1"></td>
 <td colspan="1">See BPF function memcpy(). Depends on alloca(), which depends on dynamic memory management</td>
 <td><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td>cleanpath</td>
-<td><br /></td>
+<td>2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
@@ -1102,7 +1102,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>dirname</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1119,26 +1119,26 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td><br /></td></tr>
 <tr>
 <td>htonl</td>
-<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>htonll</td>
-<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>htons</td>
-<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>index</td>
-<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1">See #Strings</td>
 <td><br /></td></tr>
 <tr>
@@ -1210,22 +1210,22 @@ mutex_type_spin</td>
 <tr>
 <td colspan="1">
 ntohl</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 ntohll</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 ntohs</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1238,15 +1238,15 @@ progenyof</td>
 <tr>
 <td colspan="1">
 rand</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 rindex</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1274,14 +1274,14 @@ rw_write_held</td>
 <td colspan="1">
 speculation</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><span>See Speculations<span>.</span></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 strchr</td>
-<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1301,22 +1301,22 @@ strlen</td>
 <tr>
 <td colspan="1">
 strrchr</td>
-<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 strstr</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 strtok</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
+<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td colspan="1">2.0.0-1.9</td>
 <td colspan="1">See #Strings</td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1363,7 +1363,7 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">alloca space</td>
-<td colspan="1">2.0.0-1.9</td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
