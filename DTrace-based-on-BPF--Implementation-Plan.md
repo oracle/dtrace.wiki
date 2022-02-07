@@ -511,144 +511,308 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 	
 ### Strings:
-Due to limitations in the BPF implementation and the strict validation rules of the BPF verifier, string handling requires custom BPF functions.  DTrace is designed around a concept of fixed length string space which makes the implementation easier but it also wastes a lot of space.  In addition, it would be very expensive to have to perform a strlen() operation as part of string manipulation operations.
-<br>
-Strings are stored as a variable-length integer encoding its length, followed by a 0-terminated sequence of data bytes.  This provides a compact format that eliminates the need to recalculate the length of the string.
-<br>
-
-<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 13.8141%;" /> <col style="width: 7.31566%;" /> <col style="width: 6.95432%;" /> <col style="width: 58.1019%;" /> <col style="width: 13.8141%;" /> </colgroup>
-<tbody>
-<tr>
-<th>Name</th>
-<th colspan="1">Target Release</th>
-<th>In Release</th>
-<th>Description</th>
-<th>Comments</th></tr>
-<tr>
-<td>Consolidated string table</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td>While every DIFO (compiled clause) has its own string table, a global one is necessary to avoid duplicating string constants between BPF programs.</td>
-<td><br /></td></tr>
-<tr>
-<td colspan="1">Add probe description components to string table</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td colspan="1">Support for probeprov, probemod, probefun, and probename requires those strings (for all enabled probes) to be added to the string table.</td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">Create 'probes' BPF map</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td colspan="1">The mapping from probe ID to probeprov, probemod, probefun, and probename is to be stored in a BPF map so clauses can retrieve the correct values.</td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">Variable-length integers</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td colspan="1">String length are stored as variable-length integers ahead of the actual string data bytes.</td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1"><strong>String constants</strong></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">. Inline constants</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td colspan="1">Support for string constant explicitly included in source code (i.e. &quot;...&quot;)</td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">. Dynamic ref'd</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td colspan="1">Support for dynamically referenced string constants (e.g. probename)</td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1"><strong>Dynamic strings</strong></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">. Kernel strings</td>
-<td colspan="1">2.0.0-1.x</td>
-<td colspan="1"><br /></td>
-<td colspan="1">Support to retrieve (load) strings from kernel addresses</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. Userspace strings</td>
-<td colspan="1">2.0.0-1.x</td>
-<td colspan="1"><br /></td>
-<td colspan="1">Support to retrieve (load) strings from userspace addresses</td>
-<td colspan="1">
-<p><span style="color: rgb(255,0,0);"></span></p></td></tr>
-<tr>
-<td colspan="1">
-<p><strong>Functions</strong></p></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">. index()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
-<td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
-<td colspan="1">
-<p><span style="color: rgb(255,0,0);"></span></p></td></tr>
-<tr>
-<td colspan="1">. rindex()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
-<td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. strchr()</td>
-<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
-<td colspan="1">limited functionality , needs tricks in code generation</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. strjoin()</td>
-<td colspan="1"><br /></td>
-<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
-<td colspan="1">Store sum of lengths, memcpy() 1st string (omit NUL), and memcpy() 2nd string (incl. NUL)</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. strlen()</td>
-<td colspan="1"><br /></td>
-<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
-<td colspan="1">Use dt_vint2int()</td>
-<td colspan="1"><br /></td></tr>
-<tr>
-<td colspan="1">. strrchr()</td>
-<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
-<td colspan="1">limited functionality , needs tricks in code generation</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. strstr()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
-<td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. strtok()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.8</td>
-<td colspan="1"><br /></td>
-<td colspan="1">special version of strstr, same issues w/ verifier</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
-<tr>
-<td colspan="1">. substr()</td>
-<td colspan="1"><br /></td>
-<td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
-<td colspan="1">Store length of slice, memcpy() slice, and append NUL</td>
-<td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr></tbody></table>
 
 
+<table class="relative-table wrapped" style="width: 99.5629%;">
+  <colgroup> <col style="width: 13.619%;"/> <col style="width: 7.90724%;"/> <col style="width: 6.24451%;"/> <col style="width: 58.2546%;"/> <col style="width: 13.9746%;"/> </colgroup>
+  <tbody>
+    <tr>
+      <th>Name</th>
+      <th colspan="1">Target Release</th>
+      <th>In Release</th>
+      <th>Description</th>
+      <th>Comments</th>
+    </tr>
+    <tr>
+      <td>Consolidated string table</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td>While every DIFO (compiled clause) has its own string table, a global one is necessary to avoid duplicating string constants between BPF programs.</td>
+      <td>
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">Add probe description components to string table</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td colspan="1">Support for probeprov, probemod, probefun, and probename requires those strings (for all enabled probes) to be added to the string table.</td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">Create 'probes' BPF map</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td colspan="1">The mapping from probe ID to probeprov, probemod, probefun, and probename is to be stored in a BPF map so clauses can retrieve the correct values.</td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">String length handling</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e6fcff" colspan="1" data-highlight-colour="#e6fcff" title="Background color : Light teal 35%">2.0.0-1.6</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">(1) Variable-length prefix</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td colspan="1">String length are stored as variable-length integers ahead of the actual string data bytes.</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">(2) Fixed length prefix</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+      <td colspan="1">DESIGN CHANGE: Using variable-length integers to store the string length as prefix to the actual string data bytes has been replaced with a fixed 2-byte length prefix to work around BPF verifier complexity issues.</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">(3) No length prefix</td>
+      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">DESIGN CHANGE: Use bpf_probe_read_str() to determine string length (copying into unused memory at the end of the string constant table).  This allows us to remove the string length prefix altogether.</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <strong>String constants</strong>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">Inline constants</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td colspan="1">Support for string constant explicitly included in source code (i.e. "...")</td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">Dynamic ref'd</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td colspan="1">Support for dynamically referenced string constants (e.g. probename)</td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <strong>Dynamic strings</strong>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">Kernel strings</td>
+      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on alloca)</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">Userspace strings</td>
+      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on alloca)</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">
+        <p>
+          <strong>Functions</strong>
+        </p>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td colspan="1">
+        <br/>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">index()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
+      <td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
+      <td colspan="1">
+        <p>
+          <span style="color: rgb(255,0,0);"></span>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">rindex()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
+      <td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">strchr()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
+      <td colspan="1">limited functionality , needs tricks in code generation</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">strjoin()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+      <td colspan="1">Store sum of lengths, memcpy() 1st string (omit NUL), and memcpy() 2nd string (incl. NUL)</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">strlen()</td>
+      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td colspan="1">
+        <p>2.0.0-1.6: Use dt_vint2int()</p>
+        <p>2.0.0-1.10: Use bpf_probe_read_str()</p>
+      </td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">strrchr()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
+      <td colspan="1">limited functionality , needs tricks in code generation</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">strstr()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
+      <td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">strtok()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.9</td>
+      <td colspan="1">special version of strstr, same issues w/ verifier</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">substr()</td>
+      <td colspan="1">
+        <br/>
+      </td>
+      <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
+      <td colspan="1">Store length of slice, memcpy() slice, and append NUL</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+</p><p>Due to limitations in the BPF implementation and the strict validation rules of the BPF verifier, string handling requires custom BPF functions.  DTrace is designed around a concept of fixed length string space which makes the implementation easier but it also wastes a lot of space.  In addition, it would be very expensive to have to perform a strlen() operation as part of string manipulation operations.
+
+</p><p>Prior to version 2.0.0-1.7, strings were stored as a variable-length integer encoding its length, followed by a 0-terminated sequence of data bytes.  This provided a compact format that eliminates the need to recalculate the length of the string.
+
+</p><p>As of version 2.0.0-1.7, string lengths are stored as a fixed length (2-byte) prefix, followed by a 0-terminated sequence of data bytes.  This change was found to be necessary because the BPF verifier had trouble coping with the variable length prefix, causing it to re-evaluate portions of code many more times than necessary.  This caused the BPF verification process to reach the limit of 1 million evaluated instructions rather quickly.
+
+</p><p>As of version 2.0.0-1.10, strings will no longer have their length stored as a prefix to the character data.  While the prefix was useful for more optimized operation, the need to limit it to 2 bytes imposed a limitation on strings in DTrace that is not part of the design.  In addition, it poses a complication once support is added for reading strings from kernel and userspace memory, because those strings will not have a length prefix.  The new design uses the bpf_probe_read_str() BPF helper to copy the source string into unused memory at the end of the string constant table.  The BPF helper copies bytes up to the first occurrence of a NUL character, or up to a given number of bytes, whichever is less.  Since bpf_probe_read_str() returns the number of bytes copied, including the NUL byte, the source string size is determined as the return value of the BPF helper minus 1.
 
 ### Associative arrays
 
