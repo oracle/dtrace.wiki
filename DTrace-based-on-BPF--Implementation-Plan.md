@@ -1812,7 +1812,7 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"></td>
-<td colspan="1">See detailed list here: </td></tr>
+<td colspan="1">See detailed list here: [DTrace Statically Defined Tracepoints](https://github.com/oracle/dtrace-utils/wiki/DTrace:-Statically-Defined-Tracepoints-(SDT))</td></tr>
 <tr>
 <td colspan="1">(1)io</td>
 <td colspan="1"><br /></td>
