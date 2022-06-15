@@ -829,11 +829,32 @@ There are two approaches possible for implementing built-in variables.  We can e
 The implementation of associative arrays in DTrace based on BPF can learn a lot from the legacy implementation.  The limiting conditions are near identical.  We must work with a limited storage pool that is set side ahead of time, and we need to be able to support dynamic allocation and deallocation without sleeping.  Static analysis of the D code being compiled allows us to determine the maximum element size.  The legacy implementation limits allocations for associative array elements to the calculated maximum element size so that all allocations are of the same size.
 
 The main challenge for DTrace based on BPF is the implementation of tuples as index value for associative arrays.  Functionality must be implemented to convert a tuple into a semi-unique numeric value that can be used to index a BPF hashmap.  This means we need to implement a hash function that takes a tuple and calculates a numeric id based on the component values of the tuple.  An associative array can contain elements with index tuples of varying size.
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 11.8296%;" /> <col style="width: 8.30652%;" /> <col style="width: 7.85626%;" /> <col style="width: 58.1019%;" /> <col style="width: 13.9058%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>Generic dynamic variable support</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.10</td>
+<td>Dynamic variables were implemented for TLS variables.  This can be made more generic so it can be used for associative array element storage as well.  This is consistent with the legacy implementation.</td>
+<td><br /></td></tr>
+<tr>
+<td>Tuple-to-id mapping</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.10</td>
+<td>Use a BPF hash map (tuples) that uses the concatenation of the tuples elements as a key, and stores the address of the map value as the associated value.  This guarantees that the tuple is associated with a unique numeric value.  This will be used as key into the dynamic variable storage map.</td>
+<td><br /></td></tr></tbody></table>
+
 
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
-<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">Planned for 1.11</strong></th></tr></tbody></table>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">Done 2.0.0-1.10</strong></th></tr></tbody></table>
 
 ### Aggregations
 
@@ -932,10 +953,10 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td>Implement tuple indexed aggregations</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.11</td>
 <td><br /></td>
-<td><br /></td>
-<td><br /></td></tr></tbody></table>
+<td>turn tuple into unique ID and then use that to index</td>
+<td></td></tr></tbody></table>
 
 
 <br>Aggregations used to be implemented with their own specific per-cpu output buffer (alongside the regular per-cpu trace data output buffer).  Space was allocated in the per-cpu buffer for the different aggregation data items (one or more uint64_t values), and the execution of aggregation actions caused these values to be updated.  When the consumer retrieved the aggregation buffer for a specific cpu, a buffer swap would take place to ensure that further probe firing would record aggregation data in a cleared buffer while the consumer processed the data in the now inactive buffer.
@@ -1114,7 +1135,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td><br /></td>
-<td colspan="1">Numeric values only.</td></tr>
+<td colspan="1"></td></tr>
 <tr>
 <td>raise(int)</td>
 <td colspan="1"><br /></td>
@@ -1159,11 +1180,12 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">trace(@)</td>
-<td colspan="1">2.0.0-1.10</td>
+<td colspan="1"></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">
 <p>2.0.0-1.0</p>
 <p>2.0.0-1.2</p>
-<p>2.0.0-1.6</p></td>
+<p>2.0.0-1.6</p>
+<p>2.0.0-1.10</p></td>
 <td colspan="1">
 <p>2.0.0-1.0: Raw numeric values as signed 64-bit integers</p>
 <p>2.0.0-1.2: <a href="https://bug.oraclecorp.com/pls/bug/webbug_print.showbug?c_rptno=31407534">[Orabug: 31407534]</a> Enhancement of DTrace v1 behaviour by providing consistent output based on sign and bit-width of the value.</p>
@@ -1191,7 +1213,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td colspan="1">ufunc(uintptr_t)</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.6</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1227,8 +1249,8 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <th>Comments</th></tr>
 <tr>
 <td>alloca</td>
-<td>2.0.0-1.10</td>
-<td colspan="1"><br /></td>
+<td></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1239,31 +1261,31 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td><br /></td></tr>
 <tr>
 <td>bcopy</td>
-<td>2.0.0-1.10</td>
-<td colspan="1"></td>
+<td></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1">See BPF function memcpy(). Depends on alloca(), which depends on dynamic memory management</td>
 <td><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td>cleanpath</td>
-<td>2.0.0-1.10</td>
+<td>2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>copyin</td>
-<td><br /></td>
+<td>2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>copyinstr</td>
-<td><br /></td>
+<td>2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>copyinto</td>
-<td><br /></td>
+<td>2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
@@ -1272,7 +1294,9 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Added for Linux - we need to investigate if it is still needed.</td>
-<td><br /></td></tr>
+<td>Linux 5.9 adds a BPF d_path helper.  See 6e22ab9da793 "bpf: Add d_path helper"
+
+Note the limitations imposed by that d_path helper. (needs to run w/o locking, so the cases have been limited to few)</td></tr>
 <tr>
 <td>dirname</td>
 <td><br /></td>
@@ -1282,13 +1306,13 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>getmajor</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>getminor</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1318,7 +1342,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>inet_ntoa</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1336,7 +1360,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>lltostr</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1357,34 +1381,34 @@ msgsize</td>
 <td colspan="1">
 mutex_owned</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 mutex_owner</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 mutex_type_adaptive</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 mutex_type_spin</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 ntohl</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
+<td></td>
 <td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
@@ -1406,7 +1430,7 @@ ntohs</td>
 <td colspan="1">
 progenyof</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1427,21 +1451,21 @@ rindex</td>
 <td colspan="1">
 rw_iswriter</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 rw_read_held</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 rw_write_held</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1537,8 +1561,8 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">alloca space</td>
+<td colspan="1"></td>
 <td colspan="1">2.0.0-1.10</td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 <p>Various internal functions such as string manipulation functions and stack trace retrieval need temporary storage.&nbsp; The D language supports explicit allocation of some temporary storage (for the duration of a clause) using the alloca() function.&nbsp; This represents two distinct cases of scratch space needs.&nbsp; The legacy implementation used a rather simplistic but guaranteed approach: all storage requests were cumulative.&nbsp; This means that there was no reuse of any scratch space within the execution of an action.&nbsp; This made space management very easy but it also wasted space.</p>
@@ -1546,7 +1570,7 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
-<th><strong title="">IN PROGRESS<br /></strong></th></tr></tbody></table>
+<th><strong title="">DONE (2.0.0-1.10)<br /></strong></th></tr></tbody></table>
 
 ## Output formatting
 ### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
@@ -1812,6 +1836,12 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
+<td colspan="1">Decode arguments from context based on type</td>
+<td colspan="1">2.0.0-1.11</td>
+<td></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
 <td colspan="1">Standard DTrace probes</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
@@ -1978,34 +2008,41 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
+<td colspan="1">2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Expand functionality</td>
+<td colspan="1"></td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td></tr></tbody></table>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+</tbody></table>
 
 ## Options and Tunables
 
@@ -2602,7 +2639,20 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td></tr></tbody></table>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Hashtab rewrite</td>
+<td colspan="1"><br /></td>
+<td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.9</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Read data from kernel and userspace pointers</td>
+<td colspan="1">2.0.0-1.11</td>
+<td></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+</tbody></table>
 
 	
 ## Compilation of D clauses into BPF code
@@ -2718,3 +2768,58 @@ Replace a number of hand-rolled fixed-size hashtables internal to DTrace with th
 <tbody>
 <tr>
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.9)</strong></th></tr></tbody></table>
+
+## Read data from kernel and userspace pointers
+
+BPF does not allow us to read data directly from kernel and userspace addresses using a load instruction.  We need to use the bpf_probre_read() BPF helper (and possibly bpf_probe_read_kernel() and bpf_probe_read_user() for architectures that require it).
+
+<table class="relative-table wrapped"><colgroup> <col style="width: 178.0px;" /> <col style="width: 76.0px;" /> <col style="width: 74.0px;" /> <col style="width: 186.0px;" /> <col style="width: 580.0px;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1"><strong>Dynamic strings</strong></td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Kernel strings</td>
+<td colspan="1">2.0.0-1.11</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on temporary strings)</td></tr>
+<tr>
+<td colspan="1">Userspace strings</td>
+<td colspan="1">2.0.0-1.11</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on temporary strings)</td></tr>
+<tr>
+<td colspan="1"><strong>Numeric values</strong></td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Kernel values</td>
+<td colspan="1">2.0.0-1.11</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Support retrieving scalars from kernel addresses</td></tr>
+<tr>
+<td colspan="1">Userspace values</td>
+<td colspan="1">2.0.0-1.11</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Support retrieving scalars from userspace addresses</td></tr>
+</tbody></table>
+
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.11)</strong></th></tr></tbody></table>
