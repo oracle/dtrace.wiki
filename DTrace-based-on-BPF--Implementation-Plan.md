@@ -2045,6 +2045,7 @@ The implementation of the PID provider (function boundary tracing for userspace 
 </tbody></table>
 
 ## Options and Tunables
+<strong>TO BE REVISED</strong> This table is to be revised indicating which options and tunables are already implemented. As it is now, it doesn't reflect the state of the implementation.
 
 <table class="wrapped relative-table" style="width: 100.0%;"><colgroup> <col style="width: 11.6531%;" /> <col /> <col style="width: 8.85276%;" /> <col style="width: 8.94309%;" /> <col style="width: 27.2809%;" /> <col style="width: 43.2701%;" /> </colgroup>
 <tbody>
