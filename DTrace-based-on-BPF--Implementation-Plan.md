@@ -27,7 +27,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td>dctx.argv[0] .. dctx.argv[9]</td></tr>
 <tr>
 <td>args</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td><br /></td>
 <td>Mapped (possibly translated) arguments</td>
 <td><br /></td></tr>
@@ -63,10 +63,10 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td>Ensure that the current probe is a syscall return probe, and retrieve the value as dctx-&gt;mst&rarr;argv[0]. Since it is (currently) difficult to determine which probe we're executing for, it might be easier to populate an errno field in dctx&rarr;mst from the prologue of a syscall return probe (in all other cases it needs to be 0), and just return that.<span style="color: rgb(255,0,0);"> <br /></span></td></tr>
 <tr>
 <td>execname</td>
-<td class="highlight-blue" colspan="1" data-highlight-colour="blue" title="Background colour : Blue">2.0.0-1.10</td>
-<td><br /></td>
+<td></td>
+<td>2.0.0-1.10</td>
 <td>Executable name of the current task</td>
-<td>current->comm </span> <br /></span> </span></td></tr>
+<td>Use curthread->comm</td></tr>
 <tr>
 <td>gid</td>
 <td colspan="1"><br /></td>
@@ -82,9 +82,9 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tr>
 <td>ipl</td>
 <td colspan="1"><br /></td>
-<td><br /></td>
+<td></td>
 <td>Interrupt level</td>
-<td><br /></td></tr>
+<td>We need to be able to determine whether we are in an interrupt or not.</tr>
 <tr>
 <td>pid</td>
 <td colspan="1"><br /></td>
@@ -157,7 +157,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td></tr>
+<td colspan="1">Newer kernels have bpf_task_pt_regs(). Older kernels would need to implement this explicitly for the architecture dtrace runs on.</td></tr>
 <tr>
 <td colspan="1">ustackdepth</td>
 <td colspan="1"><br /></td>
@@ -411,7 +411,13 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
-<td>memcpy() to the storage location of the clause-local -variable in the 'gvars' BPF<span>&nbsp;map value.</span></td></tr></tbody></table>
+<td>memcpy() to the storage location of the clause-local -variable in the 'gvars' BPF<span>&nbsp;map value.</span></td></tr>
+<tr>
+<td>Global associative arrays</td>
+<td></td>
+<td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.10</td>
+<td><br /></td>
+<td></td></tr></tbody></table>
 
 
 	
@@ -506,6 +512,12 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">TLS  associative arrays</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.10</td>
+<td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 
 
@@ -593,10 +605,8 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">(3) No length prefix</td>
-      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
-      <td colspan="1">
-        <br/>
-      </td>
+      <td></td>
+      <td>2.0.0-1.10</td>
       <td colspan="1">DESIGN CHANGE: Use bpf_probe_read_str() to determine string length (copying into unused memory at the end of the string constant table).  This allows us to remove the string length prefix altogether.</td>
       <td colspan="1">
         <span style="color: rgb(255,0,0);"></span>
@@ -660,22 +670,22 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Kernel strings</td>
-      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
+      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.11</td>
       <td colspan="1">
         <br/>
       </td>
-      <td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on alloca)</td>
+      <td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on temporary strings)</td>
       <td colspan="1">
         <span style="color: rgb(255,0,0);"></span>
       </td>
     </tr>
     <tr>
       <td colspan="1">Userspace strings</td>
-      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
+      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.11</td>
       <td colspan="1">
         <br/>
       </td>
-      <td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on alloca)</td>
+      <td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on temporary strings)</td>
       <td colspan="1">
         <span style="color: rgb(255,0,0);"></span>
       </td>
@@ -747,8 +757,8 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strlen()</td>
-      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.10</td>
-      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
+      <td></td>
+      <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6 2.0.0-1.10</td>
       <td colspan="1">
         <p>2.0.0-1.6: Use dt_vint2int()</p>
         <p>2.0.0-1.10: Use bpf_probe_read_str()</p>
