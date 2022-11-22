@@ -18,12 +18,12 @@ While libctf is preferred, building against libdtrace-ctf is fully supported. Li
 DTrace for Linux makes use of BPF library functions that are compiled at build time.  It depends on BPF support in GCC and binutils to generate the pre-compiled BPF function library. 
 
 In addition, DTrace for Linux makes use of 3 tracing support features that are not commonly available in the Linux kernel:
-  - CTF data generation at compile time: this provides important datatype information for kernel and kernel module symbols.
-  - waitfd() system call: this provides a mechanism to monitor for state changes of processes that are being traced.
-  - /proc/kallsyms module grouping support: this adds annotation with module names to all symbols that are part of a kernel module even if the module is configured to be compiled into the kernel proper.  This allows for consistent ways to refer to probes by module and function (or probe) name.
+  - CTF data generation at compile time: this provides important datatype information for kernel and kernel module symbols. (NOTE: we are going to *try to* upstream this next, in the Linux kernel, if accepted. 2022-11-22)
+  - waitfd() system call: this provides a mechanism to monitor for state changes of processes that are being traced. (NOTE: we are going to *try to* upstream this next, in the Linux kernel, if accepted. 2022-11-22)
+  - /proc/kallsyms module grouping support: this adds annotation with module names to all symbols that are part of a kernel module even if the module is configured to be compiled into the kernel proper.  This allows for consistent ways to refer to probes by module and function (or probe) name. (NOTE: this is currently being upstreamed in the Linux kernel. ETA: hopefully end of 2022)
 
 These additional support features for tracing are available at:
-	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.14.9 (as new kernels are released we'll forward port the code). 
+	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.14.9 (as new kernels are released we'll forward port the code, look for additional branches). 
 
 ## Use of Branches in this Repository
 - **dev**: Default branch: this is where patches which are reviewed and accepted (on the dtrace-devel.oss.oracle.com mailing list) are added
@@ -43,6 +43,7 @@ Starting from 2020, with release 2.0.0, we have re-implemented DTrace for Linux 
 Please refer to the Release Notes in this wiki, to see what functionality is incrementally being added. 
 
 ## Presentation Materials
+* Linux Plumbers Conference 2021: https://lpc.events/event/11/contributions/1082/
 * Linux Plumbers Conference 2020: https://linuxplumbersconf.org/event/7/contributions/850/
 * Tracing Summit San Diego 2019: https://tracingsummit.org/ts/2019/dtrace/ 
   * Slides:https://tracingsummit.org/ts/2019/files/Tracingsummit2019-dtrace-hees.pdf  
@@ -52,14 +53,19 @@ Please refer to the Release Notes in this wiki, to see what functionality is inc
 
 RPMs for Oracle Linux are available from here:
 
-Kernel/OL release          | Repository
----------------------------|------------
-5.4  (UEKR6), OL8, X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR6/x86_64/index.html
-5.4  (UEKR6), OL8, AArch64 | http://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
-5.4  (UEKR6), OL7, X86     | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/x86_64/index.html
-5.4  (UEKR6), OL7, AArch64 | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/aarch64/index.html
-4.14 (UEKR5), OL7, x86     | https://yum.oracle.com/repo/OracleLinux/OL7/UEKR5/x86_64/index.html
-4.14 (UEKR5), OL7, AArch64 | https://yum.oracle.com/repo/OracleLinux/OL7/latest/aarch64/index.html
+Kernel/OL release           | Repository
+----------------------------|------------
+5.15  (UEKR7), OL9, X86     | https://yum.oracle.com/repo/OracleLinux/OL9/UEKR7/x86_64/index.html
+5.15  (UEKR7), OL9, AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/aarch64/index.html
+5.15  (UEKR7), OL9, AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL9/appstream/aarch64/index.html
+5.15  (UEKR7), OL8, X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR7/x86_64/index.html
+5.15  (UEKR7), OL8, AArch64 | dtrace RPM: http://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
+5.15  (UEKR7), OL8, AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL8/appstream/aarch64/index.html
+5.4  (UEKR6), OL8, X86      | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR6/x86_64/index.html
+5.4  (UEKR6), OL8, AArch64  | http://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
+5.4  (UEKR6), OL7, X86      | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/x86_64/index.html
+5.4  (UEKR6), OL7, AArch64  | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/aarch64/index.html
+
 
 
 ## Licensing
