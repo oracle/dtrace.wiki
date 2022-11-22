@@ -53,19 +53,19 @@ Please refer to the Release Notes in this wiki, to see what functionality is inc
 
 RPMs for Oracle Linux are available from here:
 
-Kernel/OL release           | Repository
-----------------------------|------------
-5.15  (UEKR7), OL9, X86     | https://yum.oracle.com/repo/OracleLinux/OL9/UEKR7/x86_64/index.html
-5.15  (UEKR7), OL9, AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/aarch64/index.html
-5.15  (UEKR7), OL9, AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL9/appstream/aarch64/index.html
-5.15  (UEKR7), OL8, X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR7/x86_64/index.html
-5.15  (UEKR7), OL8, AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
-5.15  (UEKR7), OL8, AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL8/appstream/aarch64/index.html
-5.4   (UEKR6), OL8, X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR6/x86_64/index.html
-5.4   (UEKR6), OL8, AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
-5.4   (UEKR6), OL8, AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL8/appstream/aarch64/index.html
-5.4   (UEKR6), OL7, X86     | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/x86_64/index.html
-5.4   (UEKR6), OL7, AArch64 | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/aarch64/index.html
+Kernel       |OL release |Arch    | Repository
+-------------|-----------|---|------------
+5.15 UEK7| OL9       | X86     | https://yum.oracle.com/repo/OracleLinux/OL9/UEKR7/x86_64/index.html
+5.15 UEK7| OL9       | AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL9/baseos/latest/aarch64/index.html
+5.15 UEK7| OL9       | AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL9/appstream/aarch64/index.html
+5.15 UEK7| OL8       | X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR7/x86_64/index.html
+5.15 UEK7| OL8       | AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
+5.15 UEK7| OL8       | AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL8/appstream/aarch64/index.html
+5.4  UEK6| OL8       | X86     | http://yum.oracle.com/repo/OracleLinux/OL8/UEKR6/x86_64/index.html
+5.4  UEK6| OL8       | AArch64 | dtrace RPM: https://yum.oracle.com/repo/OracleLinux/OL8/baseos/latest/aarch64/index.html
+5.4  UEK6| OL8       | AArch64 | dtrace-devel & dtrace-testsuite RPMS: https://yum.oracle.com/repo/OracleLinux/OL8/appstream/aarch64/index.html
+5.4  UEK6| OL7       | X86     | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/x86_64/index.html
+5.4  UEK6| OL7       | AArch64 | http://yum.oracle.com/repo/OracleLinux/OL7/UEKR6/aarch64/index.html
 
 
 
