@@ -2837,9 +2837,10 @@ When debugging a low-level problem or measuring system performance, you might ne
 <th>Comments</th></tr>
 <tr>
 <td>Define translators</td>
-<td><br /></td>
 <td></td>
-<td><br /></td></tr>
+<td></td>
+<td></td>
+<td><</td></tr>
 <tr>
 <td>Translated probe arguments</td>
 <td><br /></td>
@@ -2849,30 +2850,36 @@ When debugging a low-level problem or measuring system performance, you might ne
 <td><strong>xlate operator</strong></td>
 <td><br /></td>
 <td></td>
+<td></td>
 <td><br /></td></tr>
 <tr>
 <td>xlate of a single member</td>
 <td><br /></td>
+<td></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
 <td>xlate of an entire struct</td>
 <td><br /></td>
 <td></td>
+<td></td>
 <td><br /></td></tr>
 <tr>
 <td><strong>Translator types</strong></td>
 <td><br /></td>
+<td></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
 <td>Static translators</td>
 <td><br /></td>
 <td></td>
+<td></td>
 <td><br /></td></tr>
 <tr>
 <td>Dynamic translators</td>
 <td><br /></td>
+<td></td>
 <td></td>
 <td><br /></td></tr>
 </tbody></table>
