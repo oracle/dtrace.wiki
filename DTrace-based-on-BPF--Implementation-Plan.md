@@ -155,7 +155,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tr>
 <td colspan="1">uregs</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.02-1.12 (from kernel 5.15 and later)<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Newer kernels have bpf_task_pt_regs(). Older kernels would need to implement this explicitly for the architecture dtrace runs on.</td></tr>
 <tr>
