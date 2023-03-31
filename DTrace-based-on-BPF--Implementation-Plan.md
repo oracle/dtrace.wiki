@@ -2840,7 +2840,7 @@ When debugging a low-level problem or measuring system performance, you might ne
 <td></td>
 <td></td>
 <td></td>
-<td><</td></tr>
+<td></td></tr>
 <tr>
 <td>Translated probe arguments</td>
 <td><br /></td>
@@ -2969,7 +2969,7 @@ When debugging a low-level problem or measuring system performance, you might ne
 <tr>
 <td colspan="1">Generic probe aliasing</td>
 <td colspan="1"></td>
-<td>1</td>
+<td></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -2977,7 +2977,7 @@ When debugging a low-level problem or measuring system performance, you might ne
 <td colspan="1"></td>
 <td></td>
 <td colspan="1">Various cases where probe data cannot be reported should be reported as 'drops' (part of the probe status).<br /></td>
-<td colspan="1"><br /></td></tr>
+<td colspan="1">NOTE: this is just a summary of the table below.<br /></td></tr>
 </tbody></table>
 
 	
