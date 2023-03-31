@@ -479,7 +479,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tr>
 <td colspan="1">. (2) by reference</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
