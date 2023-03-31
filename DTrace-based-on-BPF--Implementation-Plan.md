@@ -179,7 +179,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 
 
-### Clause-local variables
+### DONE - Clause-local variables
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 13.0017%;" /> <col style="width: 7.15532%;" /> <col style="width: 7.32984%;" /> <col style="width: 8.63874%;" /> <col style="width: 63.8743%;" /> </colgroup>
 <tbody>
@@ -296,7 +296,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td colspan="1"><br /></td>
 <td colspan="1">memcpy() to the storage location of the clause-local -variable in the 'lvars' BPF<span>&nbsp;map value.</span></td></tr></tbody></table>
 
-### Global variables
+### DONE - Global variables
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 12.8885%;" /> <col style="width: 7.31261%;" /> <col style="width: 7.76965%;" /> <col style="width: 16.0878%;" /> <col style="width: 55.9415%;" /> </colgroup>
 <tbody>
@@ -422,7 +422,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 	
 	
-### Thread-local-storage variables
+### DONE - Thread-local-storage variables
 
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 12.6527%;" /> <col style="width: 7.4171%;" /> <col style="width: 7.24258%;" /> <col style="width: 17.0157%;" /> <col style="width: 55.6719%;" /> </colgroup>
@@ -851,7 +851,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 </p><p>As of version 2.0.0-1.10, strings will no longer have their length stored as a prefix to the character data.  While the prefix was useful for more optimized operation, the need to limit it to 2 bytes imposed a limitation on strings in DTrace that is not part of the design.  In addition, it poses a complication once support is added for reading strings from kernel and userspace memory, because those strings will not have a length prefix.  The new design uses the bpf_probe_read_str() BPF helper to copy the source string into unused memory at the end of the string constant table.  The BPF helper copies bytes up to the first occurrence of a NUL character, or up to a given number of bytes, whichever is less.  Since bpf_probe_read_str() returns the number of bytes copied, including the NUL byte, the source string size is determined as the return value of the BPF helper minus 1.
 
-### Associative arrays
+### DONE - Associative arrays
 
 The implementation of associative arrays in DTrace based on BPF can learn a lot from the legacy implementation.  The limiting conditions are near identical.  We must work with a limited storage pool that is set side ahead of time, and we need to be able to support dynamic allocation and deallocation without sleeping.  Static analysis of the D code being compiled allows us to determine the maximum element size.  The legacy implementation limits allocations for associative array elements to the calculated maximum element size so that all allocations are of the same size.
 
@@ -883,7 +883,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">Done 2.0.0-1.10</strong></th></tr></tbody></table>
 
-### Aggregations
+### DONE - Aggregations
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 11.8296%;" /> <col style="width: 8.30652%;" /> <col style="width: 7.85626%;" /> <col style="width: 58.1019%;" /> <col style="width: 13.9058%;" /> </colgroup>
 <tbody>
@@ -993,7 +993,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <br>There is a potential complexity: the legacy implementation for DTrace could ensure that the buffer swap did not happen in the midst of probe processing on that specific CPU.  The new design needs to guard against processing incomplete data (e.g. for aggregation functions that use 2 data items, one has been updated while the other has not).
 
 
-### Speculations
+### DONE - Speculations
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 13.7209%;" /> <col style="width: 7.67418%;" /> <col style="width: 7.31425%;" /> <col style="width: 48.1185%;" /> <col style="width: 23.1721%;" /> </colgroup>
 <tbody>
@@ -1565,7 +1565,7 @@ substr</td>
 
 
 
-## Stack Traces
+## DONE - Stack Traces
 
 They are working as well as in V1. We use the kernel backtrace capability (BPF helper function).
 
@@ -1574,7 +1574,7 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 <tr>
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.6)</strong></th></tr></tbody></table>
 
-## Management of Scratch Space
+## DONE - Management of Scratch Space
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.3406%;" /> <col style="width: 8.30652%;" /> <col style="width: 7.31566%;" /> <col style="width: 46.4643%;" /> <col style="width: 21.5729%;" /> </colgroup>
 <tbody>
@@ -1610,15 +1610,15 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 <tr>
 <th><strong title="">DONE (2.0.0-1.10)<br /></strong></th></tr></tbody></table>
 
-## Output formatting
-### Converting dtrace_eprobedesc_t into dtrace_datadesc_t
+## DONE - Output formatting
+### DONE - Converting dtrace_eprobedesc_t into dtrace_datadesc_t
 Description needed
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
-### Flow indent
+### DONE - Flow indent
 Description needed
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
@@ -1626,8 +1626,8 @@ Description needed
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.2)</strong></th></tr></tbody></table>
 
 ## Providers
-### dtrace (BEGIN, END, and ERROR)
-**BEGIN and END probes**
+### DONE - dtrace (BEGIN, END, and ERROR)
+**DONE - BEGIN and END probes**
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.078%;" /> <col style="width: 6.93241%;" /> <col style="width: 6.93241%;" /> <col style="width: 43.6742%;" /> <col style="width: 27.383%;" /> </colgroup>
 <tbody>
@@ -1675,7 +1675,7 @@ Description needed
 <td colspan="1"><br /></td></tr></tbody></table>
 
 
-**ERROR probe**
+**DONE - ERROR probe**
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.3565%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.49543%;" /> <col style="width: 16.7276%;" /> <col style="width: 53.5649%;" /> </colgroup>
 <tbody>
@@ -1704,8 +1704,8 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"></td></tr></tbody></table>
 	
-### Timer based tracing (profile and tick)
-**profile probes**
+### DONE - Timer based tracing (profile and tick)
+**DONE - profile probes**
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.4479%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.40402%;" /> <col style="width: 16.5448%;" /> <col style="width: 53.7477%;" /> </colgroup>
 <tbody>
@@ -1734,7 +1734,7 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 	
-**tick probes**
+**DONE - tick probes**
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.4479%;" /> <col style="width: 6.85558%;" /> <col style="width: 7.1298%;" /> <col style="width: 17.0018%;" /> <col style="width: 53.5649%;" /> </colgroup>
 <tbody>
@@ -1763,7 +1763,7 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 	
-### System call tracing (syscall)
+### DONE - System call tracing (syscall)
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.5323%;" /> <col style="width: 6.80628%;" /> <col style="width: 6.9808%;" /> <col style="width: 17.103%;" /> <col style="width: 53.5777%;" /> </colgroup>
 <tbody>
@@ -1798,7 +1798,7 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 
-### Function Boundary Tracing (FBT)
+### DONE - Function Boundary Tracing (FBT)
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 15.5393%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.22121%;" /> <col style="width: 17.0018%;" /> <col style="width: 53.2907%;" /> </colgroup>
 <tbody>
@@ -1961,7 +1961,7 @@ Description needed
 </tbody></table>
 
 
-### Done - Raw Tracepoints (rawtp)
+### DONE - Raw Tracepoints (rawtp)
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.2706%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.67824%;" /> <col style="width: 16.1792%;" /> <col style="width: 52.925%;" /> </colgroup>
 <tbody>
@@ -2004,7 +2004,7 @@ Description needed
 </tbody></table>
 
 ### Userspace Process Tracing (pid and USDT)
-#### pid probes
+#### DONE - pid probes
 
 The implementation of the PID provider (function boundary tracing for userspace and arbitrary instruction tracing for userspace) is build upon the uprobes support provided by the Linux kernel through the perf event sub-system.  Because PID probes are grouped in process-specific providers whereas the underlying uprobes are inode based, a level of indirection is needed to implement PID probes in DTrace.  This is done by associating the process-specific probes with their corresponding uprobes based "real" probe (belonging to a generic, system-wide "pid" provider).  In other words, when a pid probe is requested for pid1234:a.out:func:entry, we first create a pid-provider probe pid:0x12ab:func:entry (representing the underlying uprobe) if it does not exist yet.  We then associate the pid1234:a.out:func:entry probe with that pid:0x12ab:func:entry probe.
 <br>When the final probe program for that pid:0x12ab:func:entry probe is being constructed, clauses for all associated probes are included in the program, with a conditional preceding each to ensure the correct clauses are executed based on the PID of the process that triggered the probe.
@@ -2155,7 +2155,7 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <td colspan="1"><br /></td></tr>
 </tbody></table>
 
-## Done - cpc Provider
+## DONE - cpc Provider
 
 The cpc (CPU Performance Counter) provider on Solaris allowed users to specify probes that sample hardware counters such as cache misses.  Typical usage is for understanding which executables or call stacks are responsible for important performance bottlenecks.  On Linux, it should be relatively easy to take advantage of perf_event_open() to supply such functionality.  The availability of probes is platform-specific, although there are also some cross-platform names that can be used for more generic events.
 
