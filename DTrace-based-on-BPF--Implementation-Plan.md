@@ -613,6 +613,34 @@ There are two approaches possible for implementing built-in variables.  We can e
       </td>
     </tr>
     <tr>
+      <td colspan="1">(3) No length prefix</td>
+      <td></td>
+      <td>2.0.0-1.10</td>
+      <td colspan="1">DESIGN CHANGE: Use bpf_probe_read_str() to determine string length (copying into unused memory at the end of the string constant table).  This allows us to remove the string length prefix altogether.</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">NULL strings support</td>
+      <td></td>
+      <td></td>
+      <td colspan="1">DTrace strings are fixed size char arrays.  NULL (which can be assigned to a string variable) needs a representation and encoding/decoding upon store/load.</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="1">(3) NULL pointer support</td>
+      <td></td>
+      <td>0</td>
+      <td colspan="1">NULL pointers for DTrace strings (see above) and kernel strings need to be supported correctly in all operations.  Where necessary, appropriate faults are to be reported.</td>
+      <td colspan="1">
+        <span style="color: rgb(255,0,0);"></span>
+      </td>
+    </tr>
+
+    <tr>
       <td colspan="1">
         <strong>String constants</strong>
       </td>
