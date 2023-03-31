@@ -1294,7 +1294,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td>cleanpath</td>
-<td>2.0.0-1.11</td>
+<td></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
