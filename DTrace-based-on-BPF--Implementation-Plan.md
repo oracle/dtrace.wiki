@@ -697,9 +697,9 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Kernel strings</td>
-      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.11</td>
+      <td></td>
       <td colspan="1">
-        <br/>
+        2.0.0-1.11<br/>
       </td>
       <td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on temporary strings)</td>
       <td colspan="1">
@@ -708,9 +708,9 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Userspace strings</td>
-      <td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%">2.0.0-1.11</td>
+      <td></td>
       <td colspan="1">
-        <br/>
+       2.0.0-1.11<br/>
       </td>
       <td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on temporary strings)</td>
       <td colspan="1">
@@ -980,8 +980,8 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td>Implement tuple indexed aggregations</td>
-<td colspan="1">2.0.0-1.11</td>
-<td><br /></td>
+<td colspan="1"></td>
+<td>2.0.0-1.11<br /></td>
 <td>turn tuple into unique ID and then use that to index</td>
 <td></td></tr></tbody></table>
 
@@ -1075,7 +1075,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>clear(@)</td>
 <td colspan="1"><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12</td>
 <td><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1172,7 +1172,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>setopt(const char *, [const char *])</td>
 <td colspan="1"><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1222,7 +1222,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td colspan="1">tracemem(@, size_t, [size_t])</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1300,20 +1300,30 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td><br /></td></tr>
 <tr>
 <td>copyin</td>
-<td>2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>copyinstr</td>
-<td>2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>copyinto</td>
-<td>2.0.0-1.11</td>
+<td></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
+<td><br /></td></tr>
+<td>copyout</td>
+<td></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<td>copyoutstr</td>
+<td></td>
+<td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1864,8 +1874,8 @@ Description needed
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Decode arguments from context based on type</td>
-<td colspan="1">2.0.0-1.11</td>
-<td></td>
+<td colspan="1"></td>
+<td>2.0.0-1.11</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1913,7 +1923,7 @@ Description needed
 <tr>
 <td colspan="1">(6)proc</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12 (partial)<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
@@ -1947,6 +1957,49 @@ Description needed
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 
+</tbody></table>
+
+
+
+
+<table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.2706%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.67824%;" /> <col style="width: 16.1792%;" /> <col style="width: 52.925%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Probe cleanup</td>
+<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"></td>
+<td colspan="1"></td></tr>
 </tbody></table>
 
 ### Userspace Process Tracing (pid and USDT)
@@ -2035,41 +2088,122 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
-<td colspan="1">2.0.0-1.11</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Is Enabled Probes</td>
+<td colspan="1"></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
-<td colspan="1">Expand functionality</td>
+<td colspan="1">Translated Probe args</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Blocking ioctl</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Systemwide probing</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Wildcard probes</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Ability to operate on probes inserted by other tools</td>
 <td colspan="1"></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 </tbody></table>
+
+## Done - cpc Provider
+
+The cpc (CPU Performance Counter) provider on Solaris allowed users to specify probes that sample hardware counters such as cache misses.  Typical usage is for understanding which executables or call stacks are responsible for important performance bottlenecks.  On Linux, it should be relatively easy to take advantage of perf_event_open() to supply such functionality.  The availability of probes is platform-specific, although there are also some cross-platform names that can be used for more generic events.
+
+<table class="relative-table wrapped"><colgroup> <col style="width: 178.0px;" /> <col style="width: 76.0px;" /> <col style="width: 74.0px;" /> <col style="width: 186.0px;" /> <col style="width: 580.0px;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Discover probe points</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Create probes</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Determine probe info</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Implement trampoline</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Probe cleanup</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Probe args</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+</tbody></table>
+
 
 ## Options and Tunables
 <strong>TO BE REVISED</strong> This table is to be revised indicating which options and tunables are already implemented. As it is now, it doesn't reflect the state of the implementation.
