@@ -631,15 +631,14 @@ There are two approaches possible for implementing built-in variables.  We can e
       </td>
     </tr>
     <tr>
-      <td colspan="1">(3) NULL pointer support</td>
+      <td colspan="1">NULL pointer support</td>
       <td></td>
-      <td>0</td>
+      <td></td>
       <td colspan="1">NULL pointers for DTrace strings (see above) and kernel strings need to be supported correctly in all operations.  Where necessary, appropriate faults are to be reported.</td>
       <td colspan="1">
         <span style="color: rgb(255,0,0);"></span>
       </td>
     </tr>
-
     <tr>
       <td colspan="1">
         <strong>String constants</strong>
