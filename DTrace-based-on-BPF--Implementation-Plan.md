@@ -2831,7 +2831,6 @@ When debugging a low-level problem or measuring system performance, you might ne
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Type</th>
 <th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
@@ -2839,48 +2838,40 @@ When debugging a low-level problem or measuring system performance, you might ne
 <tr>
 <td>Define translators</td>
 <td><br /></td>
-<td><br /></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
 <td>Translated probe arguments</td>
 <td><br /></td>
-<td><br /></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
-<td><b>xlate operator</b></td>
-<td><br /></td>
+<td><strong>xlate operator</strong></td>
 <td><br /></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
 <td>xlate of a single member</td>
 <td><br /></td>
-<td><br /></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
 <td>xlate of an entire struct</td>
 <td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td><strong>Translator types</strong></td>
 <td><br /></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
-<td><b>Translator types</b></td>
-<td><br /></td>
-<td><br /></td>
-<td></td>
-<td><br /></td></tr>
-<tr>
-<td><b>Static translators</b></td>
-<td><br /></td>
+<td>Static translators</td>
 <td><br /></td>
 <td></td>
 <td><br /></td></tr>
 <tr>
-<td><b>Dynamic translators</b></td>
-<td><br /></td>
+<td>Dynamic translators</td>
 <td><br /></td>
 <td></td>
 <td><br /></td></tr>
