@@ -1961,7 +1961,7 @@ Description needed
 </tbody></table>
 
 
-## Done - Raw Tracepoints (rawtp)
+### Done - Raw Tracepoints (rawtp)
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.2706%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.67824%;" /> <col style="width: 16.1792%;" /> <col style="width: 52.925%;" /> </colgroup>
 <tbody>
@@ -2207,7 +2207,6 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 
 
 ## Options and Tunables
-<strong>TO BE REVISED</strong> This table is to be revised indicating which options and tunables are already implemented. As it is now, it doesn't reflect the state of the implementation.
 
 <table class="wrapped relative-table" style="width: 100.0%;"><colgroup> <col style="width: 11.6531%;" /> <col /> <col style="width: 8.85276%;" /> <col style="width: 8.94309%;" /> <col style="width: 27.2809%;" /> <col style="width: 43.2701%;" /> </colgroup>
 <tbody>
@@ -2236,49 +2235,49 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>aggsize</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>Aggregation buffer size/</td>
 <td>Value type: size</td></tr>
 <tr>
 <td>aggsortkey</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>Sort aggregations by key.</td>
 <td>false or true</td></tr>
 <tr>
 <td>aggsortkeypos</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>Number of the aggregation key on which to sort.</td>
 <td>Value type: scalar</td></tr>
 <tr>
 <td>aggsortpos</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>Number of the aggregation variable on which to sort</td>
 <td>Value type: scalar</td></tr>
 <tr>
 <td>aggsortrev</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>Sort aggregations in reverse order.</td>
 <td>false or true</td></tr>
 <tr>
 <td>amin</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.0<br /></td>
 <td>Stability attribute minimum.</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>argref</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.0<br /></td>
 <td>Do not require all macro arguments to be used.</td>
 <td><br /></td></tr>
 <tr>
@@ -2313,7 +2312,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>bufsize</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.2<br /></td>
 <td>Principal buffer size (equivalent to the dtrace -b).</td>
 <td>Value type: size</td></tr>
 <tr>
@@ -2327,28 +2326,34 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>core</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.0<br /></td>
 <td>Enable core dumping by dtrace.</td>
 <td><br /></td></tr>
 <tr>
 <td>cpp</td>
 <td>Compile-time</td>
 <td><br /></td>
+<td>2.0.0-1.11<br /></td>
+<td>Use cpp to pre-process the input file.</td>
+<td><br /></td></tr>
+<td>cpparg</td>
+<td>Compile-time</td>
 <td><br /></td>
+<td>2.0.0-1.0<br /></td>
 <td>Use cpp to pre-process the input file.</td>
 <td><br /></td></tr>
 <tr>
 <td>cpphdrs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.0<br /></td>
 <td>Specify the -H option to cpp to print the name of each header file that is used.</td>
 <td><br /></td></tr>
 <tr>
 <td>cpppath</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.0<br /></td>
 <td>Specify the path name of cpp.</td>
 <td>Value type: string</td></tr>
 <tr>
@@ -2359,38 +2364,52 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>CPU on which to enable tracing.</td>
 <td>Value type: scalar</td></tr>
 <tr>
+<td>ctfpath</td>
+<td>Compile time</td>
+<td><br /></td>
+<td>1.1.0-1<br /></td>
+<td>Specify the path name of vmlinux.ctf.</td>
+<td>Value type: string</td></tr>
+<tr>
 <td>ctypes</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Write out Compact Type Format (CTF) definitions of all C types used in a program at the end of a D compilation run.</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>debug</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Enable DTrace debugging mode (equivalent to setting the environment variable DTRACE_DEBUG).</td>
+<td><br /></td></tr>
+<tr>
+<td>debugassert</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td>1.0.2<br /></td>
+<td>Enable DTrace asserts. mutexes: Use error-checking mutexes.</td>
 <td><br /></td></tr>
 <tr>
 <td>defaultargs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Allow references to unspecified macro arguments. Use 0 as the value for an unspecified argument.</td>
 <td><br /></td></tr>
 <tr>
 <td>define</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Define a macro name and optional value in the form name[=value]. (equivalent to dtrace -D).</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>destructive</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Allow destructive actions (equivalent to dtrace -w).</td>
 <td><br /></td></tr>
 <tr>
@@ -2411,28 +2430,28 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>dtypes</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Write out CTF definitions of all D types that are used in a program at the end of a D compilation run.</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>dynvarsize</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.9<br /></td>
 <td>Dynamic variable space size.</td>
 <td>Value type: size</td></tr>
 <tr>
 <td>empty</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Permit compilation of empty D source files.</td>
 <td><br /></td></tr>
 <tr>
 <td>errtags</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Prefix default error message with error tags.</td>
 <td><br /></td></tr>
 <tr>
@@ -2453,14 +2472,21 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>flowindent</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.2<br /></td>
 <td>Indent function entry and prefix with -&gt;. Unindent function return and prefix with &lt;-. Indent system call entry and prefix with =&gt;. Unindent system call return and prefix with &lt;=. Equivalent to dtrace -F.</td>
+<td><br /></td></tr>
+<tr>
+<td>grabanon</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
 <td><br /></td></tr>
 <tr>
 <td>incdir</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12<br /></td>
 <td>Add a #include directory to the preprocessor search path (equivalent to dtrace -I).</td>
 <td>Value type: string</td></tr>
 <tr>
@@ -2471,17 +2497,31 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>Size of the DTrace Intermediate Format (DIF) integer register set. The default value is 8.</td>
 <td>Value type: scalar</td></tr>
 <tr>
+<td>jstackframes</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td>r</td></tr>
+<tr>
+<td>jstackstrsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td></td></tr>
+<tr>
 <td>kdefs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Do not permit unresolved kernel symbols.</td>
 <td><br /></td></tr>
 <tr>
 <td>knodefs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Permit unresolved kernel symbols.</td>
 <td><br /></td></tr>
 <tr>
@@ -2505,14 +2545,14 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>ldpath</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12<br /></td>
 <td>Specify the path of the dynamic linker loader (ld).</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>libdir</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12<br /></td>
 <td>Add a library directory to the library search path.</td>
 <td>Value type: string</td></tr>
 <tr>
@@ -2537,18 +2577,39 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <p>elf: Produce an ELF file that contains DOF.</p></td>
 <td>dof or elf</td></tr>
 <tr>
+<td>lockmem</td>
+<td>Runtime</td>
+<td><br /></td>
+<td>2.0.0-1.11<br /></td>
+<td>Locked pages limit.</td>
+<td>Value type: scalar</td></tr>
+<tr>
+<td>maxframes</td>
+<td>Runtime</td>
+<td><br /></td>
+<td>2.0.0-1.6<br /></td>
+<td>Maximum number of stack frames reported by the kernel.</td>
+<td>Value type: scalar</td></tr>
+<tr>
 <td>modpath</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12<br /></td>
 <td>Module path. The default path is /lib/modules/version.</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>nolibs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-0.8<br /></td>
 <td>Do not process D system libraries.</td>
+<td><br /></td></tr>
+<tr>
+<td>noresolve</td>
+<td>Runtime</td>
+<td><br /></td>
+<td>1.1.0-1<br /></td>
+<td>Disable automatic resolution of userspace symbols.</td>
 <td><br /></td></tr>
 <tr>
 <td>nspec</td>
@@ -2557,6 +2618,13 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td><br /></td>
 <td>Number of speculations.</td>
 <td>Value type: scalar</td></tr>
+<tr>
+<td>pcapsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td>1.2.0-1<br /></td>
+<td>Maximum packet data capture size.</td>
+<td>Value type: size</td></tr>
 <tr>
 <td>pgmax</td>
 <td>Compile-time</td>
@@ -2568,14 +2636,14 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>preallocate</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Amount of memory to preallocate.</td>
 <td>Value type: scalar</td></tr>
 <tr>
 <td>procfspath</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>Path to the procfs file system. The default path is /proc.</td>
 <td>Value type: string</td></tr>
 <tr>
@@ -2589,42 +2657,49 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>quiet</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>Output only explicitly traced data (equivalent to dtrace -q).</td>
 <td><br /></td></tr>
 <tr>
 <td>quietresize</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>Suppress buffer-resize messages.</td>
 <td><br /></td></tr>
 <tr>
 <td>rawbytes</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>Always print trace output in hexadecimal.</td>
 <td><br /></td></tr>
+<tr>
+<td>scratchsize</td>
+<td>Runtime</td>
+<td><br /></td>
+<td>2.0.0-1.10<br /></td>
+<td>Scratch memory size.</td>
+<td>Value type: size</td></tr>
 <tr>
 <td>specsize</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.8<br /></td>
 <td>Speculation buffer size.</td>
 <td>Value type: size</td></tr>
 <tr>
 <td>stackframes</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.6<br /></td>
 <td>Number of stack frames.</td>
 <td>Value type: scalar</td></tr>
 <tr>
 <td>stackindent</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>Number of white space characters to use when indenting stack and ustack output.</td>
 <td>Value type: scalar</td></tr>
 <tr>
@@ -2652,7 +2727,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>strsize</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>String size.</td>
 <td>Value type: size</td></tr>
 <tr>
@@ -2666,21 +2741,28 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>syslibdir</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>1.0.2<br /></td>
 <td>Path name of system libraries.</td>
+<td>Value type: string</td></tr>
+<tr>
+<td>sysslice</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td>1.0.2<br /></td>
+<td>Name of the system slice.</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>tree</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-0.8<br /></td>
 <td>Value of the DTrace tree dump bitmap.</td>
 <td>Value type: scalar</td></tr>
 <tr>
 <td>tregs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12<br /></td>
 <td>Size of the DIF tuple register set. The default value is 8.</td>
 <td>Value type: scalar</td></tr>
 <tr>
@@ -2694,7 +2776,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>undef</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Undefine a symbol when invoking the preprocessor. Equivalent to dtrace -U.</td>
 <td>Value type: string</td></tr>
 <tr>
@@ -2705,33 +2787,104 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>Permit unresolved user symbols.</td>
 <td><br /></td></tr>
 <tr>
+<td>useruid</td>
+<td>Compile-time</td>
+<td><br /></td>
+<td>1.0.2<br /></td>
+<td>First UID that is not in the system range.</td>
+<td>Value type: scalar<br /></td></tr>
+<tr>
 <td>ustackframes</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.6<br /></td>
 <td>Number of user-land stack frames.</td>
 <td>Value type: scalar</td></tr>
 <tr>
 <td>verbose</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>DIF verbose mode, which shows each compiled DIF object (DIFO).</td>
 <td><br /></td></tr>
 <tr>
 <td>version</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.12<br /></td>
 <td>Request a specific version of the native DTrace library.</td>
 <td>Value type: string</td></tr>
 <tr>
 <td>zdefs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>0.1<br /></td>
 <td>Permit probe definitions that match zero probes.</td>
 <td><br /></td></tr></tbody></table>
+
+## Translators
+
+When debugging a low-level problem or measuring system performance, you might need to enable probes that are associated with internal operating system routines, such as functions in the kernel, rather than probes that are associated with more stable interfaces, such as system calls. The available data at probe locations deep within the software stack is often a collection of implementation artifacts rather than more stable data structures, such as those associated with Oracle Linux system call interfaces. To assist you with writing stable D programs, DTrace provides a facility for translating implementation artifacts into stable data structures that are accessible from your D program statements. A translator is a collection of D assignment statements provided by the supplier of an interface. Translators can be used to translate an input expression into an object of the struct type. 
+
+
+<table class="wrapped relative-table" style="width: 100.0%;"><colgroup> <col style="width: 11.6531%;" /> <col /> <col style="width: 8.85276%;" /> <col style="width: 8.94309%;" /> <col style="width: 27.2809%;" /> <col style="width: 43.2701%;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Type</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td>Define translators</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td>Translated probe arguments</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td><b>xlate operator</b></td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td>xlate of a single member</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td>xlate of an entire struct</td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td><b>Translator types</b></td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td><b>Static translators</b></td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+<tr>
+<td><b>Dynamic translators</b></td>
+<td><br /></td>
+<td><br /></td>
+<td></td>
+<td><br /></td></tr>
+</tbody></table>
 
 
 ## Language implementation features
@@ -2811,9 +2964,21 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Read data from kernel and userspace pointers</td>
-<td colspan="1">2.0.0-1.11</td>
-<td></td>
+<td colspan="1"></td>
+<td>2.0.0-1.11</td>
 <td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Generic probe aliasing</td>
+<td colspan="1"></td>
+<td>1</td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Drop support</td>
+<td colspan="1"></td>
+<td></td>
+<td colspan="1">Various cases where probe data cannot be reported should be reported as 'drops' (part of the probe status).<br /></td>
 <td colspan="1"><br /></td></tr>
 </tbody></table>
 
@@ -2952,14 +3117,14 @@ BPF does not allow us to read data directly from kernel and userspace addresses 
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Kernel strings</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on temporary strings)</td></tr>
 <tr>
 <td colspan="1">Userspace strings</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on temporary strings)</td></tr>
 <tr>
@@ -2970,14 +3135,14 @@ BPF does not allow us to read data directly from kernel and userspace addresses 
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Kernel values</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support retrieving scalars from kernel addresses</td></tr>
 <tr>
 <td colspan="1">Userspace values</td>
-<td colspan="1">2.0.0-1.11</td>
-<td colspan="1"><br /></td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support retrieving scalars from userspace addresses</td></tr>
 </tbody></table>
@@ -2985,4 +3150,130 @@ BPF does not allow us to read data directly from kernel and userspace addresses 
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
-<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.11)</strong></th></tr></tbody></table>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">DONE (2.0.0-1.11)</strong></th></tr></tbody></table>
+
+## Dependent probe support
+
+The implementation of SDT probes requires a mechanism to re-use existing probes in a different DTrace context.  A given SDT probe will register itself as dependent for the underlying probe that will providing the firing mechanism (and access to data to be used as arguments),  The trampoline callback of the provider is used to generate code that transforms the argument data of the underlying probe into argument data that the SDT probe provides.  The trampoline can also be used to generate code that implements pre-conditions to determine whether the firing of the underlying probe should cause the dependent probe to be reported as firing as well.  One example of this need is found with the exec-failure and exec-success probes that both depend on the syscall::execve:return probe.
+
+<table class="relative-table wrapped"><colgroup> <col style="width: 178.0px;" /> <col style="width: 76.0px;" /> <col style="width: 74.0px;" /> <col style="width: 186.0px;" /> <col style="width: 580.0px;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Implement rawtp provider</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12</td>
+<td colspan="1">Make raw tracepoints available as probes in DTrace.<br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Save/restore probe arguments</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1">Save/restore a copy of probe arguments so dependent probes can modify the main copy.<br /></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Implement dependent probes</td>
+<td colspan="1"></td>
+<td colspan="1">2.0.0-1.12<br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Dependent probes are added to a list in the underlying probe.  The trampoline for each dependent probe is generated during the program construct phase of the underlying probe.</td></tr>
+<tr>
+<td colspan="1">Implement dependent probe priorities</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1">Some SDT probes (dependents of the same underlying probe) must fire in a well defined order.  This requires a mechanism to know the order in which the dependent probes should be added to the underlying probe.<br /></td></tr>
+</tbody></table>
+
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.13)</strong></th></tr></tbody></table>
+
+## Drop support
+
+DTrace sometimes fails to record tracing data for a probe firing.  This could be due to the output buffer not having enough space to record the tracing data, or it could be due to running out of dynamic variables or speculations, etc.  Such failures to record tracing data are called 'record drops'.  The producer should keep track of how many records are dropped for each category and make this information available to the consumer.  The consumer will typically emit warning messages to report the record drops.
+
+<table class="relative-table wrapped"><colgroup> <col style="width: 178.0px;" /> <col style="width: 76.0px;" /> <col style="width: 74.0px;" /> <col style="width: 186.0px;" /> <col style="width: 580.0px;" /> </colgroup>
+<tbody>
+<tr>
+<th>Name</th>
+<th colspan="1">Target Release</th>
+<th>In Release</th>
+<th>Description</th>
+<th>Comments</th></tr>
+<tr>
+<td colspan="1">Principal buffer drops</td>
+<td colspan="1"></td>
+<td colspan="1"></td>
+<td colspan="1">DTrace reports this as a per-CPU counter.  The perf event output buffer provides data on events that could not be written to the buffer (drops) but we need to distinguish between principal buffer drops and speculation drops (because speculative tracing data is passed to the consumer using the principal buffer).  Therefore, we do need to keep track of these drops ourselves.<br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Aggregation buffer drops</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1">DTrace reports this as a per-CPU counter.<br /></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Dynamic variable drops</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"></td></tr>
+<tr>
+<td colspan="1">Dynamic variable drops (rinsing)</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Dynamic variable drops (dirty)</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Speculations drops</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1">This counter is incremented when there is no space in the principal buffer to record the speculative tracing data for a clause.<br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Speculations drops (busy)</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1">This counter is incremented when a speculation could not be allocated because all are in use and at least one of them was being committed/discarded.<br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Speculations drops (unavailable)</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1">This counter is incremented when a speculation could not be allocated because all are in use.<br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">String table overflow</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1">This reports a jstack()/ustack() string table overflow.<br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Double error (error-in-error)</td>
+<td colspan="1"></td>
+<td colspan="1"><br /></td>
+<td colspan="1">This counter is incremented when an error occurs during ERROR probe clause execution.<br /></td>
+<td colspan="1"><br /></td></tr>
+
+</tbody></table>
+
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.13)</strong></th></tr></tbody></table>
+
+## Stack and Ustack usage in expressions
+TBD
