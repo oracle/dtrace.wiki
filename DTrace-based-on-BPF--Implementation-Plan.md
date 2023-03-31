@@ -27,8 +27,8 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td>dctx.argv[0] .. dctx.argv[9]</td></tr>
 <tr>
 <td>args</td>
-<td colspan="1">2.0.0-1.11<br /></td>
-<td><br /></td>
+<td colspan="1"><br /></td>
+<td>2.0.0-1.11<br /></td>
 <td>Mapped (possibly translated) arguments</td>
 <td><br /></td></tr>
 <tr>
