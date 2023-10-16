@@ -3191,7 +3191,7 @@ The implementation of SDT probes requires a mechanism to re-use existing probes 
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
-<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.13)</strong></th></tr></tbody></table>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.14)</strong></th></tr></tbody></table>
 
 ## Drop support
 
@@ -3208,49 +3208,49 @@ DTrace sometimes fails to record tracing data for a probe firing.  This could be
 <tr>
 <td colspan="1">Principal buffer drops</td>
 <td colspan="1"></td>
-<td colspan="1"></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1">DTrace reports this as a per-CPU counter.  The perf event output buffer provides data on events that could not be written to the buffer (drops) but we need to distinguish between principal buffer drops and speculation drops (because speculative tracing data is passed to the consumer using the principal buffer).  Therefore, we do need to keep track of these drops ourselves.<br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Aggregation buffer drops</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1">DTrace reports this as a per-CPU counter.<br /></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Dynamic variable drops</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1"><br /></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Dynamic variable drops (rinsing)</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">N/A</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Dynamic variable drops (dirty)</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">N/A</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Speculations drops</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1">This counter is incremented when there is no space in the principal buffer to record the speculative tracing data for a clause.<br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Speculations drops (busy)</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1">This counter is incremented when a speculation could not be allocated because all are in use and at least one of them was being committed/discarded.<br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Speculations drops (unavailable)</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1">This counter is incremented when a speculation could not be allocated because all are in use.<br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -3271,7 +3271,7 @@ DTrace sometimes fails to record tracing data for a probe firing.  This could be
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
-<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.13)</strong></th></tr></tbody></table>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS</strong></th></tr></tbody></table>
 
 ## Stack and Ustack usage in expressions
 TBD
