@@ -5,6 +5,9 @@ This is the [Linux port](http://docs.oracle.com/cd/E37670_01/E38608/html/index.h
 of the Solaris Dynamic Tracing Framework.
 
 ## Contact us
+
+IRC: **irc.libera.chat  #linux-dtrace channel**
+
 Please consider joining our development list: **dtrace-devel at oss.oracle.com**
 
 ## Source code and dependencies
