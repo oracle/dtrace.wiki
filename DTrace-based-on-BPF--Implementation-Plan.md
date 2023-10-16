@@ -522,7 +522,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 
 
 	
-### Strings:
+### DONE - Strings:
 
 
 <table class="relative-table wrapped" style="width: 99.5629%;">
