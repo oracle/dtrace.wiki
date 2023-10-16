@@ -155,7 +155,7 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tr>
 <td colspan="1">uregs</td>
 <td colspan="1"><br /></td>
-<td colspan="1">2.0.0-1.12 (from kernel 5.15 and later)<br /></td>
+<td colspan="1">2.0.0-1.12 (from kernel 5.15 and later)<br />2.0.0-1.13 (earlier kernels)<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Newer kernels have bpf_task_pt_regs(). Older kernels would need to implement this explicitly for the architecture dtrace runs on.</td></tr>
 <tr>
@@ -624,7 +624,7 @@ There are two approaches possible for implementing built-in variables.  We can e
     <tr>
       <td colspan="1">NULL strings support</td>
       <td></td>
-      <td></td>
+      <td>2.0.0-1.13</td>
       <td colspan="1">DTrace strings are fixed size char arrays.  NULL (which can be assigned to a string variable) needs a representation and encoding/decoding upon store/load.</td>
       <td colspan="1">
         <span style="color: rgb(255,0,0);"></span>
@@ -633,7 +633,7 @@ There are two approaches possible for implementing built-in variables.  We can e
     <tr>
       <td colspan="1">NULL pointer support</td>
       <td></td>
-      <td></td>
+      <td>2.0.0-1.13</td>
       <td colspan="1">NULL pointers for DTrace strings (see above) and kernel strings need to be supported correctly in all operations.  Where necessary, appropriate faults are to be reported.</td>
       <td colspan="1">
         <span style="color: rgb(255,0,0);"></span>
@@ -1906,7 +1906,7 @@ Description needed
 <tr>
 <td colspan="1">(3)lockstat</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1"><br />2.0.0-1.13 (partial)</td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
@@ -1924,13 +1924,13 @@ Description needed
 <tr>
 <td colspan="1">(6)proc</td>
 <td colspan="1"><br /></td>
-<td colspan="1">2.0.0-1.12 (partial)<br /></td>
+<td colspan="1">2.0.0-1.12 (partial)<br />2.0.0-1.13 (complete)<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">(7)sched</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13 (partial)<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
@@ -2145,7 +2145,7 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <td colspan="1">Wildcard probes</td>
 <td colspan="1"></td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13<br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Ability to operate on probes inserted by other tools</td>
@@ -2228,7 +2228,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>aggrate</td>
 <td>Dynamic runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Rate of aggregation reading.</td>
 <td>Value type: time</td></tr>
 <tr>
@@ -2423,7 +2423,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>droptags</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Specifies that drop tags are used.</td>
 <td><br /></td></tr>
 <tr>
@@ -2493,7 +2493,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>iregs</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Size of the DTrace Intermediate Format (DIF) integer register set. The default value is 8.</td>
 <td>Value type: scalar</td></tr>
 <tr>
@@ -2559,7 +2559,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>linkmode</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>
 <p>Specify the symbol linking mode that is used by the assembler when processing external symbol references:</p>
 <p>dynamic: All symbols are treated as dynamic.</p>
@@ -2570,7 +2570,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>linktype</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>
 <p>Specify the output file type:</p>
 <p>dof: Produce a standalone DOF file.</p>
@@ -2615,7 +2615,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>nspec</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Number of speculations.</td>
 <td>Value type: scalar</td></tr>
 <tr>
@@ -2650,7 +2650,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>pspec</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Interpret ambiguous specifiers as probe names.</td>
 <td><br /></td></tr>
 <tr>
@@ -2713,14 +2713,14 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>stdc</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Specify ISO C conformance settings for the preprocessor when invoking cpp with the -C option. The a, c, and t settings include the-std=gnu99 option (conformance with 1999 C standard including GNU extensions). The s setting includes the -traditional-cpp option (conformance with K&amp;R C).</td>
 <td>a, c, s, or t</td></tr>
 <tr>
 <td>strip</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.13</td>
 <td>Strip non-loadable sections from the program.</td>
 <td><br /></td></tr>
 <tr>
