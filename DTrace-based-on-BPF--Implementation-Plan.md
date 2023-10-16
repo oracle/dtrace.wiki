@@ -185,38 +185,32 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td>
 <p>Initial value</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td><br /></td>
 <td>DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.</td></tr>
 <tr>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: No longer applicable.</td></tr>
 <tr>
 <td><strong>Allocate space</strong></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>. (1) size &lt;= 8 bytes</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.</td></tr>
 <tr>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
@@ -224,74 +218,62 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tr>
 <td colspan="1">
 <p>. (2) size &gt; 8 bytes</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the '<em>lvars'</em>&nbsp;BPF map value, each aligned at a 64-bit (8 byte) boundary.</td></tr>
 <tr>
 <td colspan="1">. Size-align data</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><span> <span style="color: rgb(255,0,0);"> <span style="color: rgb(0,0,0);">DESIGN CHANGE: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries.</span> </span> </span></td></tr>
 <tr>
 <td><strong>Get value</strong></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">. (1) by value</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Only for values of 8 bytes or less.</td></tr>
 <tr>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">For values of any size.</td></tr>
 <tr>
 <td colspan="1">. (2) by reference</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>. . (a) size &lt;= 8</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: Reference to the storage location of the clause-local variable in the 'lvars' BPF map value.</td></tr>
 <tr>
 <td colspan="1">. . (b) size &gt; 8</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Reference to the storage location of&nbsp;the clause-local variable in the' lvars' BPF map value.</td></tr>
 <tr>
 <td colspan="1"><strong>Set value</strong></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. (1) size &lt;= 8</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Direct store to the stack location.</td></tr>
 <tr>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: Direct store to the storage location of the clause-local -variable in the 'lvars' BPF<span>&nbsp;map value.</span></td></tr>
 <tr>
 <td colspan="1">. (2) size &gt; bytes</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">memcpy() to the storage location of the clause-local -variable in the 'lvars' BPF<span>&nbsp;map value.</span></td></tr></tbody></table>
@@ -302,119 +284,100 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td>
 <p>Initial value</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td><br /></td>
 <td>DTrace documentation specifies that the initial value of clause-local variables is unspecified. BPF enforces a strict store-before-load policy. In DTrace v2 clause-local variables are always initialized as 0.</td></tr>
 <tr>
 <td><br /></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td>DESIGN CHANGE: No longer applicable.</td></tr>
 <tr>
 <td colspan="1"><strong>Allocate space</strong></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>. (1) size &lt;= 8 bytes</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Clause-local variables of 8 bytes or less are allocated on the stack as a 64-bit (8 bytes) value.</td></tr>
 <tr>
 <td><br /></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td>DESIGN CHANGE: Clause-local variables of any size are stored as a sequence of bytes in a BPF map value.</td></tr>
 <tr>
 <td colspan="1">
 <p>. (2) size &gt; 8 bytes</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Clause-local variables of more than 8 bytes are allocated as a sequence of bytes in the 'g<em>vars'</em>&nbsp;BPF map value, each aligned at a 64-bit (8 byte) boundary.</td></tr>
 <tr>
 <td colspan="1">. Size-align data</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><span> <span style="color: rgb(255,0,0);"> <span style="color: rgb(0,0,0);">DESIGN CHANGE: Ensure that variable values are stored at their proper alignment rather than all aligned at 8-byte boundaries.</span> </span> </span></td></tr>
 <tr>
 <td colspan="1"><strong>Get value</strong></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. (1) by value</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Only for values of 8 bytes or less.</td></tr>
 <tr>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">For values of any size.</td></tr>
 <tr>
 <td colspan="1">. (2) by reference</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>. . (a) size &lt;= 8</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: Reference to the storage location of the clause-local variable in the 'gvars' BPF map value.</td></tr>
 <tr>
 <td colspan="1">. . (b) size &gt; 8</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Reference to the storage location of&nbsp;the clause-local variable in the' gvars' BPF map value.</td></tr>
 <tr>
 <td><strong>Set value</strong></td>
-<td><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>. (1) size &lt;= 8</td>
-<td><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td><br /></td>
 <td>Direct store to the stack location.</td></tr>
 <tr>
-<td><br /></td>
 <td><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td>DESIGN CHANGE: Direct store to the storage location of the clause-local -variable in the 'gvars' BPF<span>&nbsp;map value.</span></td></tr>
 <tr>
 <td>. (2) size &gt; bytes</td>
-<td><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td><br /></td>
 <td>memcpy() to the storage location of the clause-local -variable in the 'gvars' BPF<span>&nbsp;map value.</span></td></tr>
 <tr>
 <td>Global associative arrays</td>
-<td></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.10</td>
 <td><br /></td>
 <td></td></tr></tbody></table>
@@ -429,20 +392,17 @@ There are two approaches possible for implementing built-in variables.  We can e
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Key calculation</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1">This requires a formula that converts the tuple of key values into a unique index into the thread-local storage variable table.</td></tr>
 <tr>
 <td>
 <p>Initial value</p></td>
-<td colspan="1"></td>
 <td>2.0.0-1.9</td>
 <td><br /></td>
 <td>Per DTrace documentation, the initial value is undefined.</td></tr>
@@ -450,17 +410,14 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td><strong>Allocate space</strong></td>
 <td colspan="1"><br /></td>
 <td><br /></td>
-<td><br /></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">. (1) size &lt;= 8 bytes</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
 <tr>
 <td colspan="1">. (2) size &gt; 8 bytes</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
@@ -468,30 +425,25 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td><strong>Get value</strong></td>
 <td colspan="1"><br /></td>
 <td><br /></td>
-<td><br /></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">. (1) by value</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. (2) by reference</td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>. . (a) size &lt;= 8</p></td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
 <tr>
 <td colspan="1">. . (b) size &gt; 8</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
@@ -499,30 +451,26 @@ There are two approaches possible for implementing built-in variables.  We can e
 <td colspan="1"><strong>Set value</strong></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. (1) size &lt;= 8</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1">DESIGN CHANGE: All sizes will be handled the same (see below).</td></tr>
 <tr>
 <td colspan="1">. (2) size &gt; bytes</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.9</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">TLS  associative arrays</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 
 
 	
-### DONE - Strings:
+### DONE - Strings
 
 
 <table class="relative-table wrapped" style="width: 99.5629%;">
@@ -530,16 +478,12 @@ There are two approaches possible for implementing built-in variables.  We can e
   <tbody>
     <tr>
       <th>Name</th>
-      <th colspan="1">Target Release</th>
       <th>In Release</th>
       <th>Description</th>
       <th>Comments</th>
     </tr>
     <tr>
       <td>Consolidated string table</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
       <td>While every DIFO (compiled clause) has its own string table, a global one is necessary to avoid duplicating string constants between BPF programs.</td>
       <td>
@@ -548,9 +492,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Add probe description components to string table</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
       <td colspan="1">Support for probeprov, probemod, probefun, and probename requires those strings (for all enabled probes) to be added to the string table.</td>
       <td colspan="1">
@@ -559,9 +500,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Create 'probes' BPF map</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
       <td colspan="1">The mapping from probe ID to probeprov, probemod, probefun, and probename is to be stored in a BPF map so clauses can retrieve the correct values.</td>
       <td colspan="1">
@@ -570,9 +508,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">String length handling</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e6fcff" colspan="1" data-highlight-colour="#e6fcff" title="Background color : Light teal 35%">2.0.0-1.6</td>
       <td colspan="1">
         <br/>
@@ -583,9 +518,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">(1) Variable-length prefix</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
       <td colspan="1">String length are stored as variable-length integers ahead of the actual string data bytes.</td>
       <td colspan="1">
@@ -594,9 +526,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">(2) Fixed length prefix</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
       <td colspan="1">DESIGN CHANGE: Using variable-length integers to store the string length as prefix to the actual string data bytes has been replaced with a fixed 2-byte length prefix to work around BPF verifier complexity issues.</td>
       <td colspan="1">
@@ -605,7 +534,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">(3) No length prefix</td>
-      <td></td>
       <td>2.0.0-1.10</td>
       <td colspan="1">DESIGN CHANGE: Use bpf_probe_read_str() to determine string length (copying into unused memory at the end of the string constant table).  This allows us to remove the string length prefix altogether.</td>
       <td colspan="1">
@@ -614,7 +542,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">(3) No length prefix</td>
-      <td></td>
       <td>2.0.0-1.10</td>
       <td colspan="1">DESIGN CHANGE: Use bpf_probe_read_str() to determine string length (copying into unused memory at the end of the string constant table).  This allows us to remove the string length prefix altogether.</td>
       <td colspan="1">
@@ -623,7 +550,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">NULL strings support</td>
-      <td></td>
       <td>2.0.0-1.13</td>
       <td colspan="1">DTrace strings are fixed size char arrays.  NULL (which can be assigned to a string variable) needs a representation and encoding/decoding upon store/load.</td>
       <td colspan="1">
@@ -632,7 +558,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">NULL pointer support</td>
-      <td></td>
       <td>2.0.0-1.13</td>
       <td colspan="1">NULL pointers for DTrace strings (see above) and kernel strings need to be supported correctly in all operations.  Where necessary, appropriate faults are to be reported.</td>
       <td colspan="1">
@@ -652,15 +577,9 @@ There are two approaches possible for implementing built-in variables.  We can e
       <td colspan="1">
         <br/>
       </td>
-      <td colspan="1">
-        <br/>
-      </td>
     </tr>
     <tr>
       <td colspan="1">Inline constants</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
       <td colspan="1">Support for string constant explicitly included in source code (i.e. "...")</td>
       <td colspan="1">
@@ -669,9 +588,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Dynamic ref'd</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6</td>
       <td colspan="1">Support for dynamically referenced string constants (e.g. probename)</td>
       <td colspan="1">
@@ -691,13 +607,9 @@ There are two approaches possible for implementing built-in variables.  We can e
       <td colspan="1">
         <br/>
       </td>
-      <td colspan="1">
-        <br/>
-      </td>
     </tr>
     <tr>
       <td colspan="1">Kernel strings</td>
-      <td></td>
       <td colspan="1">
         2.0.0-1.11<br/>
       </td>
@@ -708,7 +620,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">Userspace strings</td>
-      <td></td>
       <td colspan="1">
        2.0.0-1.11<br/>
       </td>
@@ -732,15 +643,9 @@ There are two approaches possible for implementing built-in variables.  We can e
       <td colspan="1">
         <br/>
       </td>
-      <td colspan="1">
-        <br/>
-      </td>
     </tr>
     <tr>
       <td colspan="1">index()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
       <td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
       <td colspan="1">
@@ -751,9 +656,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">rindex()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
       <td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
       <td colspan="1">
@@ -762,9 +664,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strchr()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
       <td colspan="1">limited functionality , needs tricks in code generation</td>
       <td colspan="1">
@@ -773,9 +672,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strjoin()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
       <td colspan="1">Store sum of lengths, memcpy() 1st string (omit NUL), and memcpy() 2nd string (incl. NUL)</td>
       <td colspan="1">
@@ -784,7 +680,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strlen()</td>
-      <td></td>
       <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.6 2.0.0-1.10</td>
       <td colspan="1">
         <p>2.0.0-1.6: Use dt_vint2int()</p>
@@ -796,9 +691,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strrchr()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
       <td colspan="1">limited functionality , needs tricks in code generation</td>
       <td colspan="1">
@@ -807,9 +699,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strstr()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.8</td>
       <td colspan="1">Same as strstr() blocked by nested loops not accepted by BPF verifier (hard limit on # of instructions)</td>
       <td colspan="1">
@@ -818,9 +707,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">strtok()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.9</td>
       <td colspan="1">special version of strstr, same issues w/ verifier</td>
       <td colspan="1">
@@ -829,9 +715,6 @@ There are two approaches possible for implementing built-in variables.  We can e
     </tr>
     <tr>
       <td colspan="1">substr()</td>
-      <td colspan="1">
-        <br/>
-      </td>
       <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
       <td colspan="1">Store length of slice, memcpy() slice, and append NUL</td>
       <td colspan="1">
@@ -860,19 +743,16 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td>Generic dynamic variable support</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.10</td>
 <td>Dynamic variables were implemented for TLS variables.  This can be made more generic so it can be used for associative array element storage as well.  This is consistent with the legacy implementation.</td>
 <td><br /></td></tr>
 <tr>
 <td>Tuple-to-id mapping</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.10</td>
 <td>Use a BPF hash map (tuples) that uses the concatenation of the tuples elements as a key, and stores the address of the map value as the associated value.  This guarantees that the tuple is associated with a unique numeric value.  This will be used as key into the dynamic variable storage map.</td>
 <td><br /></td></tr></tbody></table>
@@ -889,98 +769,82 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td>
 <p>Implement aggregations as variabes</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td>Aggregations were implemented as a special kind of action. In the new design, they are a special kind of variables. This requires compiler and disassembler changes.</td>
 <td><br /></td></tr>
 <tr>
 <td>Allocate space</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td><span>Aggregations are allocated as one or more 8-byte chunks (each storing a uint64_t) in the </span> <em>aggs</em> <span> BPF per-CPU map value.</span></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">Data update mechanism</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td colspan="1">Aggregation data is to be updated on a per-CPU basis (i.e. the CPU a probe executes on) in a lock-free, wait-free manner.&nbsp; We use a latch sequence protected data-pair approach.</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Consumer processing</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td colspan="1">Processing aggregation data requires retrieving the agg BPF map and aggregating the data across the active CPUs.</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1"><strong>Functions</strong></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. avg()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. count()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. llquantize()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. lquantize()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. max()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. min()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. quantize()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. stddev()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. sum()</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green"><span title="">2.0.0-1.4</span></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td>Implement tuple indexed aggregations</td>
-<td colspan="1"></td>
 <td>2.0.0-1.11<br /></td>
 <td>turn tuple into unique ID and then use that to index</td>
 <td></td></tr></tbody></table>
@@ -999,49 +863,41 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th colspan="1">Comments</th></tr>
 <tr>
 <td>Speculation buffer management</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td>2.0.0-1.8</td>
 <td>New functionality for userspace.</td>
 <td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td>Speculation ID implementation</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td>2.0.0-1.8</td>
 <td><br /></td>
 <td colspan="1"><span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td><strong>Speculation actions</strong></td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"><br /></td>
 <td><br /></td>
 <td><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">. commit()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td colspan="1">. discard()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td colspan="1">. speculate()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Action <span style="color: rgb(255,0,0);"></span></td></tr>
 <tr>
 <td colspan="1">. speculation()</td>
-<td class="highlight-#deebff" colspan="1" data-highlight-colour="#deebff" title="Background color : Light blue 35%"></td>
 <td colspan="1">2.0.0-1.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1">Subroutine <span style="color: rgb(255,0,0);"></span></td></tr></tbody></table>
@@ -1580,26 +1436,22 @@ They are working as well as in V1. We use the kernel backtrace capability (BPF h
 <tbody>
 <tr>
 <th>Name</th>
-<th>Target Release</th>
 <th colspan="1">In Release</th>
 <th colspan="1">Description</th>
 <th>Comments</th></tr>
 <tr>
 <td>
 <pre class="moz-quote-pre">stack space</pre></td>
-<td><br /></td>
 <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.6</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td colspan="1">string space</td>
-<td colspan="1"><br /></td>
 <td class="highlight-#e3fcef" colspan="1" data-highlight-colour="#e3fcef" title="Background color : Light green 35%">2.0.0-1.7</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">alloca space</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.10</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -1633,43 +1485,36 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">BEGIN probe semantics</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
 <td colspan="1">BEGIN probe must fire before all other probes</td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">END probe semantics</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.3</td>
 <td colspan="1">END probe must fire after all other probes</td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -1681,25 +1526,21 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Create probe</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"></td></tr></tbody></table>
@@ -1711,25 +1552,21 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Create probe</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -1740,25 +1577,21 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Create probe</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.2</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -1769,31 +1602,26 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -1804,37 +1632,31 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-0.8</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.0</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -1967,37 +1789,31 @@ Description needed
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
@@ -2014,51 +1830,43 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>Implement dynamic provider creating</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement dynamic probe creation</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">
 <p>Implement probe and proovider cleanup upon error during compilation</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement meta-probe support</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
@@ -2066,13 +1874,11 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <td colspan="1">
 <p>Implement trampoline</p>
 <p>Implement provider-controlled clause call code generation</p></td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
-<td colspan="1"><br /></td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
@@ -2163,43 +1969,36 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1">Discover probe points</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Create probes</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Determine probe info</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Implement trampoline</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe cleanup</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Probe args</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.12<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
@@ -3103,43 +2902,36 @@ BPF does not allow us to read data directly from kernel and userspace addresses 
 <tbody>
 <tr>
 <th>Name</th>
-<th colspan="1">Target Release</th>
 <th>In Release</th>
 <th>Description</th>
 <th>Comments</th></tr>
 <tr>
 <td colspan="1"><strong>Dynamic strings</strong></td>
-<td colspan="1"></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Kernel strings</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support to retrieve (load) strings from kernel addresses (depends on temporary strings)</td></tr>
 <tr>
 <td colspan="1">Userspace strings</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support to retrieve (load) strings from userspace addresses (depends on temporary strings)</td></tr>
 <tr>
 <td colspan="1"><strong>Numeric values</strong></td>
-<td colspan="1"></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Kernel values</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support retrieving scalars from kernel addresses</td></tr>
 <tr>
 <td colspan="1">Userspace values</td>
-<td colspan="1"></td>
 <td colspan="1">2.0.0-1.11<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1">Support retrieving scalars from userspace addresses</td></tr>
