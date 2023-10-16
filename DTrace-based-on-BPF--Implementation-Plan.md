@@ -2144,8 +2144,8 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <tr>
 <td colspan="1">Wildcard probes</td>
 <td colspan="1"></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1"><br /></td>
-<td colspan="1">2.0.0-1.13<br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
 <td colspan="1">Ability to operate on probes inserted by other tools</td>
