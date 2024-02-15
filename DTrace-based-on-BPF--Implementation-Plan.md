@@ -1003,11 +1003,16 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td>pcap(void*, int)</td>
-<td colspan="1">2.0.0-1.14<br /></td>
-<td><br /></td>
+<td colspan="1"><br /></td>
+<td>2.0.0-1.14</td>
 <td>It is unclear how we can do this without kernel support, unless BPF already provides access to this data.</td>
 <td colspan="1"><br /></td></tr>
 <tr>
+<td>print()</td>
+<td colspan="1"><br /></td>
+<td>2.0.0-1.14</td>
+<td><br /></td>
+<td colspan="1"><br /></td></tr>
 <td>printa(@, ...)</td>
 <td colspan="1"><br /></td>
 <td class="highlight-green" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.4</td>
