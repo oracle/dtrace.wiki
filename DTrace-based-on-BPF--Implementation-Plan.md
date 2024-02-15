@@ -1257,6 +1257,12 @@ Note the limitations imposed by that d_path helper. (needs to run w/o locking, s
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
+<td>link_ntop</td>
+<td><br /></td>
+<td colspan="1">2.0.0-1.14</td>
+<td colspan="1"><br /></td>
+<td><br /></td></tr>
+<tr>
 <td>lltostr</td>
 <td><br /></td>
 <td colspan="1">2.0.0-1.8</td>
