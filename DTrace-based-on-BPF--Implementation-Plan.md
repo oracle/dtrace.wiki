@@ -1003,7 +1003,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td colspan="1"><br /></td></tr>
 <tr>
 <td>pcap(void*, int)</td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14<br /></td>
 <td><br /></td>
 <td>It is unclear how we can do this without kernel support, unless BPF already provides access to this data.</td>
 <td colspan="1"><br /></td></tr>
@@ -1084,7 +1084,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td colspan="1">trunc(@, [uint64_t])</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14<br /></td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1152,7 +1152,7 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <td>cleanpath</td>
 <td></td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14</td>
 <td><br /></td></tr>
 <tr>
 <td>copyin</td>
@@ -1242,13 +1242,13 @@ Note the limitations imposed by that d_path helper. (needs to run w/o locking, s
 <tr>
 <td>inet_ntoa6</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
 <td>inet_ntop</td>
 <td><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14</td>
 <td colspan="1"><br /></td>
 <td><br /></td></tr>
 <tr>
@@ -1716,13 +1716,13 @@ Description needed
 <tr>
 <td colspan="1">(1)io</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14</td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">(2)ip</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.14</td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
@@ -2020,7 +2020,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>aggpercpu</td>
 <td>Compile-time</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.14</td>
 <td>Aggregate per CPU.</td>
 <td><br /></td></tr>
 <tr>
@@ -2159,7 +2159,7 @@ The cpc (CPU Performance Counter) provider on Solaris allowed users to specify p
 <td>cpu</td>
 <td>Runtime</td>
 <td><br /></td>
-<td><br /></td>
+<td>2.0.0-1.14</td>
 <td>CPU on which to enable tracing.</td>
 <td>Value type: scalar</td></tr>
 <tr>
