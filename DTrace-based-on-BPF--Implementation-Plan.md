@@ -1892,6 +1892,11 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <td colspan="1">Probe cleanup</td>
 <td class="highlight-green" colspan="1" data-highlight-colour="green" title="Background colour : Green">2.0.0-1.5</td>
 <td colspan="1"><br /></td>
+<td colspan="1"><br /></td></tr>
+<tr>
+<td colspan="1">Offset Probes</td>
+<td>2.0.0-1.14</td>
+<td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 
 	
