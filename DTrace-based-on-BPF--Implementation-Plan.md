@@ -2999,7 +2999,7 @@ The implementation of SDT probes requires a mechanism to re-use existing probes 
 <table class="wrapped"><colgroup> <col /> </colgroup>
 <tbody>
 <tr>
-<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS (2.0.0-1.14)</strong></th></tr></tbody></table>
+<th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS</strong></th></tr></tbody></table>
 
 ## Drop support
 
