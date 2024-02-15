@@ -3081,5 +3081,9 @@ DTrace sometimes fails to record tracing data for a probe firing.  This could be
 <tr>
 <th class="highlight-green" data-highlight-colour="green" title="Background colour : Green"><strong title="">IN PROGRESS</strong></th></tr></tbody></table>
 
-## Stack and Ustack usage in expressions
-TBD
+## Done - Stack and Ustack usage in expressions
+<table class="wrapped"><colgroup> <col /> </colgroup>
+<tbody>
+<tr>
+<th><strong title="">Done: 2.0.0-1.14</strong></th></tr></tbody></table>
+
