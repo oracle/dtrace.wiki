@@ -1156,8 +1156,8 @@ The main challenge for DTrace based on BPF is the implementation of tuples as in
 <tr>
 <td>cleanpath</td>
 <td></td>
-<td colspan="1"><br /></td>
 <td colspan="1">2.0.0-1.14</td>
+<td colspan="1"></td>
 <td><br /></td></tr>
 <tr>
 <td>copyin</td>
@@ -1942,7 +1942,7 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <tr>
 <td colspan="1">Is Enabled Probes</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.0-1.13</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -2782,9 +2782,9 @@ When debugging a low-level problem or measuring system performance, you might ne
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
-<td colspan="1">Generic probe aliasing</td>
+<td colspan="1">Dependent probe support</td>
 <td colspan="1"></td>
-<td></td>
+<td>2.0.0-1.13</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
