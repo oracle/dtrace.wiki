@@ -8,7 +8,7 @@ of the Solaris Dynamic Tracing Framework.
 
 IRC: **irc.libera.chat  #linux-dtrace channel**
 
-Please consider joining our development list: **dtrace-devel at oss.oracle.com**
+Please consider joining our development list: **dtrace at lists.linux.dev** or dtrace-devel at oss.oracle.com
 
 ## Source code and dependencies
 DTrace is a userspace utility.  The latest development code can be found in the 2.0-branch-dev branch of this dtrace-utils repository.
