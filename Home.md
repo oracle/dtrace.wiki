@@ -30,7 +30,7 @@ These additional support features for tracing are available at:
 
 ## Use of Branches in this Repository
 - **devel**: this is where patches which are reviewed and accepted (on the dtrace at lists.linux.dev mailing list) are added
-- **2.0-branch-dev**: Patches are merged from the dev branch into this branch when they are included into a release of DTrace
+- **2.0-branch-dev**: Patches are merged from the devel branch into this branch when they are included into a release of DTrace
 - **2.0-branch**: This has the releases of DTrace for Oracle Linux. This branch includes additional patches specific to the builds for Oracle Linux.
 
 ## Latest Release 
