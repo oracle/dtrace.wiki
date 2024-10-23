@@ -34,7 +34,6 @@ These additional support features for tracing are available at:
 - **2.0-branch**: This has the releases of DTrace for Oracle Linux. This branch includes additional patches specific to the builds for Oracle Linux.
 
 ## Latest Release 
-Gentoo:
 The latest release of DTrace is 2.0.1 (released May 2024). Release notes are here. [Dtrace 2.0.1 Release Notes](https://github.com/oracle/dtrace-utils/wiki/Release-Notes-for-DTrace-2.0.1)
 
 ## Implementation Status
