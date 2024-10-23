@@ -93,8 +93,8 @@ The license for the various components of DTrace, post-0.6.1, is:
 * libdrace-ctf (https://github.com/oracle/libdtrace-ctf#license): either UPL or GPLv2+
 
 ## Documentation
-Oracle docs: 
+### Oracle docs: 
  * Release Notes: https://docs.oracle.com/en/operating-systems/oracle-linux/dtrace-relnotes/index.html#About-DTrace
  * User Guide: https://docs.oracle.com/en/operating-systems/oracle-linux/dtrace-v2-guide/
-Training Videos:
+### Training Videos:
  * https://oracle-samples.github.io/oltrain/tracks/ol/dtrace/
