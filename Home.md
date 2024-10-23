@@ -29,7 +29,7 @@ These additional support features for tracing are available at:
 	https://github.com/oracle/dtrace-linux-kernel/tree/v2/5.14.9 (as new kernels are released we'll forward port the code, look for additional branches). 
 
 ## Use of Branches in this Repository
-- **dev**: Default branch: this is where patches which are reviewed and accepted (on the dtrace-devel.oss.oracle.com mailing list) are added
+- **devel**: this is where patches which are reviewed and accepted (on the dtrace at lists.linux.dev mailing list) are added
 - **2.0-branch-dev**: Patches are merged from the dev branch into this branch when they are included into a release of DTrace
 - **2.0-branch**: This has the releases of DTrace for Oracle Linux. This branch includes additional patches specific to the builds for Oracle Linux.
 
