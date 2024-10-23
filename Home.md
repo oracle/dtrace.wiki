@@ -51,6 +51,8 @@ Starting from 2020, with release 2.0.0, we have re-implemented DTrace for Linux 
 Please refer to the Release Notes in this wiki, to see what functionality is incrementally being added. 
 
 ## Presentation Materials
+* Linux Plumbers Conference 2024: https://lpc.events/event/18/contributions/1925/
+* Linux Plumbers Conference 2023: https://lpc.events/event/17/contributions/1464/
 * Tracing Summit Bilbao 2023: 
   * Slides: https://tracingsummit.org/ts/2023/files/TracingSummit-2023-DTrace.pdf
   * Video: https://youtu.be/w3Sah0GqFmE?feature=shared
