@@ -8,7 +8,7 @@ of the Solaris Dynamic Tracing Framework.
 
 IRC: **irc.libera.chat  #linux-dtrace channel**
 
-Please consider joining our development list: **dtrace at lists.linux.dev** or dtrace-devel at oss.oracle.com
+Please consider joining our development list: **dtrace at lists.linux.dev** (preferred) (or dtrace-devel at oss.oracle.com)
 
 ## Source code and dependencies
 DTrace is a userspace utility.  The latest development code can be found in the 2.0-branch-dev branch of this dtrace-utils repository.
@@ -34,8 +34,10 @@ These additional support features for tracing are available at:
 - **2.0-branch**: This has the releases of DTrace for Oracle Linux. This branch includes additional patches specific to the builds for Oracle Linux.
 
 ## Latest Release 
+Gentoo:
 The latest release of DTrace is 2.0.1 (released May 2024). Release notes are here. [Dtrace 2.0.1 Release Notes](https://github.com/oracle/dtrace-utils/wiki/Release-Notes-for-DTrace-2.0.1)
 
+## Implementation Status
 You can see where we are with the implementation in this wiki page which lists the items that are done and those still to be finished to reach parity with the Version 1 of DTrace (the one not based on BPF): [Implementation Plan](https://github.com/oracle/dtrace-utils/wiki/DTrace-based-on-BPF--Implementation-Plan)
 
 ## Project History
@@ -62,9 +64,11 @@ Please refer to the Release Notes in this wiki, to see what functionality is inc
   * Slides:https://tracingsummit.org/ts/2019/files/Tracingsummit2019-dtrace-hees.pdf  
   * Video: http://youtube.com/watch?v=e5vioyQT7Yk
 
-## RPMs
+## Availability
 
-RPMs for Oracle Linux are available from here:
+* Gentoo: https://packages.gentoo.org/packages/dev-debug/dtrace
+
+* Oracle Linux RPMs:
 
 Kernel       |OL release |Arch    | Repository
 -------------|-----------|---|------------
