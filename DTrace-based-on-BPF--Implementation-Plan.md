@@ -1672,6 +1672,9 @@ Description needed
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr></tbody></table>
 
+### DONE - Raw FBT
+A allow tracing of all functions that are available through kprobes.  This includes \<func\>.\<suffix\> function names that are the result of compiler optimizations.
+
 ### Statically Defined Tracing (SDT)
 
 <table class="relative-table wrapped" style="width: 100.0%;"><colgroup> <col style="width: 16.2706%;" /> <col style="width: 6.94698%;" /> <col style="width: 7.67824%;" /> <col style="width: 16.1792%;" /> <col style="width: 52.925%;" /> </colgroup>
