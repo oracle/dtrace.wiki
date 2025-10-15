@@ -1775,19 +1775,13 @@ Description needed
 <tr>
 <td colspan="1">(9)tcp</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.4</td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 <tr>
 <td colspan="1">(10)udp</td>
 <td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
-<td colspan="1"></td>
-<td colspan="1"></td></tr>
-<tr>
-<td colspan="1">(11)sysevent</td>
-<td colspan="1"><br /></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.4</td>
 <td colspan="1"></td>
 <td colspan="1"></td></tr>
 
@@ -1948,7 +1942,7 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <tr>
 <td colspan="1">Translated Probe args</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.1</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
@@ -1958,9 +1952,9 @@ The implementation of the PID provider (function boundary tracing for userspace 
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
-<td colspan="1">Systemwide probing</td>
+<td colspan="1">Systemwide probing with wildcards</td>
 <td colspan="1"></td>
-<td colspan="1"><br /></td>
+<td colspan="1">2.0.2, 2.0.3</td>
 <td colspan="1"><br /></td>
 <td colspan="1"><br /></td></tr>
 <tr>
