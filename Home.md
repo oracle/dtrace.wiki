@@ -94,7 +94,9 @@ The license for the various components of DTrace, post-0.6.1, is:
 * dtrace-utils (https://github.com/oracle/dtrace-utils#1-license): UPL
 
 ## Documentation
-### Documentation is included in the source tree
+### Source tree: 
+ * In the directory doc/userguide
+/userguide/
 ### Oracle docs: 
  * Release Notes: https://docs.oracle.com/en/operating-systems/oracle-linux/dtrace-relnotes/index.html#About-DTrace
  * User Guide: https://docs.oracle.com/en/operating-systems/oracle-linux/dtrace-v2-guide/
