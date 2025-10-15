@@ -1673,7 +1673,13 @@ Description needed
 <td colspan="1"><br /></td></tr></tbody></table>
 
 ### DONE - Raw FBT
-A allow tracing of all functions that are available through kprobes.  This includes \<func\>.\<suffix\> function names that are the result of compiler optimizations.
+
+Allow tracing of all functions that are available through kprobes.  This includes \<func\>.\<suffix\> function names that are the result of compiler optimizations.
+
+### DONE - Systemtap SDT (stapsdt)
+
+Stapsdt provider: for user-space static probes defined via stapsdt ELF notes.  The provider also supports probes created dynamically via libstapsdt.
+
 
 ### Statically Defined Tracing (SDT)
 
