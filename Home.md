@@ -93,7 +93,7 @@ The license for the various components of DTrace, post-0.6.1, is:
 * dtrace-linux-kernel (https://github.com/oracle/dtrace-linux-kernel): GPLv2
 * dtrace-utils (https://github.com/oracle/dtrace-utils#1-license): UPL
 
-## Documentation
+## Documentation and Examples
 ### Source tree: 
  * In the directory doc/userguide
 ### Oracle docs: 
@@ -101,3 +101,5 @@ The license for the various components of DTrace, post-0.6.1, is:
  * User Guide: https://docs.oracle.com/en/operating-systems/oracle-linux/dtrace-v2-guide/
 ### Training Videos:
  * https://oracle-samples.github.io/oltrain/tracks/ol/dtrace/
+### Examples: 
+ * A variety of examples and a Readme file are in the directory: examples
